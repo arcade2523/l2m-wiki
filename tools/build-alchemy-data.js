@@ -58,5 +58,9 @@ function load(kind, prefix, field){
   });
 }
 const kinds = { normal: load('normal', 'n', 'normal'), advanced: load('advanced', 'a', 'top') };
-fs.writeFileSync(OUT, JSON.stringify({ items, kinds }));
-console.log('alchemy items', items.length, '| normal', kinds.normal.length, '| advanced', kinds.advanced.length);
+// master alchemy: hand-entered drop tables (_master.json), kept apart from the step/slot data.
+// items → [name, grade(1..6, 6 = 신화), p×10000, cat]
+const MASTER = JSON.parse(fs.readFileSync(path.join(RAW, "_master.json"), "utf8"));
+const master = MASTER.tables.map(t => ({ ...t, items: t.items && t.items.map(([n, g, p, c]) => [n, g, Math.round(p * 10000), c]) }));
+fs.writeFileSync(OUT, JSON.stringify({ items, kinds, master }));
+console.log('alchemy items', items.length, '| normal', kinds.normal.length, '| advanced', kinds.advanced.length, '| master', master.length);

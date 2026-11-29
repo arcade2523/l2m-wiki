@@ -401,8 +401,9 @@ function alchemyPage(){
   <div class="seg" role="group" aria-label="연금 종류" id="kindSeg">
     <button data-k="normal" aria-pressed="true">일반 연금</button>
     <button data-k="advanced" aria-pressed="false">상급 연금</button>
+    <button data-k="master" aria-pressed="false">마스터 연금</button>
   </div>
-  <div class="seg" role="group" aria-label="보기 방식">
+  <div class="seg" role="group" aria-label="보기 방식" id="viewSeg">
     <button id="view-recipe" aria-pressed="true">레시피별 보기</button>
     <button id="view-overview" aria-pressed="false">한눈에 보기</button>
     <button id="view-find" aria-pressed="false">아이템으로 찾기</button>

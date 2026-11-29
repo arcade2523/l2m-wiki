@@ -7,7 +7,7 @@
 :root{
   --bg:#eef0f4; --surface:#ffffff; --sunken:#e3e6ec; --line:#d3d7e0;
   --ink:#171a24; --muted:#5b6275; --accent:#b4581f; --accent-ink:#ffffff; --accent-soft:#f6e3d6;
-  --g2:#2f8a3e; --g3:#2d6fd0; --g4:#c8322f; --g5:#8a4fd1; --g0:#7a8194;
+  --g2:#2f8a3e; --g3:#2d6fd0; --g4:#c8322f; --g5:#8a4fd1; --g6:#c2620e; --g0:#7a8194;
   --font-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --font-num:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --r:10px;
@@ -15,11 +15,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#12141c; --surface:#1b1e29; --sunken:#232737; --line:#2e3346;
   --ink:#e8eaf2; --muted:#9aa1b5; --accent:#e58a4c; --accent-ink:#1a0f07; --accent-soft:#3a2518;
-  --g2:#5cc06b; --g3:#5c9cf5; --g4:#f06a64; --g5:#b689f5; --g0:#8e95a8; color-scheme:dark}}
+  --g2:#5cc06b; --g3:#5c9cf5; --g4:#f06a64; --g5:#b689f5; --g6:#f2a14a; --g0:#8e95a8; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12141c; --surface:#1b1e29; --sunken:#232737; --line:#2e3346;
   --ink:#e8eaf2; --muted:#9aa1b5; --accent:#e58a4c; --accent-ink:#1a0f07; --accent-soft:#3a2518;
-  --g2:#5cc06b; --g3:#5c9cf5; --g4:#f06a64; --g5:#b689f5; --g0:#8e95a8; color-scheme:dark}
+  --g2:#5cc06b; --g3:#5c9cf5; --g4:#f06a64; --g5:#b689f5; --g6:#f2a14a; --g0:#8e95a8; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -54,6 +54,11 @@ main{max-width:1240px;margin:0 auto;padding-block:20px 48px}
 .rcard .marks{display:flex;gap:4px}
 .rcard .mat{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcard.nodata{opacity:.55}
+.rcard .step.light{background:radial-gradient(circle at 50% 50%, var(--lc) 0 28%, color-mix(in srgb,var(--lc) 35%,transparent) 58%, transparent 72%),var(--sunken);color:transparent}
+.rcard[aria-current="true"] .step.light{background:radial-gradient(circle at 50% 50%, var(--lc) 0 28%, color-mix(in srgb,var(--lc) 35%,transparent) 58%, transparent 72%),var(--surface)}
+.rcard .mname{font-weight:600}
+.mrules{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.mrules b{color:var(--ink);font-weight:600;margin-right:6px}
 
 /* slot markers */
 /* slot dots: colour = highest grade that slot can give; a white symbol inside marks 마력석 / 룬 / 펜던트 */
@@ -220,8 +225,9 @@ main{max-width:1240px;margin:0 auto;padding-block:20px 48px}
   <div class="seg" role="group" aria-label="연금 종류" id="kindSeg">
     <button data-k="normal" aria-pressed="true">일반 연금</button>
     <button data-k="advanced" aria-pressed="false">상급 연금</button>
+    <button data-k="master" aria-pressed="false">마스터 연금</button>
   </div>
-  <div class="seg" role="group" aria-label="보기 방식">
+  <div class="seg" role="group" aria-label="보기 방식" id="viewSeg">
     <button id="view-recipe" aria-pressed="true">레시피별 보기</button>
     <button id="view-overview" aria-pressed="false">한눈에 보기</button>
     <button id="view-find" aria-pressed="false">아이템으로 찾기</button>
@@ -246,6 +252,15 @@ main{max-width:1240px;margin:0 auto;padding-block:20px 48px}
     </div>
     <nav class="rail" id="rail" aria-label="연금 단계"></nav>
     <div class="panel" id="detail"></div>
+  </section>
+
+  <section id="masterView" class="bench" hidden>
+    <div class="mklegend mrules" aria-label="마스터 연금 규칙">
+      <span><b>최소 재료</b>영웅 아이템 3개</span>
+      <span><b>불빛</b><span style="color:var(--g5)">보라</span> 또는 <span style="color:var(--g6)">황금</span>(더 높은 등급) 2종류, 불빛에 따라 드랍 테이블이 다릅니다</span>
+    </div>
+    <nav class="rail" id="mrail" aria-label="마스터 연금 테이블"></nav>
+    <div class="panel" id="mdetail"></div>
   </section>
 
   <section id="overView" class="panel" hidden>
@@ -282,11 +297,13 @@ main{max-width:1240px;margin:0 auto;padding-block:20px 48px}
 <script>
 const DATA = /*__DATA__*/null;
 const ITEMS = DATA.items, KINDS = DATA.kinds;
-const KIND_NAME = { normal: '일반 연금', advanced: '상급 연금' };
+const KIND_NAME = { normal: '일반 연금', advanced: '상급 연금', master: '마스터 연금' };
+const MASTER = DATA.master || [];
+const LIGHT = { 황금: 'var(--g6)', 보라: 'var(--g5)' };
 const KIND_HASH = { normal: 'r', advanced: 'a' };
 const ENCS = [...new Set(Object.values(KINDS).flatMap(rs => rs.flatMap(r => r.slots.flat().map(e => e[1]))))].sort((a,b) => a-b).map(String);
 const CAT = {all:'전체',wp:'무기',ar:'방어구',acc:'장신구',book:'스킬북',etc:'기타'};
-const GRADE = {0:['기타','--g0'],1:['일반','--g0'],2:['고급','--g2'],3:['희귀','--g3'],4:['영웅','--g4'],5:['전설','--g5']};
+const GRADE = {0:['기타','--g0'],1:['일반','--g0'],2:['고급','--g2'],3:['희귀','--g3'],4:['영웅','--g4'],5:['전설','--g5'],6:['신화','--g6']};
 // special items a slot can give (from the source site's slot icons); 영웅↑/전설↑ icons are shown by the dot colour instead
 const SPECIAL = { stone: { name: '마력석', icon: 'm-stone', subj: '마력석이' }, rune: { name: '룬', icon: 'm-rune', subj: '룬이' }, pend: { name: '펜던트', icon: 'm-pend', subj: '펜던트가' } };
 // specials that really are in the slot's probability list (solid symbol)
@@ -516,7 +533,54 @@ function renderFind(){
   }).join('') : `<tr><td colspan="7" class="empty">'${esc(state.fq)}'(이)가 나오는 레시피가 없습니다.</td></tr>`;
 }
 
+// master alchemy: one drop table per light colour + material set (hand-entered, data/alchemy-raw/_master.json)
+let mcur = 1;
+function renderMaster(){
+  $('#mrail').innerHTML = MASTER.map(t => `
+    <button class="rcard${t.items ? '' : ' nodata'}" data-m="${t.id}" aria-current="${t.id === mcur}">
+      <span class="step light" style="--lc:${LIGHT[t.light] || 'var(--muted)'}" aria-hidden="true">·</span>
+      <span class="mname">${esc(t.light)} 불빛</span>
+      <span class="mat">${t.mats.length ? esc(t.mats.join(' · ')) : '데이터 모으는 중'}</span>
+    </button>`).join('');
+  const t = MASTER.find(x => x.id === mcur) || MASTER[0];
+  const head = `<div class="dhead"><div>
+      <h2><span style="color:${LIGHT[t.light] || 'inherit'}">${esc(t.light)} 불빛</span><small>마스터 연금</small></h2>
+      <div class="combos">${t.mats.length ? `<div class="combo"><span class="or">재료</span>${t.mats.map(m => `<span class="chip"><i style="background:var(--g4)"></i>${esc(m)}</span>`).join('')}${t.matsNote ? `<span class="hint" style="margin:0">(${esc(t.matsNote)})</span>` : ''}</div>` : ''}</div>
+      <div class="hint">${t.items ? `게임 안 '획득 아이템 정보' 화면의 확률입니다${t.date ? ' (' + t.date + ' 확인)' : ''}. 신화 등급은 주황 글자색으로 추정했습니다.` : '아직 이 불빛의 확률표를 모으는 중입니다.'}</div>
+    </div><div class="stats" id="mstats"></div></div>`;
+  if (!t.items){ $('#mdetail').innerHTML = head + '<div class="empty">이 테이블은 아직 데이터가 없습니다.</div>'; return; }
+  const all = t.items.map(([n, g, p, c]) => ({ n, g, p, c })).sort((a, b) => (b.g - a.g) || (b.p - a.p));
+  const sum = all.reduce((a, o) => a + o.p, 0), legend = all.filter(o => o.g >= 5).reduce((a, o) => a + o.p, 0);
+  const max = all.reduce((m, o) => Math.max(m, o.p), 0) || 1;
+  const groups = [];
+  for (const o of all){
+    if (!groups.length || groups[groups.length - 1].g !== o.g) groups.push({ g: o.g, items: [], sum: 0 });
+    const G = groups[groups.length - 1]; G.items.push(o); G.sum += o.p;
+  }
+  $('#mdetail').innerHTML = head + '<div class="list">' + groups.map(G => `<section class="grp" style="--gc:${gvar(G.g)}">
+      <div class="ghead" style="cursor:default"><i class="gdot"></i><b>${GRADE[G.g][0]}</b><span class="gn">${G.items.length}개</span>
+        <span class="gs">이 등급이 나올 확률<b>${pct(G.sum)}</b></span></div>
+      <div class="gitems">${G.items.map(o => `<div class="row" style="--gc:${gvar(o.g)}">
+        <span class="ico" title="${CAT[o.c]}"><svg><use href="#i-${o.c}"/></svg></span>
+        <span class="nm">${esc(o.n)}</span>
+        <span class="tot"><span class="p">${pct(o.p)}</span><span class="bar"><i style="width:${Math.max(2, o.p / max * 100)}%"></i></span></span>
+        <span class="encs"></span></div>`).join('')}</div></section>`).join('') + '</div>';
+  $('#mstats').innerHTML = `
+    <div class="stat"><b>${all.length}</b><span>나올 수 있는 아이템</span></div>
+    <div class="stat"><b style="color:var(--g5)">${pct(legend)}</b><span>전설 이상</span></div>
+    <div class="stat"><b>${pct(sum)}</b><span>확률 합계</span></div>`;
+}
+function openMaster(id){
+  if (!MASTER.some(t => t.id === id)) id = MASTER[0].id;
+  mcur = id; setKind('master');
+  const h = '#m' + id; if (location.hash !== h) history.replaceState(null, '', h);
+  for (const s of ['#recipeView', '#overView', '#findView']) $(s).hidden = true;
+  $('#masterView').hidden = false; $('#viewSeg').hidden = true;
+  renderMaster();
+}
+
 function setView(v){
+  $('#masterView').hidden = true; $('#viewSeg').hidden = false;
   state.view = v;
   $('#recipeView').hidden = v !== 'recipe';
   $('#overView').hidden = v !== 'overview';
@@ -557,15 +621,17 @@ function openRecipe(kind, n, s = 0){
   }
 }
 function parseHash(){
-  const m = location.hash.match(/^#([ra])(\d+)$/);
-  return m ? { kind: m[1] === 'a' ? 'advanced' : 'normal', n: +m[2] } : null;
+  const m = location.hash.match(/^#([ram])(\d+)$/);
+  return m ? { kind: m[1] === 'a' ? 'advanced' : m[1] === 'm' ? 'master' : 'normal', n: +m[2] } : null;
 }
 
 // events
 $('#kindSeg').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return;
   const k = b.dataset.k;
-  if (state.view === 'overview'){ setKind(k); renderOverview(); return; }   // stay on the overview, just switch its data
+  if (k === 'master') return openMaster(mcur);
+  if (state.view === 'overview' && state.kind !== 'master'){ setKind(k); renderOverview(); return; }   // stay on the overview, just switch its data
   openRecipe(k, defaultStep(k)); });
+$('#mrail').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) openMaster(+b.dataset.m); });
 $('#rail').addEventListener('click', e => { const b = e.target.closest('.rcard'); if (b) openRecipe(state.kind, +b.dataset.r); });
 $('#detail').addEventListener('click', e => {
   const s = e.target.closest('.slot'); if (s){ state.slot = +s.dataset.s; state.glimit = {};
@@ -591,12 +657,15 @@ $('#findInput').addEventListener('input', e => { state.fq = e.target.value; rend
 $('#encFilter').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b){ state.fenc = b.dataset.e; renderFind(); } });
 $('#kindFilter').addEventListener('click', e => { const b = e.target.closest('[data-fk]'); if (b){ state.fkind = b.dataset.fk; renderFind(); } });
 $('#findBody').addEventListener('click', e => { const t = e.target.closest('tr.go'); if (t) openRecipe(t.dataset.k, +t.dataset.r, +t.dataset.s); });
-window.addEventListener('hashchange', () => { const h = parseHash(); if (h && (h.kind !== state.kind || h.n !== state.recipe)) openRecipe(h.kind, h.n); });
+window.addEventListener('hashchange', () => { const h = parseHash(); if (!h) return;
+  if (h.kind === 'master'){ if (state.kind !== 'master' || h.n !== mcur) openMaster(h.n); return; }
+  if (h.kind !== state.kind || h.n !== state.recipe) openRecipe(h.kind, h.n); });
 
 // boot
 (() => {
   const h = parseHash();
-  if (h) return openRecipe(h.kind, h.n);
+  if (h) return h.kind === 'master' ? openMaster(h.n) : openRecipe(h.kind, h.n);
+  if (store.get('alc-kind') === 'master') return openMaster(mcur);
   const kind = store.get('alc-kind') === 'advanced' ? 'advanced' : 'normal';
   openRecipe(kind, defaultStep(kind));
 })();
