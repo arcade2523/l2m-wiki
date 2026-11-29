@@ -91,11 +91,10 @@ const svg = (k, cls = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ?
 
 const NAV = [
   { id: 'home', label: '홈', href: 'index.html' },
-  { id: 'start', label: '처음 시작', href: 'start/index.html' },
   { id: 'guides', label: '공략', href: 'guides/index.html' },
-  { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
-  { id: 'alchemy', label: '연금술', href: 'alchemy/index.html' },
   { id: 'videos', label: '영상', href: 'videos/index.html' },
+  { id: 'alchemy', label: '연금술', href: 'alchemy/index.html' },
+  { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
   { id: 'trade', label: '거래소', href: 'trade/index.html' },
   { id: 'clan', label: '혈맹 모집', href: 'clan/index.html' },
   { id: 'notes', label: '아이디어 노트', href: 'notes/index.html' },
@@ -193,7 +192,7 @@ function home(){
     <h1><b>오락실</b>의 리니지2M 백과사전</h1>
     <p>${SITE.desc}</p>
     <div class="mx-hero-cta">
-      <a class="mx-btn primary" href="{{ROOT}}start/index.html">${svg('start')}처음이라면 여기부터</a>
+      <a class="mx-btn primary" href="{{ROOT}}videos/index.html">${svg('videos')}최신 영상 보기</a>
       <a class="mx-btn" href="{{ROOT}}alchemy/index.html">${svg('alchemy')}연금술 확률표</a>
       <a class="mx-btn" href="${SITE.youtube}" target="_blank" rel="noopener">${svg('yt')}유튜브 채널</a>
     </div>
@@ -321,7 +320,8 @@ function searchPage(){
 
 function videosPage(){
   const first = videos[0];
-  const uploads = 'UU' + json('data/videos.json').channelId.slice(2);
+  // UULV… = YouTube's own live-streams-only playlist for the channel, newest first
+  const lives = 'UULV' + json('data/videos.json').channelId.slice(2);
   page({ file: 'videos/index.html', nav: 'videos', title: '영상', desc: `유튜브 ${channel} 채널의 최신 리니지2M 영상.`, body: `
 <div class="mx-pagehead">
   <h1>영상</h1>
@@ -338,8 +338,8 @@ function videosPage(){
   </div>
 </div>
 <section class="mx-sec">
-  ${head('채널 전체 재생목록', '유튜브가 직접 보내 주는 목록이라 사이트를 다시 만들지 않아도 항상 최신입니다.')}
-  <iframe class="mx-player" src="https://www.youtube-nocookie.com/embed/videoseries?list=${uploads}" title="채널 전체 재생목록" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  ${head('최신 라이브 방송', '가장 최근 라이브 방송부터 재생됩니다. 유튜브가 라이브만 모아 주는 목록이라 방송이 끝나면 자동으로 바뀝니다.')}
+  <iframe class="mx-player" src="https://www.youtube-nocookie.com/embed/videoseries?list=${lives}" title="최신 라이브 방송" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </section>` });
 }
 
