@@ -59,6 +59,9 @@ main{max-width:1240px;margin:0 auto;padding-block:20px 48px}
 .rcard .mname{font-weight:600}
 .mrules{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
 .mrules b{color:var(--ink);font-weight:600;margin-right:6px}
+.mgrp{display:flex;flex-direction:column;gap:8px}
+.mgrp + .mgrp{margin-top:10px}
+.mgrp h3{margin:0;padding:0 4px;font-size:13px;font-weight:600;color:var(--muted)}
 
 /* slot markers */
 /* slot dots: colour = highest grade that slot can give; a white symbol inside marks 마력석 / 룬 / 펜던트 */
@@ -536,12 +539,16 @@ function renderFind(){
 // master alchemy: one drop table per light colour + material set (hand-entered, data/alchemy-raw/_master.json)
 let mcur = 1;
 function renderMaster(){
-  $('#mrail').innerHTML = MASTER.map(t => `
+  // group cards by material set (in data order), 황금 before 보라 inside each group
+  const sets = [];
+  for (const m of MASTER){ const key = m.mats.join(' · '); let s = sets.find(x => x.key === key); if (!s) sets.push(s = { key, list: [] }); s.list.push(m); }
+  const LORDER = ['황금', '보라'];
+  $('#mrail').innerHTML = sets.map(s => `<div class="mgrp"><h3>${esc(s.key || '재료 미정')}</h3>${s.list.sort((a, b) => LORDER.indexOf(a.light) - LORDER.indexOf(b.light)).map(t => `
     <button class="rcard${t.items ? '' : ' nodata'}" data-m="${t.id}" aria-current="${t.id === mcur}">
       <span class="step light" style="--lc:${LIGHT[t.light] || 'var(--muted)'}" aria-hidden="true">·</span>
       <span class="mname">${esc(t.light)} 불빛</span>
-      <span class="mat">${t.mats.length ? esc(t.mats.join(' · ')) : '데이터 모으는 중'}</span>
-    </button>`).join('');
+      <span class="mat">${t.items ? '전설 이상 ' + pct(t.items.filter(i => i[1] >= 5).reduce((a, i) => a + i[2], 0)) : '데이터 모으는 중'}</span>
+    </button>`).join('')}</div>`).join('');
   const t = MASTER.find(x => x.id === mcur) || MASTER[0];
   const head = `<div class="dhead"><div>
       <h2><span style="color:${LIGHT[t.light] || 'inherit'}">${esc(t.light)} 불빛</span><small>마스터 연금</small></h2>
