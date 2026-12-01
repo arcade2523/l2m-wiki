@@ -58,6 +58,12 @@ function load(kind, prefix, field){
   });
 }
 const kinds = { normal: load('normal', 'n', 'normal'), advanced: load('advanced', 'a', 'top') };
+// hand-written strategy cards (_goals_normal.json): what players aim for in each step, attached as recipe.goal
+for (const g of JSON.parse(fs.readFileSync(path.join(RAW, '_goals_normal.json'), 'utf8')).goals){
+  const r = kinds.normal.find(x => x.n === g.n);
+  if (!r) throw new Error('_goals_normal.json: no step ' + g.n);
+  const { n, ...goal } = g; r.goal = goal;
+}
 // master alchemy: hand-entered drop tables (_master.json), kept apart from the step/slot data.
 // items → [name, grade(1..6, 6 = 신화), p×10000, cat]
 const MASTER = JSON.parse(fs.readFileSync(path.join(RAW, "_master.json"), "utf8"));

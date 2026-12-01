@@ -79,6 +79,30 @@
 .irow .nm{color:var(--gc);font-weight:500}
 .irow .p{font-family:'IBM Plex Mono',monospace;text-align:right}
 .irow .enc{grid-column:1/-1;font-size:12px;color:var(--muted)}
+/* strategy card: what players aim for with this step */
+.orb.goal::after{content:'목표';position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:10px;font-weight:700;color:#1a1305;background:#e9b949;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.orb.goal{outline:2px dashed #e9b949;outline-offset:4px}
+.orb.goal.sub{outline-color:color-mix(in srgb,#e9b949 50%,transparent)}
+.orb.goal.sub::after{content:'덤';background:color-mix(in srgb,#e9b949 55%,#1d2733);color:#fff}
+.goalc{margin-top:16px;border-color:color-mix(in srgb,#e9b949 55%,var(--line))}
+.goalc[hidden]{display:none}
+.goalc .gt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:6px}
+.goalc .gt h2{margin:0}
+.goalc .gt .tag{font-size:12px;font-weight:700;color:#1a1305;background:#e9b949;border-radius:4px;padding:2px 7px}
+.goalc .gt .nm{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.lights{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin:8px 0 12px}
+.lights span{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.lights span i{width:10px;height:10px;border-radius:50%;background:var(--lc)}
+.lights span.on{border-color:#e9b949;color:var(--ink);font-weight:700;box-shadow:0 0 0 1px #e9b949}
+.lights span.off{text-decoration:line-through;opacity:.7}
+.grow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+.grow .sl{font-weight:600}
+.grow .lb{font-weight:600}
+.grow.main .lb{color:#c8901a}
+.grow.main .sl::after{content:' ★';color:#e9b949}
+.grow .pc{font-family:'IBM Plex Mono',monospace}
+.grow .its{grid-column:2/-1;font-size:12px;color:var(--muted);line-height:1.6}
+.grow.dim .lb{color:var(--muted);font-weight:400}
 .stepsel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}
 .stepsel select{font:inherit;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 </style>
@@ -116,6 +140,8 @@
     <p class="note" id="bagNote"></p>
   </aside>
 </div>
+
+<section class="card goalc" id="goal" hidden aria-live="polite"></section>
 
 <div class="out">
   <section class="card">
@@ -200,21 +226,43 @@ function render(){
   }).join('');
   $('#orbs').innerHTML = ORB_POS.map(([x, y], k) => {
     const sg = data ? slotGrades(r.slots[k]) : null, g = sg ? sg.top : -1;
-    return `<button type="button" class="orb" data-s="${k}" style="left:${x}%;top:${y}%;${g >= 0 ? `--oc:${gvar(g)}` : ''}" ${data ? `aria-pressed="${S.slot === k}" aria-expanded="${S.pop === k}"` : 'disabled'}
+    const gs = data && r.goal && r.goal.slots.find(x => x.s === k + 1);
+    return `<button type="button" class="orb${gs ? ' goal' + (gs.main ? '' : ' sub') : ''}" data-s="${k}" style="left:${x}%;top:${y}%;${g >= 0 ? `--oc:${gvar(g)}` : ''}" ${data ? `aria-pressed="${S.slot === k}" aria-expanded="${S.pop === k}"` : 'disabled'}
       aria-label="결과 슬롯 ${k + 1}${g >= 0 ? ', 최고 ' + GRADE[g][0] : ''}"><span><b>${k + 1}</b>${g >= 0 ? GRADE[g][0] : ''}</span></button>`;
   }).join('');
   $('#warn').classList.toggle('bad', S.mats.length > 0 && !ruleOk() && !S.manual);
   $('#coreSt').textContent = st ? `${st.n}단계` : S.mats.length ? '알 수 없는 조합' : '재료를 넣어 주세요';
   $('#coreSub').textContent = st ? (st.how === 'manual' ? '직접 고른 단계' : st.alt && st.alt.length ? `${st.alt.join('·')}단계와 같은 조합` : '조합표와 일치') : S.mats.length ? '조합표에 없는 재료입니다' : '';
   $('#stepPick').value = String(S.manual);
-  renderBag(); renderPred(r); renderItems(r); renderPop(r);
+  renderBag(); renderGoal(r); renderPred(r); renderItems(r); renderPop(r);
+}
+
+// strategy card (data/alchemy-raw/_goals_normal.json)
+const LIGHTS = [['회색', '#9aa3ad'], ['파란색', '#4a90e2'], ['황금', '#e9b949']];
+function renderGoal(r){
+  const el = $('#goal'), G = r && r.has && r.goal;
+  if (!G){ el.hidden = true; return; }
+  const hit = (x, [i, e]) => (!x.cat || ITEMS[i][1] === x.cat) && (x.enc == null || e === x.enc) && (!x.grade || ITEMS[i][2] >= x.grade);
+  const rows = [1, 2, 3, 4, 5].map(s => {
+    const x = G.slots.find(o => o.s === s);
+    if (!x) return `<div class="grow dim"><span class="sl">슬롯 ${s}</span><span class="lb">${(G.unsure || []).includes(s) ? '아직 정리 중' : '노리지 않음'}</span><span></span></div>`;
+    const ent = r.slots[s - 1].filter(e => hit(x, e)), p = ent.reduce((a, e) => a + e[2], 0);
+    const names = [...new Set(ent.map(([i, e]) => (e ? `+${e} ` : '') + ITEMS[i][0]))];
+    return `<div class="grow${x.main ? ' main' : ''}"><span class="sl">슬롯 ${s}</span><span class="lb">${esc(x.label)}</span><span class="pc">${pct(p)}</span>
+      <span class="its">${names.length > 8 ? esc(names.slice(0, 8).join(', ')) + ` 외 ${names.length - 8}종` : esc(names.join(', '))}</span></div>`;
+  }).join('');
+  el.innerHTML = `<div class="gt"><span class="tag">공략</span><h2>${esc(G.title)}</h2>${G.names ? `<span class="nm">${esc(G.names.join(' · '))}</span>` : ''}</div>
+    ${G.light ? `<div class="lights">연성 예측 불빛 ${LIGHTS.map(([n, c]) => `<span class="${n === G.light ? 'on' : 'off'}" style="--lc:${c}"><i></i>${n}${n === G.light ? '만 진행' : ''}</span>`).join('')}</div>` : ''}
+    ${G.note ? `<p class="hint">${esc(G.note)}</p>` : ''}
+    <p class="hint">오른쪽 숫자는 그 슬롯에서 목표 아이템이 나올 확률(${r.n}단계 자료)입니다. 슬롯을 눌러 전체 목록도 볼 수 있어요.</p>${rows}`;
+  el.hidden = false;
 }
 
 function renderBag(){
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === S.tab));
   if (S.tab === 'combo'){
     $('#grid').innerHTML = `<div class="combos" style="grid-column:1/-1">${RECIPES.filter(r => r.mats.length).map(r => r.mats.map(m =>
-      `<button type="button" data-combo="${esc(m)}"><b>${r.n}단계</b>${esc(m.split(',').map(t => fullName(t.trim())).join(' · '))}</button>`).join('')).join('')}</div>`;
+      `<button type="button" data-combo="${esc(m)}"><b>${r.goal ? '★ ' : ''}${r.n}단계</b>${esc(m.split(',').map(t => fullName(t.trim())).join(' · '))}</button>`).join('')).join('')}</div>`;
     $('#bagNote').textContent = '조합을 누르면 연금판에 그대로 넣습니다.';
     return;
   }
