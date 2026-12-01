@@ -141,15 +141,16 @@ const pct = v => { const p = v / 10000; return (p >= 1 ? p.toFixed(2) : p >= .01
 
 // material tokens as written in the source data:
 //   파 = 희귀, 녹 = 고급, 영 = 영웅
-//   X/Y      = 희귀 방어구, 안전 인챈트 +Y 짜리를 +X까지 강화한 것 (8/6 = 안전 6 방어구 +8)
-//   영웅X/Y  = 같은 뜻의 영웅 방어구 · 희귀+7무기 = 희귀 무기 +7
+//   X/Y      = 안전 인챈트 +Y 짜리를 +X까지 강화한 희귀 장비: Y가 4·6이면 방어구(8/6 = 안전 6 방어구 +8), Y가 0이면 장신구(3/0 = 장신구 +3)
+//   영웅X/Y  = 같은 뜻의 영웅 장비 · 희귀+7무기 = 희귀 무기 +7
 function tokInfo(t){
   if (t === '녹') return { g: 2, label: '고급', basic: true };
   if (t === '파') return { g: 3, label: '희귀', basic: true };
   if (t === '영') return { g: 4, label: '영웅', basic: true };
   const hero = t.startsWith('영웅'), rest = t.replace(/^(영웅|희귀)/, ''), g = hero ? 4 : 3;
   let m = rest.match(/^(\d+)\/(\d+)$/);
-  if (m) return { g, label: `+${m[1]} 방어구`, sub: `${hero ? '영웅' : '희귀'} · 안전 ${m[2]}`, full: `${hero ? '영웅' : '희귀'} 방어구 +${m[1]} (안전 인챈트 ${m[2]})`, sort: [g, 1, +m[2], +m[1]] };
+  if (m){ const acc = m[2] === '0', kind = acc ? '장신구' : '방어구', gn = hero ? '영웅' : '희귀';
+    return { g, label: `+${m[1]} ${kind}`, sub: acc ? gn : `${gn} · 안전 ${m[2]}`, full: acc ? `${gn} 장신구 +${m[1]}` : `${gn} 방어구 +${m[1]} (안전 인챈트 ${m[2]})`, sort: [g, acc ? 1 : 2, +m[2], +m[1]] }; }
   m = rest.match(/^\+(\d+)무기$/);
   if (m) return { g, label: `+${m[1]} 무기`, sub: hero ? '영웅' : '희귀', full: `${hero ? '영웅' : '희귀'} 무기 +${m[1]}`, sort: [g, 0, 0, +m[1]] };
   return { g, label: t, sub: '원본 표기', full: t, sort: [g, 2, 0, 0] };
@@ -221,7 +222,7 @@ function renderBag(){
   $('#grid').innerHTML = list.map(t => { const i = tokInfo(t);
     return `<button type="button" class="tile" data-t="${esc(t)}" style="--tc:${gvar(i.g)}" title="${esc(fullName(t))}"><i></i>${esc(i.label)}${i.sub ? `<small>${esc(i.sub)}</small>` : ''}</button>`; }).join('');
   $('#bagNote').textContent = S.tab === 'special'
-    ? '안전 6 · +8 방어구 = 안전 인챈트가 +6인 방어구를 +8까지 강화한 것입니다.'
+    ? '+8 방어구 · 안전 6 = 안전 인챈트가 +6인 방어구를 +8까지 강화한 것입니다. 장신구는 안전 인챈트가 없습니다.'
     : '재료를 누르면 빈 칸에 들어가고, 연금판의 재료를 누르면 빠집니다. 최대 5개.';
 }
 
