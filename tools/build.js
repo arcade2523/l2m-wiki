@@ -395,7 +395,12 @@ function alchemyPage(){
   must(/<header class="top">[\s\S]*?<\/header>/.test(markup), 'header missing');
   markup = markup
     .replace(/<header class="top">[\s\S]*?<\/header>/, `
-<div class="mx-pagehead"><h1>연금술 확률표</h1><p>단계와 슬롯을 고르면 나올 수 있는 아이템을 등급이 높은 순서로 보여 줍니다. '아이템으로 찾기'에서는 원하는 아이템이 가장 잘 나오는 레시피를 찾습니다. <a href="sim.html"><b>일반 연금 시뮬레이터 →</b></a></p></div>
+<div class="mx-pagehead"><h1>연금술 확률표</h1><p>단계와 슬롯을 고르면 나올 수 있는 아이템을 등급이 높은 순서로 보여 줍니다. '아이템으로 찾기'에서는 원하는 아이템이 가장 잘 나오는 레시피를 찾습니다.</p>
+<div class="alc-sims"><span>연금 시뮬레이터</span>
+  <a class="mx-btn primary" href="sim.html">${svg('alchemy')}일반 연금 시뮬레이터</a>
+  <span class="mx-btn soon" aria-disabled="true">상급 연금 시뮬레이터<small>준비 중</small></span>
+  <span class="mx-btn soon" aria-disabled="true">마스터 연금 시뮬레이터<small>준비 중</small></span>
+</div></div>
 <div class="alc-bar">
   <span id="brandSub">리니지2M · 일반 연금</span>
   <div class="seg" role="group" aria-label="연금 종류" id="kindSeg">
