@@ -1,0 +1,263 @@
+<!-- Alchemy simulator (일반 연금). Built by tools/build.js simPage() into alchemy/sim.html.
+     Sections: style block, page markup, script block. Data comes from data/alchemy.json.
+     It only shows what the in-game result table would list for the chosen materials; it does not roll. -->
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media (max-width:900px){.sim{grid-template-columns:1fr}}
+
+/* the board is always dark, like the in-game screen */
+.board{--bd:#0e131a;--bd2:#18202b;--rim:#3a4a5c;--glow:#7fd4e6;--txt:#d9e1ea;--dim:#8796a8;
+  position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#223041 0,var(--bd2) 38%,var(--bd) 75%);
+  color:var(--txt);aspect-ratio:16/12;min-height:380px;user-select:none}
+.board svg.circle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.board .warn{position:absolute;left:16px;top:12px;right:16px;font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center}
+.board .warn i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#c9cfd8;color:#111;font-style:normal;font-weight:700;font-size:12px;flex:none}
+.board .warn.bad{color:#ffb4a8}
+.board .warn.bad i{background:#ff8a78}
+
+.orb,.mslot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center}
+.orb{width:11%;aspect-ratio:1;border:2px solid var(--rim);background:radial-gradient(circle,#1d2733 0,#121821 70%);font:inherit;font-size:11px;color:var(--dim);line-height:1.2;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.orb b{display:block;font-size:13px;color:var(--oc,var(--txt))}
+.orb[disabled]{cursor:default}
+.orb:not([disabled]){border-color:color-mix(in srgb,var(--oc) 70%,var(--rim))}
+.orb[aria-pressed="true"]{border-color:var(--oc);box-shadow:0 0 0 2px var(--oc),0 0 26px var(--oc)}
+.mslot{width:9%;aspect-ratio:1;border:2px solid #4f8fa0;background:rgba(10,14,20,.55);cursor:pointer;font:inherit;font-size:11px;font-weight:600;color:var(--txt);padding:2px;line-height:1.15;word-break:keep-all}
+.mslot.next{border-color:var(--glow);box-shadow:0 0 12px rgba(127,212,230,.6)}
+.mslot.full{border-color:var(--mc);background:radial-gradient(circle,color-mix(in srgb,var(--mc) 45%,#0e131a) 0,#0e131a 80%)}
+.mslot:focus-visible,.orb:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+
+.core{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:19%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--dim);padding:8px}
+.core .st{font-size:15px;font-weight:700;color:var(--txt)}
+
+.bbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center}
+.bbar button{border:1px solid #3a4a5c;background:#1b232e;color:var(--txt);font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:6px;cursor:pointer}
+.bbar span{font-size:12px;color:var(--dim)}
+
+/* material bag */
+.bag{border-radius:14px;background:#141a22;color:#d9e1ea;padding:12px;display:flex;flex-direction:column;gap:10px}
+.bag .tabs{display:flex;gap:4px;flex-wrap:wrap}
+.bag .tabs button{flex:1;border:0;background:#1d2530;color:#8796a8;font:inherit;font-size:13px;padding:7px 4px;border-radius:6px;cursor:pointer}
+.bag .tabs button[aria-pressed="true"]{background:#2b3644;color:#fff;box-shadow:inset 0 -2px 0 #e9a050}
+.bag .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;max-height:440px;overflow:auto}
+.tile{border:1px solid #2b3644;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 28%,#1a212b),#141a22);color:#e8edf3;border-radius:8px;padding:8px 4px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.25}
+.tile i{width:12px;height:12px;border-radius:3px;background:var(--tc)}
+.tile small{font-size:11px;font-weight:400;color:#9fb0c3}
+.tile:hover{border-color:var(--tc)}
+.bag .note{font-size:12px;color:#8796a8;margin:0;line-height:1.5}
+.bag .combos{display:flex;flex-direction:column;gap:6px}
+.bag .combos button{text-align:left;border:1px solid #2b3644;background:#1a212b;color:#d9e1ea;font:inherit;font-size:12px;padding:7px 8px;border-radius:6px;cursor:pointer;line-height:1.45}
+.bag .combos button b{color:#e9a050;margin-right:6px}
+
+/* result table */
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:900px){.out{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 10px}
+.card .hint{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
+.pred{width:100%;border-collapse:collapse;font-size:13px}
+.pred th,.pred td{padding:7px 4px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace}
+.pred th:first-child,.pred td:first-child{text-align:left;font-family:inherit}
+.pred thead th{border-top:0;color:var(--muted);font-weight:500;font-family:inherit}
+.pred tbody tr{cursor:pointer}
+.pred tbody tr[aria-selected="true"]{background:var(--sunken)}
+.pred tbody tr:hover{background:var(--sunken)}
+.stabs{display:flex;gap:4px;margin-bottom:10px}
+.stabs button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;padding:6px 0;border-radius:6px;cursor:pointer}
+.stabs button[aria-pressed="true"]{border-color:var(--sc);color:var(--ink);box-shadow:inset 0 -2px 0 var(--sc);font-weight:600}
+.ghd{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:13px;font-weight:600;color:var(--gc)}
+.ghd span{margin-left:auto;color:var(--muted);font-weight:400;font-family:'IBM Plex Mono',monospace}
+.irow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.irow .nm{color:var(--gc);font-weight:500}
+.irow .p{font-family:'IBM Plex Mono',monospace;text-align:right}
+.irow .enc{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.stepsel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}
+.stepsel select{font:inherit;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+</style>
+
+<div class="mx-pagehead"><h1>일반 연금 시뮬레이터</h1><p>오른쪽에서 재료를 눌러 연금판에 넣으면, 그 재료로 몇 단계 연금이 되고 결과 슬롯마다 어떤 아이템이 몇 %로 나오는지 아래에 바로 보여 줍니다. 확률은 <a href="index.html">연금술 확률표</a>와 같은 자료입니다.</p></div>
+
+<div class="mx-sec">
+<div class="sim">
+  <section class="board" aria-label="연금판">
+    <svg class="circle" viewBox="0 0 1600 1200" aria-hidden="true">
+      <g fill="none" stroke="#3a4a5c" stroke-width="3" opacity=".75">
+        <circle cx="800" cy="576" r="500"/><circle cx="800" cy="576" r="468" stroke-dasharray="4 14"/>
+        <circle cx="800" cy="576" r="190"/><circle cx="800" cy="576" r="146" opacity=".6"/>
+        <path d="M800 76 L1233 826 L367 826 Z"/><path d="M800 1076 L367 326 L1233 326 Z" opacity=".55"/>
+        <path d="M300 576 H1300 M800 76 V1076" opacity=".35"/>
+        <path d="M800 386 L930 576 L800 766 L670 576 Z" opacity=".6"/>
+      </g>
+    </svg>
+    <div class="warn" id="warn"><i>!</i><span>연금 재료는 최소 희귀 등급 2개 이상, 고급 등급 1개 이상이 필요합니다.</span></div>
+    <div id="orbs"></div>
+    <div class="core"><div><div class="st" id="coreSt">재료를 넣어 주세요</div><div id="coreSub"></div></div></div>
+    <div id="mslots"></div>
+    <div class="bbar"><button id="clear" type="button">비우기</button><span>위쪽 동그라미(결과 슬롯)를 누르면 그 슬롯의 아이템 목록이 열립니다</span></div>
+  </section>
+
+  <aside class="bag" aria-label="재료">
+    <div class="tabs" role="group" aria-label="재료 종류" id="tabs">
+      <button data-t="all" aria-pressed="true">전체</button>
+      <button data-t="basic" aria-pressed="false">등급</button>
+      <button data-t="special" aria-pressed="false">강화 장비</button>
+      <button data-t="combo" aria-pressed="false">조합표</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="bagNote"></p>
+  </aside>
+</div>
+
+<div class="out">
+  <section class="card">
+    <h2>결과 슬롯 요약</h2>
+    <div id="pred"><p class="hint">재료를 넣으면 이 조합의 단계와 슬롯별 등급 확률이 나옵니다.</p></div>
+    <div class="stepsel"><label for="stepPick">조합표에 없는 재료면 단계를 직접 고르기</label><select id="stepPick"></select></div>
+  </section>
+  <section class="card" aria-live="polite">
+    <h2>획득 아이템 정보</h2>
+    <div id="items"><p class="hint">재료를 넣으면 결과 슬롯의 아이템과 확률이 여기에 나옵니다.</p></div>
+  </section>
+</div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const ITEMS = DATA.items, RECIPES = DATA.kinds.normal;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const GRADE = {0:['기타','--g0'],1:['일반','--g0'],2:['고급','--g2'],3:['희귀','--g3'],4:['영웅','--g4'],5:['전설','--g5'],6:['신화','--g6']};
+const gvar = g => `var(${(GRADE[g] || GRADE[0])[1]})`;
+const pct = v => { const p = v / 10000; return (p >= 1 ? p.toFixed(2) : p >= .01 ? p.toFixed(3) : p.toFixed(4)) + '%'; };
+
+// material tokens as written in the source data:
+//   파 = 희귀, 녹 = 고급, 영 = 영웅
+//   X/Y      = 희귀 방어구, 안전 인챈트 +Y 짜리를 +X까지 강화한 것 (8/6 = 안전 6 방어구 +8)
+//   영웅X/Y  = 같은 뜻의 영웅 방어구 · 희귀+7무기 = 희귀 무기 +7
+function tokInfo(t){
+  if (t === '녹') return { g: 2, label: '고급', basic: true };
+  if (t === '파') return { g: 3, label: '희귀', basic: true };
+  if (t === '영') return { g: 4, label: '영웅', basic: true };
+  const hero = t.startsWith('영웅'), rest = t.replace(/^(영웅|희귀)/, ''), g = hero ? 4 : 3;
+  let m = rest.match(/^(\d+)\/(\d+)$/);
+  if (m) return { g, label: `+${m[1]} 방어구`, sub: `${hero ? '영웅' : '희귀'} · 안전 ${m[2]}`, full: `${hero ? '영웅' : '희귀'} 방어구 +${m[1]} (안전 인챈트 ${m[2]})`, sort: [g, 1, +m[2], +m[1]] };
+  m = rest.match(/^\+(\d+)무기$/);
+  if (m) return { g, label: `+${m[1]} 무기`, sub: hero ? '영웅' : '희귀', full: `${hero ? '영웅' : '희귀'} 무기 +${m[1]}`, sort: [g, 0, 0, +m[1]] };
+  return { g, label: t, sub: '원본 표기', full: t, sort: [g, 2, 0, 0] };
+}
+const fullName = t => { const i = tokInfo(t); return i.full || i.label; };
+const keyOf = arr => arr.slice().sort().join(',');
+const COMBO = new Map();            // sorted material key → [step numbers]
+const SPECIAL = new Set();
+for (const r of RECIPES) for (const m of r.mats){
+  const toks = m.split(',').map(s => s.trim());
+  toks.forEach(t => { if (!tokInfo(t).basic) SPECIAL.add(t); });
+  const k = keyOf(toks); if (!COMBO.has(k)) COMBO.set(k, []); if (!COMBO.get(k).includes(r.n)) COMBO.get(k).push(r.n);
+}
+const cmpSort = (a, b) => { const x = tokInfo(a).sort, y = tokInfo(b).sort; for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+const TOKENS = ['녹', '파', '영', ...[...SPECIAL].sort(cmpSort)];
+
+const S = { mats: [], tab: 'all', manual: 0, slot: 0 };
+
+// board geometry (percent of the board box)
+const ORB_POS = [[19, 40], [32, 25], [50, 20], [68, 25], [81, 40]];
+const SLOT_POS = [[31, 68], [40.5, 75], [50, 77.5], [59.5, 75], [69, 68]];
+
+function step(){
+  if (S.manual) return { n: S.manual, how: 'manual' };
+  if (!S.mats.length) return null;
+  const hit = COMBO.get(keyOf(S.mats));
+  return hit ? { n: hit[0], how: 'combo', alt: hit.slice(1) } : null;
+}
+const recipe = n => RECIPES.find(r => r.n === n);
+function slotGrades(entries){
+  const s = {}; let tot = 0;
+  for (const [i, , p] of entries){ const g = ITEMS[i][2]; s[g] = (s[g] || 0) + p; tot += p; }
+  return { s, tot, top: entries.length ? Math.max(...Object.keys(s).map(Number)) : -1 };
+}
+const atLeast = (sg, g) => Object.entries(sg.s).reduce((a, [h, p]) => a + (+h >= g ? p : 0), 0);
+function ruleOk(){
+  const rare = S.mats.filter(t => tokInfo(t).g >= 3).length;
+  return S.mats.length >= 3 ? rare >= 2 : S.mats.length === 2 && S.mats.every(t => tokInfo(t).g >= 4);
+}
+
+function render(){
+  const st = step(), r = st && recipe(st.n), data = r && r.has;
+  $('#mslots').innerHTML = SLOT_POS.map(([x, y], k) => {
+    const t = S.mats[k], info = t && tokInfo(t);
+    return `<button type="button" class="mslot${t ? ' full' : k === S.mats.length ? ' next' : ''}" data-k="${k}" style="left:${x}%;top:${y}%;${t ? `--mc:${gvar(info.g)}` : ''}"
+      ${t ? `title="${esc(fullName(t))} (누르면 빼기)"` : ''} aria-label="${t ? `재료 ${k + 1}: ${esc(fullName(t))}, 누르면 빼기` : `빈 재료 칸 ${k + 1}`}">${t ? esc(info.label) : ''}</button>`;
+  }).join('');
+  $('#orbs').innerHTML = ORB_POS.map(([x, y], k) => {
+    const sg = data ? slotGrades(r.slots[k]) : null, g = sg ? sg.top : -1;
+    return `<button type="button" class="orb" data-s="${k}" style="left:${x}%;top:${y}%;${g >= 0 ? `--oc:${gvar(g)}` : ''}" ${data ? `aria-pressed="${S.slot === k}"` : 'disabled'}
+      aria-label="결과 슬롯 ${k + 1}${g >= 0 ? ', 최고 ' + GRADE[g][0] : ''}"><span><b>${k + 1}</b>${g >= 0 ? GRADE[g][0] : ''}</span></button>`;
+  }).join('');
+  $('#warn').classList.toggle('bad', S.mats.length > 0 && !ruleOk() && !S.manual);
+  $('#coreSt').textContent = st ? `${st.n}단계` : S.mats.length ? '알 수 없는 조합' : '재료를 넣어 주세요';
+  $('#coreSub').textContent = st ? (st.how === 'manual' ? '직접 고른 단계' : st.alt && st.alt.length ? `${st.alt.join('·')}단계와 같은 조합` : '조합표와 일치') : S.mats.length ? '조합표에 없는 재료입니다' : '';
+  $('#stepPick').value = String(S.manual);
+  renderBag(); renderPred(r); renderItems(r);
+}
+
+function renderBag(){
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === S.tab));
+  if (S.tab === 'combo'){
+    $('#grid').innerHTML = `<div class="combos" style="grid-column:1/-1">${RECIPES.filter(r => r.mats.length).map(r => r.mats.map(m =>
+      `<button type="button" data-combo="${esc(m)}"><b>${r.n}단계</b>${esc(m.split(',').map(t => fullName(t.trim())).join(' · '))}</button>`).join('')).join('')}</div>`;
+    $('#bagNote').textContent = '조합을 누르면 연금판에 그대로 넣습니다.';
+    return;
+  }
+  const list = TOKENS.filter(t => S.tab === 'all' || (S.tab === 'basic') === !!tokInfo(t).basic);
+  $('#grid').innerHTML = list.map(t => { const i = tokInfo(t);
+    return `<button type="button" class="tile" data-t="${esc(t)}" style="--tc:${gvar(i.g)}" title="${esc(fullName(t))}"><i></i>${esc(i.label)}${i.sub ? `<small>${esc(i.sub)}</small>` : ''}</button>`; }).join('');
+  $('#bagNote').textContent = S.tab === 'special'
+    ? '안전 6 · +8 방어구 = 안전 인챈트가 +6인 방어구를 +8까지 강화한 것입니다.'
+    : '재료를 누르면 빈 칸에 들어가고, 연금판의 재료를 누르면 빠집니다. 최대 5개.';
+}
+
+function renderPred(r){
+  if (!r){ $('#pred').innerHTML = `<p class="hint">${S.mats.length ? '조합표에 없는 재료입니다. 재료를 바꾸거나 아래에서 단계를 직접 고르세요.' : '재료를 넣으면 이 조합의 단계와 슬롯별 등급 확률이 나옵니다.'}</p>`; return; }
+  if (!r.has){ $('#pred').innerHTML = `<p class="hint">${r.n}단계는 원본 사이트에 결과 확률 데이터가 없습니다.</p>`; return; }
+  const rows = r.slots.map(slotGrades);
+  $('#pred').innerHTML = `<p class="hint"><b>${r.n}단계</b> · 슬롯마다 그 등급 이상이 나올 확률입니다. 줄을 누르면 오른쪽에 그 슬롯의 아이템이 나옵니다. <a href="index.html#r${r.n}">확률표에서 보기</a></p>
+  <table class="pred"><thead><tr><th>슬롯</th><th style="color:var(--g5)">전설↑</th><th style="color:var(--g4)">영웅↑</th><th style="color:var(--g3)">희귀↑</th><th>합계</th></tr></thead><tbody>
+  ${rows.map((x, k) => `<tr data-s="${k}" aria-selected="${S.slot === k}"><td>슬롯 ${k + 1}</td><td>${pct(atLeast(x, 5))}</td><td>${pct(atLeast(x, 4))}</td><td>${pct(atLeast(x, 3))}</td><td>${pct(x.tot)}</td></tr>`).join('')}
+  </tbody></table>`;
+}
+
+function renderItems(r){
+  if (!r || !r.has){ $('#items').innerHTML = `<p class="hint">재료를 넣으면 결과 슬롯의 아이템과 확률이 여기에 나옵니다.</p>`; return; }
+  const entries = r.slots[S.slot], by = new Map();
+  for (const [i, enc, p] of entries){ if (!by.has(i)) by.set(i, { i, g: ITEMS[i][2], tot: 0, encs: [] }); const o = by.get(i); o.tot += p; o.encs.push([enc, p]); }
+  const list = [...by.values()].sort((a, b) => b.g - a.g || b.tot - a.tot);
+  const tot = list.reduce((a, o) => a + o.tot, 0);
+  const tabs = r.slots.map((e, k) => { const g = slotGrades(e).top; return `<button type="button" data-s="${k}" aria-pressed="${S.slot === k}" style="--sc:${g >= 0 ? gvar(g) : 'var(--line)'}">슬롯 ${k + 1}</button>`; }).join('');
+  let html = `<div class="stabs" role="group" aria-label="결과 슬롯">${tabs}</div><p class="hint">${r.n}단계 슬롯 ${S.slot + 1} · ${list.length}종 · 합계 ${pct(tot)}${tot < 999000 ? ` (원본 자료에 빠진 ${pct(1000000 - tot)}가 있습니다)` : ''}</p>`;
+  let g0 = null;
+  for (const o of list){
+    if (o.g !== g0){ g0 = o.g; const gs = list.filter(x => x.g === g0).reduce((a, x) => a + x.tot, 0);
+      html += `<div class="ghd" style="--gc:${gvar(g0)}">${GRADE[g0][0]}<span>${pct(gs)}</span></div>`; }
+    const encs = o.encs.filter(e => e[0]).length ? o.encs.sort((a, b) => a[0] - b[0]).map(([e, p]) => `+${e} ${pct(p)}`).join(' · ') : '';
+    html += `<div class="irow" style="--gc:${gvar(o.g)}"><span class="nm">${esc(ITEMS[o.i][0])}</span><span class="p">${pct(o.tot)}</span>${encs ? `<span class="enc">${encs}</span>` : ''}</div>`;
+  }
+  $('#items').innerHTML = html;
+}
+
+// events
+const pickSlot = k => { S.slot = k; render(); };
+$('#grid').addEventListener('click', e => {
+  const c = e.target.closest('[data-combo]');
+  if (c){ S.mats = c.dataset.combo.split(',').map(s => s.trim()); S.manual = 0; render(); return; }
+  const b = e.target.closest('[data-t]'); if (!b || S.mats.length >= 5) return;
+  S.mats.push(b.dataset.t); S.manual = 0; render();
+});
+$('#mslots').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b || !S.mats[+b.dataset.k]) return; S.mats.splice(+b.dataset.k, 1); render(); });
+$('#orbs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b && !b.disabled) pickSlot(+b.dataset.s); });
+$('#pred').addEventListener('click', e => { const t = e.target.closest('tr[data-s]'); if (t) pickSlot(+t.dataset.s); });
+$('#items').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b) pickSlot(+b.dataset.s); });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b){ S.tab = b.dataset.t; renderBag(); } });
+$('#clear').addEventListener('click', () => { S.mats = []; S.manual = 0; render(); });
+$('#stepPick').innerHTML = '<option value="0">재료 조합으로 정하기</option>' + RECIPES.map(r => `<option value="${r.n}"${r.has ? '' : ' disabled'}>${r.n}단계${r.has ? '' : ' (데이터 없음)'}</option>`).join('');
+$('#stepPick').addEventListener('change', e => { S.manual = +e.target.value; render(); });
+render();
+</script>

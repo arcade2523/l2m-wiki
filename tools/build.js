@@ -395,7 +395,7 @@ function alchemyPage(){
   must(/<header class="top">[\s\S]*?<\/header>/.test(markup), 'header missing');
   markup = markup
     .replace(/<header class="top">[\s\S]*?<\/header>/, `
-<div class="mx-pagehead"><h1>연금술 확률표</h1><p>단계와 슬롯을 고르면 나올 수 있는 아이템을 등급이 높은 순서로 보여 줍니다. '아이템으로 찾기'에서는 원하는 아이템이 가장 잘 나오는 레시피를 찾습니다.</p></div>
+<div class="mx-pagehead"><h1>연금술 확률표</h1><p>단계와 슬롯을 고르면 나올 수 있는 아이템을 등급이 높은 순서로 보여 줍니다. '아이템으로 찾기'에서는 원하는 아이템이 가장 잘 나오는 레시피를 찾습니다. <a href="sim.html"><b>일반 연금 시뮬레이터 →</b></a></p></div>
 <div class="alc-bar">
   <span id="brandSub">리니지2M · 일반 연금</span>
   <div class="seg" role="group" aria-label="연금 종류" id="kindSeg">
@@ -414,6 +414,17 @@ function alchemyPage(){
   must(script.includes('"kinds"'), 'data placeholder missing');
   page({ file: 'alchemy/index.html', nav: 'alchemy', title: '연금술 확률표', desc: '리니지2M 일반·상급 연금의 단계별 슬롯 확률과 아이템 역검색.',
     head: `<style>${css}</style>\n`, body: markup, scripts: script + '\n' });
+}
+
+// Alchemy simulator: src/alchemy-sim.src.html = <style> + markup + <script>, data injected like the table page.
+function simPage(){
+  const src = read('src/alchemy-sim.src.html');
+  const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
+  const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
+  const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', alchemyData);
+  if (!script.includes('"kinds"')) throw new Error('alchemy-sim.src.html: data placeholder missing');
+  page({ file: 'alchemy/sim.html', nav: 'alchemy', title: '일반 연금 시뮬레이터', desc: '리니지2M 일반 연금에 재료를 넣으면 단계와 결과 슬롯별 아이템 확률을 보여 주는 시뮬레이터.',
+    head: css + '\n', body: markup, scripts: script + '\n' });
 }
 
 // Idea board. Notes live in the repository (notes/notes.json) and are read and written from the
@@ -464,5 +475,5 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); alchemyPage(); notesPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); alchemyPage(); simPage(); notesPage();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);
