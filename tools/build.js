@@ -69,7 +69,7 @@ const alchemyData = read('data/alchemy.json');
 
 // ---------- icons (own drawings) ----------
 const I = {
-  logo: '<path fill="currentColor" d="M12 2a3 3 0 0 1 1.2 5.75V11h4.3A3.5 3.5 0 0 1 21 14.5V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-3.5A3.5 3.5 0 0 1 6.5 11h4.3V7.75A3 3 0 0 1 12 2Zm-5 13.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm9.2-.7h-3v1.6h3v-1.6Zm0 2.6h-3v1.4h3v-1.4Z"/>',
+  logo: '<g fill="currentColor" transform="translate(12 12) scale(.96) translate(-16.35 -16.45)"><g transform="rotate(-20 13.5 22.5)"><rect x="12.1" y="11" width="2.8" height="11.5"/><circle cx="13.5" cy="9" r="4.6"/></g><circle cx="20.9" cy="18.7" r="2.2"/><circle cx="26.1" cy="18.7" r="2.2"/><rect x="4.4" y="22" width="24" height="6" rx="2"/></g>',   // joystick: same drawing as the site icon
   home: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
   start: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 1h11l-2 4 2 4H5"/>',
   guides: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
