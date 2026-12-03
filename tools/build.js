@@ -111,6 +111,9 @@ function page({ file, nav, title, desc, body, head = '', scripts = '' }){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title ? `${title} | ${SITE.name}` : SITE.name)}</title>
 <meta name="description" content="${esc(desc || SITE.desc)}">
+<link rel="icon" href="${R}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="${R}icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="${R}icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
