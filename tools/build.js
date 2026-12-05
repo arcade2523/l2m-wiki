@@ -95,7 +95,7 @@ const NAV = [
   { id: 'guides', label: '공략', href: 'guides/index.html' },
   { id: 'videos', label: '영상', href: 'videos/index.html' },
   { id: 'alchemy', label: '연금술', href: 'alchemy/index.html' },
-  { id: 'games', label: '미니게임', href: 'games/index.html' },
+  { id: 'games', label: '시크릿박스', href: 'games/index.html' },
   { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
   { id: 'trade', label: '거래소', href: 'trade/index.html' },
   { id: 'clan', label: '혈맹 모집', href: 'clan/index.html' },
