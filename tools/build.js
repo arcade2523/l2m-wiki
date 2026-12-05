@@ -98,7 +98,6 @@ const NAV = [
   { id: 'trade', label: '거래소', href: 'trade/index.html' },
   { id: 'clan', label: '혈맹 모집', href: 'clan/index.html' },
   { id: 'suggest', label: '건의사항', href: 'suggest/index.html' },
-  { id: 'notes', label: '아이디어 노트', href: 'notes/index.html' },
 ];
 
 // ---------- layout ----------
@@ -454,8 +453,8 @@ function simPage(){
     head: css + '\n', body: markup, scripts: script + '\n' });
 }
 
-// Idea board. Notes live in the repository (notes/notes.json) and are read and written from the
-// browser through the GitHub API, so this page needs no rebuild when a note changes.
+// Idea board, private to the site owner: not in the menu, and the notes live in the Supabase database
+// behind the admin password (supabase/notes.sql). Open it at /notes/.
 function notesPage(){
   const types = [['guide', '팁·공략'], ['video', '영상'], ['bug', '버그·수정요청'], ['suggest', '제안']];
   page({ file: 'notes/index.html', nav: 'notes', title: '아이디어 노트', desc: '게임하다 떠오른 공략·영상·버그 메모를 모아 두는 보드.', body: `
@@ -464,10 +463,10 @@ function notesPage(){
   <p>게임하다 떠오른 걸 한 줄로 붙여 두고, 나중에 살을 붙여 공략이나 영상으로 만듭니다. 카드를 끌어서 다음 칸으로 옮기고, 눌러서 자세히 씁니다.</p>
 </div>
 <div class="nt-auth" id="ntAuth">
-  <p><b>보기 전용입니다.</b> 이 기기에서 메모를 쓰려면 관리자 글쓰기에 쓰는 GitHub 토큰을 한 번 입력하세요. 토큰은 이 브라우저에만 저장됩니다.</p>
+  <p><b>나만 보는 노트입니다.</b> 게시판 관리자 비밀번호를 입력하면 열립니다. 이 기기에서는 한 번만 입력하면 됩니다.</p>
   <form id="ntConnect">
-    <input class="mx-input" type="password" id="ntToken" placeholder="github_pat_로 시작하는 토큰" autocomplete="off" aria-label="GitHub 토큰">
-    <button class="mx-btn primary">연결</button>
+    <input class="mx-input" type="password" id="ntToken" placeholder="관리자 비밀번호" autocomplete="current-password" aria-label="관리자 비밀번호">
+    <button class="mx-btn primary">열기</button>
     <span class="err" id="ntAuthErr" role="alert"></span>
   </form>
 </div>
@@ -481,16 +480,19 @@ function notesPage(){
   <button class="mx-btn primary">붙이기</button>
   <p class="nt-status" id="ntStatus" role="status"></p>
 </form>
+<div class="nt-sugg" id="ntSugg" hidden></div>
+<div id="ntMain" hidden>
 <div class="nt-bar">
   <div class="mx-chips" id="ntFilter" aria-label="분류와 태그로 거르기"></div>
   <label class="mx-search" style="max-width:260px">${svg('search')}<input type="search" id="ntSearch" placeholder="메모 찾기" aria-label="메모 찾기" autocomplete="off"></label>
-  <span class="nt-signed" id="ntSignedIn" hidden>편집 가능 <button type="button" id="ntSignOut">이 기기 연결 끊기</button></span>
+  <span class="nt-signed" id="ntSignedIn" hidden><button type="button" id="ntSignOut">이 기기에서 잠그기</button></span>
 </div>
 <div class="nt-tabs" id="ntTabs" role="group" aria-label="단계"></div>
 <div class="nt-board" id="ntBoard"></div>
+</div>
 <div class="nt-sheet" id="ntSheet" hidden><div class="nt-sheet-in" id="ntSheetBody" role="dialog" aria-label="메모 자세히"></div></div>`,
     head: '<meta name="robots" content="noindex">\n',
-    scripts: `<script>window.NT_CONFIG = ${JSON.stringify({ repo: SITE.repo, branch: SITE.branch, file: 'notes/notes.json', imgDir: 'notes/images', cats: Object.values(CATS).map(c => c.name) })};</script>
+    scripts: `<script>window.NT_CONFIG = ${JSON.stringify({ repo: SITE.repo, branch: SITE.branch, db: 'https://emcahtrzhbnyptosmvwd.supabase.co', dbKey: 'sb_publishable_WceQ_7rzIUU_QQ63DLcm3Q_GR0Ssqdp', cats: Object.values(CATS).map(c => c.name) })};</script>
 <script src="{{ROOT}}assets/notes.js?v=${BUILD}"></script>
 ` });
 }

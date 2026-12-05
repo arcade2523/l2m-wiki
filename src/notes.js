@@ -1,5 +1,6 @@
-// 아이디어 노트: post-it board saved straight to the GitHub repository (notes/notes.json).
-// Anyone can read the board; editing needs the same GitHub token as the admin screen, entered once per browser.
+// 아이디어 노트: a private post-it board. Notes and photos live in the Supabase database (supabase/notes.sql)
+// and are read and written only with the admin password, so nobody else can see them.
+// "공략으로 올리기" still writes a guide file to GitHub, so it asks for the GitHub token the first time.
 (() => {
   const C = window.NT_CONFIG;
   if (!C) return;
@@ -10,9 +11,20 @@
     get(k){ try { return localStorage.getItem(k); } catch (e){ return null; } },
     set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return true; } catch (e){ return false; } },
   };
-  const TOKEN_KEY = 'l2mwiki-notes-token';
+  const TOKEN_KEY = 'l2mwiki-notes-token', PW_KEY = 'l2mwiki-notes-admin', SEEN_KEY = 'l2mwiki-suggest-seen';
   const API = `https://api.github.com/repos/${C.repo}`;
-  const RAW = `https://raw.githubusercontent.com/${C.repo}/${C.branch}/`;
+  const rpc = (fn, args) => fetch(`${C.db}/rest/v1/rpc/${fn}`, {
+    method: 'POST', headers: { apikey: C.dbKey, 'Content-Type': 'application/json' }, body: JSON.stringify(args),
+  }).then(async r => {
+    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e){}
+    if (!r.ok) throw new Error((j && j.message) || '저장소에 연결하지 못했습니다');
+    return j;
+  });
+  // calls that need the admin password: null (list) / -1 means the password was wrong
+  const adm = (fn, args) => rpc(fn, { p_pw: state.pw, ...args }).then(r => {
+    if ((r === null && fn === 'notes_list') || r === -1){ const e = new Error('관리자 비밀번호가 맞지 않습니다'); e.auth = true; throw e; }
+    return r;
+  });
 
   // report: types that end in a message to the game company (copy button + "sent" checkbox)
   const TYPES = {
@@ -33,7 +45,7 @@
     suggest: [['what', '무엇을 제안하나요'], ['pain', '지금 불편한 점'], ['idea', '이렇게 바뀌면 좋겠다'], ['effect', '바뀌면 좋아지는 점'], ['refs', '참고 자료 (스샷 설명, 다른 게임 사례)']],
   };
 
-  const state = { notes: [], token: store.get(TOKEN_KEY), type: 'guide', filter: 'all', tag: null, q: '', col: 'idea', open: null, file: null, loaded: false };
+  const state = { notes: [], pw: store.get(PW_KEY), token: store.get(TOKEN_KEY), sugg: [], showDoneSugg: false, type: 'guide', filter: 'all', tag: null, q: '', col: 'idea', open: null, file: null, loaded: false };
   let queue = Promise.resolve();
 
   // ---------- helpers ----------
@@ -46,7 +58,14 @@
   const progress = n => { const f = TPL[n.type] || []; const done = f.filter(([k]) => (n.fields || {})[k] && String(n.fields[k]).trim()).length; return [done, f.length]; };
   const encode = s => { const b = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(bin); };
   const decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
-  const imgUrl = p => p.startsWith('data:') ? p : RAW + p;
+  const imgCache = {};
+  // photos are stored in the database as "db:<id>"; they are fetched after the sheet is drawn
+  const fillImages = () => $$('img[data-dbimg]').forEach(async img => {
+    const id = img.dataset.dbimg;
+    if (!imgCache[id]) imgCache[id] = adm('note_image_get', { p_id: id }).catch(() => null);
+    const src = await imgCache[id];
+    if (src){ img.src = src; img.removeAttribute('data-dbimg'); if (img.parentNode.tagName === 'A') img.parentNode.href = src; }
+  });
   const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`; };
 
   function status(text, bad){
@@ -55,47 +74,37 @@
     el.classList.toggle('bad', !!bad);
   }
 
-  // ---------- GitHub ----------
+  // ---------- GitHub (only for "공략으로 올리기") ----------
   async function gh(path, opt = {}){
-    const r = await fetch(API + path, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${state.token}`, ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
-    if (!r.ok){ const e = new Error(`GitHub ${r.status}`); e.status = r.status; throw e; }
-    return r.status === 204 ? null : r.json();
-  }
-  async function readNotes(){
-    if (state.token){
-      try {
-        const j = await gh(`/contents/${C.file}?ref=${C.branch}&t=${Date.now()}`);
-        return { notes: normalize(JSON.parse(decode(j.content))), sha: j.sha };
-      } catch (e){ if (e.status === 404) return { notes: [], sha: null }; throw e; }
+    if (!state.token){
+      const t = (prompt('공략으로 올리려면 GitHub 토큰이 필요합니다 (github_pat_로 시작, 이 기기에 한 번만 저장)') || '').trim();
+      if (!t) throw new Error('토큰 없음');
+      state.token = t; store.set(TOKEN_KEY, t);
     }
-    const r = await fetch(RAW + C.file + '?t=' + Date.now(), { cache: 'no-store' });
-    if (r.status === 404) return { notes: [], sha: null };
-    if (!r.ok) throw new Error('read ' + r.status);
-    return { notes: normalize(await r.json()), sha: null };
+    const r = await fetch(API + path, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${state.token}`, ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+    if (!r.ok){ if (r.status === 401){ state.token = null; store.set(TOKEN_KEY, null); } const e = new Error(`GitHub ${r.status}`); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
   }
   const putFile = (path, b64, message, sha) => gh(`/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: b64, branch: C.branch, ...(sha ? { sha } : {}) }) });
 
-  // apply a change to the newest copy on GitHub (so two devices don't overwrite each other), one change at a time
+  // ---------- database ----------
+  const readNotes = () => adm('notes_list', {}).then(list => ({ notes: normalize(list) }));
+  // apply a change on screen right away, then save only the notes that changed (one save at a time)
   function commit(message, mutate){
-    mutate(state.notes);                              // show it right away
+    const before = new Map(state.notes.map(n => [n.id, JSON.stringify(n)]));
+    mutate(state.notes);
     render();
+    const after = new Map(state.notes.map(n => [n.id, n]));
+    const changed = state.notes.filter(n => before.get(n.id) !== JSON.stringify(n));
+    const removed = [...before.keys()].filter(id => !after.has(id));
     status('저장 중…');
     queue = queue.then(async () => {
-      for (let attempt = 0; attempt < 3; attempt++){
-        const { notes, sha } = await readNotes();
-        mutate(notes);
-        try {
-          await putFile(C.file, encode(JSON.stringify(notes, null, 1) + '\n'), '아이디어 노트: ' + message, sha);
-          state.notes = notes;
-          render();
-          status('저장됨 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }));
-          return;
-        } catch (e){ if (e.status !== 409 && e.status !== 422) throw e; }
-      }
-      throw new Error('conflict');
+      if (changed.length) await adm('notes_put', { p_notes: changed });
+      if (removed.length) await adm('notes_remove', { p_ids: removed });
+      status('저장됨 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }));
     }).catch(e => {
-      status(e.status === 401 || e.status === 403 ? '저장하지 못했습니다. 토큰을 다시 연결해 주세요.' : '저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
-      load();
+      status(e.auth ? '저장하지 못했습니다. 관리자 비밀번호를 다시 입력해 주세요.' : '저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
+      if (e.auth) signOut(); else load();
     });
     return queue;
   }
@@ -118,18 +127,21 @@
   }
   async function uploadImage(file, id){
     const data = await shrink(file);
-    const path = `${C.imgDir}/${id}-${Date.now().toString(36)}.jpg`;
-    await putFile(path, data.split(',')[1], '아이디어 노트: 사진');
-    return path;
+    const imgId = `${id}-${Date.now().toString(36)}`;
+    await adm('note_image_put', { p_id: imgId, p_data: data });
+    imgCache[imgId] = Promise.resolve(data);
+    return 'db:' + imgId;
   }
 
   // ---------- render ----------
   function render(){
-    const editable = !!state.token;
-    document.body.classList.toggle('nt-readonly', !editable);
+    const editable = !!state.pw;
     $('#ntAuth').hidden = editable;
     $('#ntQuick').hidden = !editable;
     $('#ntSignedIn').hidden = !editable;
+    $('#ntMain').hidden = !editable;
+    renderSugg();
+    if (!editable) return;
 
     // filters
     const tags = [...new Set(state.notes.flatMap(n => n.tags || []))].sort();
@@ -153,7 +165,7 @@
   }
   function card(n){
     const [d, t] = progress(n);
-    return `<article class="nt-card s-${n.status}" style="--tc:var(--nt-${n.type})" data-id="${n.id}" draggable="${!!state.token}" tabindex="0" role="button" aria-label="${esc(title(n.text))} 열기">
+    return `<article class="nt-card s-${n.status}" style="--tc:var(--nt-${n.type})" data-id="${n.id}" draggable="true" tabindex="0" role="button" aria-label="${esc(title(n.text))} 열기">
       <span class="nt-chip">${TYPES[n.type] ? TYPES[n.type].name : n.type}</span>
       <h4>${esc(title(n.text))}</h4>
       ${(n.tags || []).length ? `<div class="nt-tags">${n.tags.map(x => `<span>#${esc(x)}</span>`).join('')}</div>` : ''}
@@ -167,7 +179,7 @@
     const n = state.notes.find(x => x.id === id);
     if (!n) return;
     state.open = id;
-    const ro = !state.token ? ' disabled' : '';
+    const ro = '';
     const fields = TPL[n.type] || [];
     $('#ntSheetBody').innerHTML = `
       <div class="nt-sh-top">
@@ -180,23 +192,24 @@
       ${fields.map(([k, label]) => `<label class="nt-f"><span>${label}</span><textarea data-field="${k}" rows="${k === 'video' || k === 'thumb' || k === 'summary' ? 1 : 2}"${ro}>${esc((n.fields || {})[k] || '')}</textarea></label>`).join('')}
       ${TYPES[n.type] && TYPES[n.type].report ? `<label class="nt-check"><input type="checkbox" id="shReported"${n.reported ? ' checked' : ''}${ro}>${TYPES[n.type].report.check}</label>` : ''}
       <h5>사진 <span>${(n.images || []).length}</span></h5>
-      <div class="nt-imgs">${(n.images || []).map(p => `<a href="${imgUrl(p)}" target="_blank" rel="noopener"><img src="${imgUrl(p)}" alt="첨부 사진" loading="lazy"></a>`).join('')}
-        ${state.token ? `<label class="nt-addimg">＋ 사진 추가<input type="file" accept="image/*" id="shFile" hidden></label>` : ''}</div>
+      <div class="nt-imgs">${(n.images || []).map(p => p.startsWith('db:') ? `<a target="_blank" rel="noopener"><img data-dbimg="${esc(p.slice(3))}" alt="첨부 사진"></a>` : '').join('')}
+        <label class="nt-addimg">＋ 사진 추가<input type="file" accept="image/*" id="shFile" hidden></label></div>
       ${n.guide ? `<p class="nt-done">공략으로 게시했습니다 · <a href="../guides/${esc(n.guide)}.html">공략 보기</a> (올린 직후에는 2~3분 걸립니다)</p>` : ''}
-      ${state.token ? `<div class="nt-acts">
+      ${state.pw ? `<div class="nt-acts">
         ${TYPES[n.type] && TYPES[n.type].report ? `<button type="button" class="mx-btn" data-copybug>${TYPES[n.type].report.copy}</button>` : ''}
         ${n.guide ? '' : `<span class="nt-promote"><select id="shCat" aria-label="공략 주제">${C.cats.map(c => `<option${c === (n.type === 'bug' || n.type === 'suggest' ? '업데이트' : '정보') ? ' selected' : ''}>${c}</option>`).join('')}</select><button type="button" class="mx-btn${TYPES[n.type] && TYPES[n.type].report ? '' : ' primary'}" data-promote>공략으로 올리기</button></span>`}
         <button type="button" class="mx-btn nt-del" data-del>삭제</button>
       </div>` : ''}
       <p class="nt-sh-msg" id="shMsg" role="status"></p>`;
     $('#ntSheet').hidden = false;
+    fillImages();
     document.body.classList.add('nt-lock');
     setTimeout(() => $('#shText') && $('#shText').focus(), 0);
   }
   // read the sheet back into a note object (null when nothing changed)
   function collect(){
     const n = state.notes.find(x => x.id === state.open);
-    if (!n || !state.token) return null;
+    if (!n || !state.pw) return null;
     const text = $('#shText').value.trim();
     const fields = {};
     $$('[data-field]').forEach(t => { if (t.value.trim()) fields[t.dataset.field] = t.value.trim(); });
@@ -229,9 +242,11 @@
     try {
       const imgs = [];
       for (const p of next.images || []){                       // copy photos to the site's uploads folder
-        const j = await gh(`/contents/${p}?ref=${C.branch}`);
-        const name = 'notes-' + p.split('/').pop();
-        await putFile(`public/uploads/${name}`, j.content.replace(/\s/g, ''), '공략 사진: ' + name);
+        if (!p.startsWith('db:')) continue;
+        const data = await adm('note_image_get', { p_id: p.slice(3) });
+        if (!data) continue;
+        const name = 'notes-' + p.slice(3) + '.jpg';
+        await putFile(`public/uploads/${name}`, data.split(',')[1], '공략 사진: ' + name);
         imgs.push('/uploads/' + name);
       }
       const lines = next.text.split('\n'), heading = title(next.text);
@@ -257,6 +272,52 @@
     return [`${t.report.head} ${title(n.text)}`, ...(TPL[n.type] || []).map(([k, l]) => `- ${l}: ${f[k] || '-'}`), n.text.split('\n').slice(1).join('\n').trim()].filter(Boolean).join('\n');
   }
 
+  // ---------- suggestions from the public 건의사항 board ----------
+  // posts newer than the last "확인함" click get a 새 글 mark; the checkbox marks the post 반영 완료 on the board
+  function loadSugg(){
+    fetch(`${C.db}/rest/v1/posts?select=id,kind,title,body,nick,done,reply_count,created_at&board=eq.suggest&order=created_at.desc&limit=200`, { headers: { apikey: C.dbKey } })
+      .then(r => r.ok ? r.json() : []).then(list => { state.sugg = list; renderSugg(); }).catch(() => {});
+  }
+  function renderSugg(){
+    const box = $('#ntSugg');
+    if (!state.pw){ box.hidden = true; return; }
+    const seen = store.get(SEEN_KEY) || '';
+    const open = state.sugg.filter(p => !p.done), fresh = state.sugg.filter(p => p.created_at > seen);
+    const list = state.showDoneSugg ? state.sugg : open;
+    box.hidden = false;
+    box.innerHTML = `<div class="nt-sg-head">
+        <b>건의사항</b><span>남은 건의 ${open.length}개${fresh.length ? ` · <em>새 글 ${fresh.length}</em>` : ''}</span>
+        <label class="nt-check"><input type="checkbox" id="sgShowDone"${state.showDoneSugg ? ' checked' : ''}>반영 완료도 보기</label>
+        ${fresh.length ? '<button type="button" class="mx-btn" data-sgseen>새 글 다 봤음</button>' : ''}
+      </div>
+      ${list.length ? `<ul>${list.map(p => `<li class="${p.done ? 'done' : ''}">
+        <label class="nt-sg-ck" title="체크하면 건의사항 게시판에 반영 완료로 표시됩니다"><input type="checkbox" data-sgdone="${p.id}"${p.done ? ' checked' : ''}>반영</label>
+        ${p.created_at > seen ? '<span class="nt-sg-new">새 글</span>' : ''}
+        <span class="nt-sg-kind">${esc(p.kind)}</span>
+        <a href="../suggest/index.html#p${p.id}" target="_blank" rel="noopener">${esc(p.title)}</a>
+        <span class="nt-sg-meta">${esc(p.nick)} · ${day(p.created_at)}${p.reply_count ? ` · 답글 ${p.reply_count}` : ''}</span>
+        ${state.notes.some(n => n.suggestId === p.id) ? '<span class="nt-sg-memo" aria-disabled="true">메모 있음</span>'
+          : `<button type="button" class="nt-sg-memo" data-sgmemo="${p.id}" title="이 건의를 아이디어 노트 메모로 만들기">메모로</button>`}
+      </li>`).join('')}</ul>` : `<p class="nt-sg-empty">${state.sugg.length ? '남은 건의가 없습니다.' : '아직 들어온 건의가 없습니다.'}</p>`}`;
+  }
+  $('#ntSugg').addEventListener('change', e => {
+    if (e.target.id === 'sgShowDone'){ state.showDoneSugg = e.target.checked; renderSugg(); return; }
+    const c = e.target.closest('[data-sgdone]'); if (!c) return;
+    const id = +c.dataset.sgdone, done = c.checked;
+    adm('admin_set_done', { p_ids: [id], p_done: done })
+      .then(() => { const p = state.sugg.find(x => x.id === id); if (p) p.done = done; renderSugg(); })
+      .catch(x => { c.checked = !done; status(x.message, true); });
+  });
+  $('#ntSugg').addEventListener('click', e => {
+    if (e.target.closest('[data-sgseen]')){ store.set(SEEN_KEY, new Date().toISOString()); renderSugg(); return; }
+    const m = e.target.closest('[data-sgmemo]'); if (!m) return;
+    const p = state.sugg.find(x => x.id === +m.dataset.sgmemo); if (!p) return;
+    const id = 'n' + Date.now().toString(36), text = `[건의] ${p.title}\n${p.body}\n#건의 (건의사항 게시판 · ${p.nick})`;
+    const note = { id, type: 'guide', status: 'idea', text, tags: parseTags(text), fields: {}, images: [], created: now(), updated: now(), suggestId: p.id };
+    state.col = 'idea';
+    commit('건의 가져옴 · ' + p.title, ns => { ns.unshift(note); });
+  });
+
   // ---------- load + events ----------
   async function load(){
     try {
@@ -267,26 +328,25 @@
     } catch (e){
       state.loaded = true;
       render();
-      status(e.status === 401 ? '토큰이 맞지 않습니다. 다시 연결해 주세요.' : '메모를 불러오지 못했습니다. 새로고침해 주세요.', true);
+      if (e.auth){ signOut(); $('#ntAuthErr').textContent = e.message; return; }
+      status('메모를 불러오지 못했습니다. 새로고침해 주세요.', true);
     }
   }
 
+  function signOut(){ store.set(PW_KEY, null); state.pw = null; state.notes = []; state.loaded = false; render(); }
   $('#ntConnect').addEventListener('submit', async e => {
     e.preventDefault();
-    const input = $('#ntToken'), err = $('#ntAuthErr'), t = input.value.trim();
-    if (!t){ err.textContent = '토큰을 붙여 넣어 주세요.'; return; }
-    state.token = t;
+    const input = $('#ntToken'), err = $('#ntAuthErr'), t = input.value;
+    if (!t){ err.textContent = '관리자 비밀번호를 입력해 주세요.'; return; }
     try {
-      await readNotes();
-      if (!store.set(TOKEN_KEY, t)) err.textContent = '이 브라우저에 저장할 수 없어서, 새로고침하면 다시 입력해야 합니다.';
+      if (!(await rpc('admin_check', { p_pw: t }))){ err.textContent = '관리자 비밀번호가 맞지 않습니다.'; return; }
+      state.pw = t;
+      if (!store.set(PW_KEY, t)) err.textContent = '이 브라우저에 저장할 수 없어서, 새로고침하면 다시 입력해야 합니다.';
       input.value = ''; err.textContent = '';
-      render(); load();
-    } catch (x){
-      state.token = null;
-      err.textContent = x.status === 401 ? '토큰이 맞지 않습니다. 다시 확인해 주세요.' : '연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
-    }
+      render(); load(); loadSugg();
+    } catch (x){ err.textContent = x.message; }
   });
-  $('#ntSignOut').addEventListener('click', () => { store.set(TOKEN_KEY, null); state.token = null; render(); });
+  $('#ntSignOut').addEventListener('click', signOut);
 
   $('#ntTypes').addEventListener('click', e => {
     const b = e.target.closest('[data-type]'); if (!b) return;
@@ -327,9 +387,9 @@
   // drag a card to another column
   board.addEventListener('dragstart', e => { const c = e.target.closest('.nt-card'); if (c){ e.dataTransfer.setData('text/plain', c.dataset.id); c.classList.add('dragging'); } });
   board.addEventListener('dragend', e => { const c = e.target.closest('.nt-card'); if (c) c.classList.remove('dragging'); $$('.nt-col.over').forEach(x => x.classList.remove('over')); });
-  board.addEventListener('dragover', e => { const col = e.target.closest('.nt-col'); if (col && state.token){ e.preventDefault(); $$('.nt-col').forEach(x => x.classList.toggle('over', x === col)); } });
+  board.addEventListener('dragover', e => { const col = e.target.closest('.nt-col'); if (col && state.pw){ e.preventDefault(); $$('.nt-col').forEach(x => x.classList.toggle('over', x === col)); } });
   board.addEventListener('drop', e => {
-    const col = e.target.closest('.nt-col'); if (!col || !state.token) return;
+    const col = e.target.closest('.nt-col'); if (!col || !state.pw) return;
     e.preventDefault(); col.classList.remove('over');
     const id = e.dataTransfer.getData('text/plain'), to = col.dataset.status;
     const n = state.notes.find(x => x.id === id);
@@ -366,5 +426,5 @@
   window.addEventListener('beforeunload', e => { if (!sheet.hidden && collect()){ e.preventDefault(); e.returnValue = ''; } });
 
   render();
-  load();
+  if (state.pw){ load(); loadSugg(); }
 })();
