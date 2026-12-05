@@ -64,7 +64,6 @@ const guides = (fs.existsSync(GUIDE_DIR) ? fs.readdirSync(GUIDE_DIR) : []).filte
 }).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
 const { videos, channel } = json('data/videos.json');
 const start = json('data/start.json');
-const boards = json('data/boards.json');
 const alchemyData = read('data/alchemy.json');
 
 // ---------- icons (own drawings) ----------
@@ -78,6 +77,7 @@ const I = {
   videos: '<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9l5 3-5 3z"/>',
   trade: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h13l-3-3M20 16H7l3 3"/>',
   clan: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
+  suggest: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9h8M8 12h5"/>',
   search: '<circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4.5-4.5"/>',
   yt: '<path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.800 2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800ZM10 15V9l5.200 3Z"/>',
   blog: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
@@ -97,6 +97,7 @@ const NAV = [
   { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
   { id: 'trade', label: '거래소', href: 'trade/index.html' },
   { id: 'clan', label: '혈맹 모집', href: 'clan/index.html' },
+  { id: 'suggest', label: '건의사항', href: 'suggest/index.html' },
   { id: 'notes', label: '아이디어 노트', href: 'notes/index.html' },
 ];
 
@@ -187,8 +188,7 @@ const head = (h, sub, more) => `<div class="mx-h"><h2>${h}</h2>${sub ? `<p>${sub
 
 // ---------- pages ----------
 function home(){
-  const tradeRows = boards.trade.slice(0, 3).map(p => `<div><span class="mx-badge ${p.type === '팝니다' ? 'sell' : 'buy'}">${p.type}</span><span class="t">${esc(p.title)}</span><span class="mx-badge ex">예시</span></div>`).join('');
-  const clanRows = boards.clan.slice(0, 3).map(p => `<div><span class="mx-badge ${p.type === '혈맹원 모집' ? 'sell' : 'buy'}">${p.type}</span><span class="t">${esc(p.title)}</span><span class="mx-badge ex">예시</span></div>`).join('');
+  const tradeRows = '<div class="mx-mini-empty">불러오는 중…</div>', clanRows = tradeRows;
   page({ file: 'index.html', nav: 'home', body: `
 <section class="mx-hero">
   <div>
@@ -232,8 +232,8 @@ function home(){
     <a class="mx-btn primary" href="{{ROOT}}alchemy/index.html">${svg('alchemy')}확률표 열기</a>
   </div>
   <div class="mx-two">
-    <div class="mx-feature"><h3>거래소</h3><p>장비를 사고파는 글을 서버별로 모아 봅니다.</p><div class="mx-mini">${tradeRows}</div><a class="mx-btn" href="{{ROOT}}trade/index.html">${svg('trade')}거래 글 보기</a></div>
-    <div class="mx-feature"><h3>혈맹 모집</h3><p>혈맹원을 모집하거나 들어갈 혈맹을 찾습니다.</p><div class="mx-mini">${clanRows}</div><a class="mx-btn" href="{{ROOT}}clan/index.html">${svg('clan')}모집 글 보기</a></div>
+    <div class="mx-feature"><h3>거래소</h3><p>장비를 사고파는 글을 서버별로 모아 봅니다.</p><div class="mx-mini" data-live="trade">${tradeRows}</div><a class="mx-btn" href="{{ROOT}}trade/index.html">${svg('trade')}거래 글 보기</a></div>
+    <div class="mx-feature"><h3>혈맹 모집</h3><p>혈맹원을 모집하거나 들어갈 혈맹을 찾습니다.</p><div class="mx-mini" data-live="clan">${clanRows}</div><a class="mx-btn" href="{{ROOT}}clan/index.html">${svg('clan')}모집 글 보기</a></div>
   </div>
 </section>` });
 }
@@ -346,42 +346,51 @@ function videosPage(){
 </section>` });
 }
 
+// Trade / clan / suggestion boards. Posts and replies live in a Supabase database (supabase/schema.sql);
+// src/site.js reads them with the public key and writes only through the database's checked functions.
 function boardPage(kind){
-  const T = kind === 'trade'
-    ? { nav: 'trade', title: '거래소', lead: '장비와 아이템을 사고파는 글을 서버별로 모아 봅니다.', types: ['팝니다', '삽니다'], write: '거래 글 쓰기',
-        fields: `<label>구분<select name="type"><option>팝니다</option><option>삽니다</option></select></label>
+  const who = `<label>닉네임<input name="nick" placeholder="게시판에 보일 이름" maxlength="16" autocomplete="nickname"></label>
+      <label>글 비밀번호<input name="pw" type="password" placeholder="4자 이상 · 완료 표시/삭제할 때 필요" maxlength="40" autocomplete="new-password"></label>`;
+  const T = {
+    trade: { title: '거래소', lead: '장비와 아이템을 사고파는 글을 서버별로 모아 봅니다. 원하는 물건이 있으면 글에 답글을 남겨 보세요.', types: ['팝니다', '삽니다'], write: '거래 글 쓰기', server: true,
+      fields: `<label>구분<select name="kind"><option>팝니다</option><option>삽니다</option></select></label>
       <label>서버<input name="server" placeholder="예: 바츠" maxlength="20"></label>
       <label class="wide">제목<input name="title" placeholder="예: +8 시르 블레이드" maxlength="60"></label>
       <label>가격<input name="price" placeholder="예: 다이아 12,000 / 협의" maxlength="30"></label>
       <label>연락 방법<input name="contact" placeholder="예: 인게임 귓말 닉네임" maxlength="40"></label>
-      <label class="wide">설명 (선택)<textarea name="body" maxlength="200"></textarea></label>` }
-    : { nav: 'clan', title: '혈맹 모집', lead: '혈맹원을 모집하거나, 들어갈 혈맹을 찾는 글을 올리는 곳입니다.', types: ['혈맹원 모집', '혈맹 구함'], write: '모집 글 쓰기',
-        fields: `<label>구분<select name="type"><option>혈맹원 모집</option><option>혈맹 구함</option></select></label>
+      <label class="wide">설명 (선택)<textarea name="body" maxlength="300"></textarea></label>` },
+    clan: { title: '혈맹 모집', lead: '혈맹원을 모집하거나, 들어갈 혈맹을 찾는 글을 올리는 곳입니다. 궁금한 점은 답글로 물어보세요.', types: ['혈맹원 모집', '혈맹 구함'], write: '모집 글 쓰기', server: true,
+      fields: `<label>구분<select name="kind"><option>혈맹원 모집</option><option>혈맹 구함</option></select></label>
       <label>서버<input name="server" placeholder="예: 바츠" maxlength="20"></label>
       <label class="wide">제목<input name="title" placeholder="예: 저녁 시간대 보스 레이드 함께할 분" maxlength="60"></label>
       <label>성향<input name="style" placeholder="예: PVE 중심 / 쟁 / 친목" maxlength="30"></label>
-      <label>활동 시간<input name="time" placeholder="예: 평일 21시~24시" maxlength="30"></label>
+      <label>활동 시간<input name="play_time" placeholder="예: 평일 21시~24시" maxlength="30"></label>
       <label class="wide">연락 방법<input name="contact" placeholder="예: 인게임 귓말 닉네임, 디스코드" maxlength="40"></label>
-      <label class="wide">소개 (선택)<textarea name="body" maxlength="200"></textarea></label>` };
-  page({ file: `${kind}/index.html`, nav: T.nav, title: T.title, desc: T.lead, body: `
+      <label class="wide">소개 (선택)<textarea name="body" maxlength="300"></textarea></label>` },
+    suggest: { title: '건의사항', lead: '사이트에 있었으면 하는 기능, 잘못된 정보, 보고 싶은 공략을 남겨 주세요. 오락실이 답글로 답해 드립니다.', types: ['기능 제안', '정보 수정', '공략 요청', '기타'], write: '건의하기', server: false,
+      fields: `<label>분류<select name="kind"><option>기능 제안</option><option>정보 수정</option><option>공략 요청</option><option>기타</option></select></label>
+      <label>제목<input name="title" placeholder="한 줄로 요약해 주세요" maxlength="60"></label>
+      <label class="wide">내용<textarea name="body" maxlength="1000" placeholder="자세히 적어 주실수록 반영하기 쉬워요"></textarea></label>` },
+  }[kind];
+  page({ file: `${kind}/index.html`, nav: kind, title: T.title, desc: T.lead, body: `
 <div class="mx-pagehead"><h1>${T.title}</h1><p>${T.lead}</p></div>
-<div class="mx-notice"><b>미리보기 단계</b><span>아직 서버에 연결되지 않았습니다. 지금 쓰는 글은 이 브라우저에만 저장되어 다른 사람에게 보이지 않습니다. '예시' 표시가 붙은 글은 화면을 보여 주기 위한 견본입니다.</span></div>
 <div class="mx-sec">
   <div class="mx-toolbar">
-    <select class="mx-input" id="fServer" aria-label="서버"></select>
-    <select class="mx-input" id="fType" aria-label="구분"><option value="">전체 구분</option>${T.types.map(t => `<option>${t}</option>`).join('')}</select>
-    <label class="mx-search" style="max-width:300px">${svg('search')}<input type="search" id="fText" placeholder="제목으로 찾기" aria-label="제목으로 찾기" autocomplete="off"></label>
+    ${T.server ? '<select class="mx-input" id="fServer" aria-label="서버"><option value="">모든 서버</option></select>' : ''}
+    <select class="mx-input" id="fType" aria-label="구분"><option value="">전체</option>${T.types.map(t => `<option>${t}</option>`).join('')}</select>
+    <label class="mx-search" style="max-width:300px">${svg('search')}<input type="search" id="fText" placeholder="제목·내용으로 찾기" aria-label="제목·내용으로 찾기" autocomplete="off"></label>
     <label class="mx-check"><input type="checkbox" id="fHideDone">완료된 글 숨기기</label>
     <span class="num" id="mxCount" style="color:var(--muted)"></span>
     <button class="mx-btn primary" id="mxWrite" style="margin-left:auto">${T.write}</button>
   </div>
   <form class="mx-form" id="mxForm" hidden>
       ${T.fields}
+      ${who}
+      <p class="hint">글 비밀번호는 내 글을 완료로 표시하거나 지울 때 씁니다. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
       <div class="acts"><span class="err" id="mxFormErr" role="alert"></span><button type="button" class="mx-btn" id="mxCancel">취소</button><button class="mx-btn primary">올리기</button></div>
   </form>
-  <div class="mx-board" id="mxBoard" data-board="${kind}"></div>
-</div>
-<script type="application/json" id="mxBoardSeed">${JSON.stringify(boards[kind]).replace(/</g, '\\u003c')}</script>` });
+  <div class="mx-board" id="mxBoard" data-board="${kind}"><div class="mx-empty" style="border:0">글을 불러오는 중…</div></div>
+</div>` });
 }
 
 // The alchemy tool is kept as one self-contained source file (src/alchemy.src.html);
@@ -483,5 +492,5 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); alchemyPage(); simPage(); notesPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); alchemyPage(); simPage(); notesPage();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);

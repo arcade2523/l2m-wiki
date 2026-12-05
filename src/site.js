@@ -76,70 +76,146 @@
     }));
   }
 
-  // ----- boards: example rows from the page + rows saved in this browser -----
+  // ----- boards (trade / clan / suggest): everyone reads every post; writes go through checked DB functions -----
+  const DB = 'https://emcahtrzhbnyptosmvwd.supabase.co', DBKEY = 'sb_publishable_WceQ_7rzIUU_QQ63DLcm3Q_GR0Ssqdp';
+  const dbGet = q => fetch(`${DB}/rest/v1/${q}`, { headers: { apikey: DBKEY } })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('목록을 불러오지 못했어요')));
+  const dbCall = (fn, args) => fetch(`${DB}/rest/v1/rpc/${fn}`, {
+    method: 'POST', headers: { apikey: DBKEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args),
+  }).then(async r => {
+    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e){}
+    if (!r.ok) throw new Error((j && j.message) || '잠시 후 다시 시도해 주세요');
+    return j;
+  });
+  const ago = iso => {
+    const s = (Date.now() - new Date(iso)) / 1000;
+    if (s < 60) return '방금';
+    if (s < 3600) return Math.floor(s / 60) + '분 전';
+    if (s < 86400) return Math.floor(s / 3600) + '시간 전';
+    if (s < 86400 * 7) return Math.floor(s / 86400) + '일 전';
+    return new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+  };
+  const DONE = { trade: '거래 완료', clan: '모집 완료', suggest: '반영 완료' };
+  const FIRST = { trade: '팝니다', clan: '혈맹원 모집', suggest: '' };
+  const COLS = 'id,board,kind,server,title,price,style,play_time,contact,body,nick,done,reply_count,created_at';
+
+  // home page: newest three posts of each board
+  $$('[data-live]').forEach(box => {
+    const b = box.dataset.live;
+    dbGet(`posts?select=id,kind,title,done&board=eq.${b}&order=created_at.desc&limit=3`).then(rows => {
+      box.innerHTML = rows.length ? rows.map(p => `<a href="${box.nextElementSibling.getAttribute('href')}#p${p.id}"><span class="mx-badge ${p.done ? 'done' : p.kind === FIRST[b] ? 'sell' : 'buy'}">${esc(p.done ? DONE[b] : p.kind)}</span><span class="t">${esc(p.title)}</span></a>`).join('')
+        : '<div class="mx-mini-empty">아직 글이 없어요. 첫 글을 올려 보세요.</div>';
+    }).catch(() => { box.innerHTML = '<div class="mx-mini-empty">글을 불러오지 못했어요.</div>'; });
+  });
+
   const board = $('#mxBoard');
   if (board){
-    const kind = board.dataset.board;                       // "trade" | "clan"
-    const KEY = 'l2mwiki-board-' + kind;
-    const seed = JSON.parse($('#mxBoardSeed').textContent);
+    const kind = board.dataset.board;
     const form = $('#mxForm'), err = $('#mxFormErr');
-    const fServer = $('#fServer'), fType = $('#fType'), fText = $('#fText');
-    const mine = () => store.get(KEY) || [];
-    const today = () => new Date().toISOString().slice(0, 10);
+    const fServer = $('#fServer'), fType = $('#fType'), fText = $('#fText'), fHide = $('#fHideDone');
+    const NICK = 'l2mwiki-nick';
+    let all = [], open = new Set(location.hash.startsWith('#p') ? [+location.hash.slice(2)] : []);
+    const replies = {};
 
-    // only the author (for now: the browser that wrote the post) gets the done / delete controls
-    const DONE = kind === 'trade' ? '거래 완료' : '모집 완료';
-    const owner = p => p.example ? '<span class="mx-badge ex">예시</span>'
-      : `<button class="act" data-done="${p.id}">${p.done ? '완료 취소' : DONE + '로 표시'}</button><button class="del" data-del="${p.id}">내 글 삭제</button>`;
-    const badge = (p, sellType) => p.done ? `<span class="mx-badge done">${DONE}</span>`
-      : `<span class="mx-badge ${p.type === sellType ? 'sell' : 'buy'}">${esc(p.type)}</span>`;
-    const row = p => kind === 'trade' ? `
-      <div class="mx-post${p.done ? ' done' : ''}">
-        ${badge(p, '팝니다')}
-        <span class="tt">${esc(p.title)}</span>
-        <span class="rt"><span class="price">${esc(p.price || '가격 협의')}</span><br><span class="num" style="color:var(--muted)">${esc(p.date)}</span></span>
-        <span class="sub"><span>${esc(p.server)} 서버</span>${p.contact ? `<span>연락: ${esc(p.contact)}</span>` : ''}${p.body ? `<span>${esc(p.body)}</span>` : ''}
-          <span class="own">${owner(p)}</span></span>
-      </div>` : `
-      <div class="mx-post${p.done ? ' done' : ''}">
-        ${badge(p, '혈맹원 모집')}
-        <span class="tt">${esc(p.title)}</span>
-        <span class="rt"><span class="num" style="color:var(--muted)">${esc(p.date)}</span></span>
-        <span class="sub"><span>${esc(p.server)} 서버</span>${p.style ? `<span>성향: ${esc(p.style)}</span>` : ''}${p.time ? `<span>활동: ${esc(p.time)}</span>` : ''}${p.contact ? `<span>연락: ${esc(p.contact)}</span>` : ''}${p.body ? `<span>${esc(p.body)}</span>` : ''}
-          <span class="own">${owner(p)}</span></span>
+    const meta = p => [
+      p.server && `<span>${esc(p.server)} 서버</span>`,
+      p.style && `<span>성향: ${esc(p.style)}</span>`,
+      p.play_time && `<span>활동: ${esc(p.play_time)}</span>`,
+      p.contact && `<span>연락: ${esc(p.contact)}</span>`,
+      `<span>${esc(p.nick)}</span>`,
+    ].filter(Boolean).join('');
+    const thread = p => {
+      const rs = replies[p.id];
+      const list = !rs ? '<p class="muted">답글을 불러오는 중…</p>'
+        : rs.length ? rs.map(r => `<div class="mx-reply"><b>${esc(r.nick)}</b><span class="when">${ago(r.created_at)}</span><button class="del" data-rdel="${r.id}" data-post="${p.id}">삭제</button><p>${esc(r.body)}</p></div>`).join('')
+        : '<p class="muted">아직 답글이 없어요.</p>';
+      return `<div class="mx-thread">
+        ${p.body ? `<p class="mx-body">${esc(p.body)}</p>` : ''}
+        <div class="mx-replies">${list}</div>
+        <form class="mx-rform" data-post="${p.id}">
+          <input name="nick" placeholder="닉네임" maxlength="16" value="${esc(store.get(NICK) || '')}" aria-label="닉네임">
+          <input name="pw" type="password" placeholder="비밀번호(삭제용)" maxlength="40" aria-label="답글 비밀번호" autocomplete="new-password">
+          <input name="body" class="grow" placeholder="답글 쓰기 (300자까지)" maxlength="300" aria-label="답글 내용">
+          <button class="mx-btn primary">등록</button>
+          <span class="err" role="alert"></span>
+        </form>
+        <div class="own"><button class="act" data-done="${p.id}">${p.done ? '완료 취소' : DONE[kind] + '로 표시'}</button><button class="del" data-del="${p.id}">글 삭제</button></div>
+      </div>`;
+    };
+    const row = p => `
+      <div class="mx-post${p.done ? ' done' : ''}${open.has(p.id) ? ' open' : ''}" id="p${p.id}">
+        ${p.done ? `<span class="mx-badge done">${DONE[kind]}</span>` : `<span class="mx-badge ${kind === 'suggest' ? 'ex' : p.kind === FIRST[kind] ? 'sell' : 'buy'}">${esc(p.kind)}</span>`}
+        <button class="tt" data-open="${p.id}" aria-expanded="${open.has(p.id)}">${esc(p.title)}${p.reply_count ? ` <span class="rc">답글 ${p.reply_count}</span>` : ''}</button>
+        <span class="rt">${p.price ? `<span class="price">${esc(p.price)}</span><br>` : ''}<span class="num" style="color:var(--muted)">${ago(p.created_at)}</span></span>
+        <span class="sub">${meta(p)}</span>
+        ${open.has(p.id) ? thread(p) : ''}
       </div>`;
 
     const render = () => {
-      const all = [...mine(), ...seed];
-      const servers = [...new Set(all.map(p => p.server))].sort();
-      const cur = fServer.value;
-      fServer.innerHTML = '<option value="">모든 서버</option>' + servers.map(s => `<option${s === cur ? ' selected' : ''}>${esc(s)}</option>`).join('');
+      if (fServer){
+        const cur = fServer.value, servers = [...new Set(all.map(p => p.server).filter(Boolean))].sort();
+        fServer.innerHTML = '<option value="">모든 서버</option>' + servers.map(s => `<option${s === cur ? ' selected' : ''}>${esc(s)}</option>`).join('');
+      }
       const q = fText.value.trim().toLowerCase();
-      const hideDone = $('#fHideDone').checked;
-      const rows = all.filter(p => (!fServer.value || p.server === fServer.value) && (!fType.value || p.type === fType.value)
-        && (!hideDone || !p.done) && (!q || (p.title + ' ' + (p.body || '')).toLowerCase().includes(q)));
-      board.innerHTML = rows.length ? rows.map(row).join('') : '<div class="mx-empty" style="border:0">조건에 맞는 글이 없습니다. 조건을 바꾸거나 첫 글을 올려 보세요.</div>';
+      const rows = all.filter(p => (!fServer || !fServer.value || p.server === fServer.value) && (!fType.value || p.kind === fType.value)
+        && (!fHide.checked || !p.done) && (!q || (p.title + ' ' + p.body).toLowerCase().includes(q)));
+      board.innerHTML = rows.length ? rows.map(row).join('')
+        : `<div class="mx-empty" style="border:0">${all.length ? '조건에 맞는 글이 없습니다.' : '아직 글이 없습니다. 첫 글을 올려 보세요.'}</div>`;
       $('#mxCount').textContent = rows.length + '건';
     };
-    [fServer, fType, $('#fHideDone')].forEach(el => el.addEventListener('change', render));
+    const loadReplies = id => dbGet(`replies?select=id,nick,body,created_at&post_id=eq.${id}&order=created_at`)
+      .then(rs => { replies[id] = rs; render(); }).catch(() => { replies[id] = []; render(); });
+    const load = () => dbGet(`posts?select=${COLS}&board=eq.${kind}&order=created_at.desc&limit=300`).then(rows => {
+      all = rows; render(); open.forEach(loadReplies);
+      const t = location.hash && $(location.hash); if (t) t.scrollIntoView({ block: 'center' });
+    }).catch(e => { board.innerHTML = `<div class="mx-empty" style="border:0">${esc(e.message)}. 새로고침해 보세요.</div>`; });
+
+    [fServer, fType, fHide].forEach(el => el && el.addEventListener('change', render));
     fText.addEventListener('input', render);
-    $('#mxWrite').addEventListener('click', () => { form.hidden = !form.hidden; if (!form.hidden) form.querySelector('input,select').focus(); });
+    $('#mxWrite').addEventListener('click', () => {
+      form.hidden = !form.hidden;
+      if (!form.hidden){ if (!form.nick.value) form.nick.value = store.get(NICK) || ''; form.querySelector('input,select').focus(); }
+    });
     $('#mxCancel').addEventListener('click', () => { form.hidden = true; err.textContent = ''; });
     form.addEventListener('submit', e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form).entries());
-      for (const k in d) d[k] = d[k].trim();
-      if (!d.title || !d.server || !d.contact){ err.textContent = '제목, 서버, 연락 방법은 꼭 적어 주세요.'; return; }
-      const saved = store.set(KEY, [{ ...d, id: Date.now(), date: today() }, ...mine()]);
-      if (!saved){ err.textContent = '이 브라우저에서는 저장할 수 없습니다. 개인정보 보호 모드를 끄고 다시 시도해 주세요.'; return; }
-      form.reset(); form.hidden = true; err.textContent = ''; render();
+      const btn = form.querySelector('.acts .primary'); btn.disabled = true; err.textContent = '';
+      dbCall('create_post', { p_board: kind, p_kind: d.kind || '', p_server: d.server || '', p_title: d.title || '', p_price: d.price || '',
+        p_style: d.style || '', p_play_time: d.play_time || '', p_contact: d.contact || '', p_body: d.body || '', p_nick: d.nick || '', p_pw: d.pw || '' })
+        .then(() => { store.set(NICK, d.nick.trim()); form.reset(); form.hidden = true; return load(); })
+        .catch(x => { err.textContent = x.message; }).finally(() => { btn.disabled = false; });
     });
     board.addEventListener('click', e => {
+      const o = e.target.closest('[data-open]');
+      if (o){ const id = +o.dataset.open; if (open.has(id)) open.delete(id); else { open.add(id); if (!replies[id]) loadReplies(id); } render(); return; }
       const d = e.target.closest('[data-done]');
-      if (d){ store.set(KEY, mine().map(p => String(p.id) === d.dataset.done ? { ...p, done: !p.done } : p)); render(); return; }
-      const b = e.target.closest('[data-del]'); if (!b) return;
-      store.set(KEY, mine().filter(p => String(p.id) !== b.dataset.del)); render();
+      if (d){
+        const p = all.find(x => x.id === +d.dataset.done), pw = prompt('글 쓸 때 정한 비밀번호를 입력하세요');
+        if (pw) dbCall('set_post_done', { p_id: p.id, p_pw: pw, p_done: !p.done }).then(load).catch(x => alert(x.message));
+        return;
+      }
+      const x = e.target.closest('[data-del]');
+      if (x){
+        const pw = prompt('글을 지우려면 글 비밀번호를 입력하세요. 답글도 함께 지워집니다.');
+        if (pw) dbCall('delete_post', { p_id: +x.dataset.del, p_pw: pw }).then(load).catch(y => alert(y.message));
+        return;
+      }
+      const r = e.target.closest('[data-rdel]');
+      if (r){
+        const pw = prompt('답글을 지우려면 답글 비밀번호를 입력하세요');
+        if (pw) dbCall('delete_reply', { p_id: +r.dataset.rdel, p_pw: pw }).then(() => { delete replies[r.dataset.post]; return load(); }).catch(y => alert(y.message));
+      }
     });
-    render();
+    board.addEventListener('submit', e => {
+      const f = e.target.closest('.mx-rform'); if (!f) return;
+      e.preventDefault();
+      const id = +f.dataset.post, rerr = $('.err', f), btn = $('button', f);
+      btn.disabled = true; rerr.textContent = '';
+      dbCall('add_reply', { p_post_id: id, p_nick: f.nick.value, p_body: f.body.value, p_pw: f.pw.value })
+        .then(() => { store.set(NICK, f.nick.value.trim()); delete replies[id]; return load(); })
+        .catch(x => { rerr.textContent = x.message; btn.disabled = false; });
+    });
+    load();
   }
 })();
