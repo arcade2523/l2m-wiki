@@ -19,6 +19,7 @@ const SITE = {
   blog: 'https://tobebetter32.tistory.com/',
   repo: 'arcade2523/l2m-wiki',        // GitHub repository the site (and the idea notes) live in
   branch: 'main',
+  adsense: 'ca-pub-7181088566410047',   // Google AdSense publisher ID (public/ads.txt uses the same number)
 };
 
 // ---------- data ----------
@@ -121,7 +122,8 @@ function page({ file, nav, title, desc, body, head = '', scripts = '' }){
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${R}assets/site.css?v=${BUILD}">
 <script>try{if(localStorage.getItem('l2mwiki-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-${head}</head>
+${head.includes('noindex') ? '' : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense}" crossorigin="anonymous"></script>
+`}${head}</head>
 <body>
 <nav class="mx-rail" aria-label="바로가기">
   <a class="mx-logo" href="${R}index.html" aria-label="${esc(SITE.name)} 홈">${svg('logo')}</a>
@@ -151,7 +153,7 @@ ${body.replace(/\{\{ROOT\}\}/g, R)}
   </main>
   <footer class="mx-foot">
     ${esc(SITE.name)} · 팬이 만든 비공식 사이트이며 엔씨소프트와 관련이 없습니다. 리니지2M과 관련 명칭의 권리는 엔씨소프트에 있습니다.<br>
-    <a href="${SITE.youtube}" target="_blank" rel="noopener">유튜브 오락실</a> · <a href="${SITE.blog}" target="_blank" rel="noopener">티스토리 블로그</a> · <a href="${R}admin/index.html">관리자</a>
+    <a href="${SITE.youtube}" target="_blank" rel="noopener">유튜브 오락실</a> · <a href="${SITE.blog}" target="_blank" rel="noopener">티스토리 블로그</a> · <a href="${R}privacy.html">개인정보처리방침</a> · <a href="${R}admin/index.html">관리자</a>
   </footer>
 </div>
 <script src="${R}assets/site.js?v=${BUILD}"></script>
@@ -509,6 +511,39 @@ function gamesPage(){
     head: css + '\n', body: markup, scripts: script + '\n' });
 }
 
+// Privacy policy (needed for Google AdSense review: ads cookies, board data, visitor counter).
+function privacyPage(){
+  page({ file: 'privacy.html', nav: '', title: '개인정보처리방침', desc: '오락실의 리니지2M 백과사전이 다루는 정보와 광고 쿠키 안내.', body: `
+<div class="mx-pagehead"><h1>개인정보처리방침</h1><p>시행일: 2026년 12월 5일</p></div>
+<article class="mx-article">
+<p>${esc(SITE.name)}(이하 "사이트", https://l2m.kr)는 회원가입 없이 이용하는 팬 사이트입니다. 이 페이지는 사이트가 어떤 정보를 다루는지 설명합니다.</p>
+<h2>1. 게시판에 직접 쓰는 정보</h2>
+<ul>
+<li>거래소, 혈맹 모집, 건의사항 게시판에 글이나 답글을 쓰면 <b>닉네임, 글 내용, 입력한 서버·가격·연락 방법, 작성 시각</b>이 저장되고 누구나 볼 수 있습니다.</li>
+<li>글 비밀번호는 원래 글자로 저장하지 않고 <b>되돌릴 수 없는 암호(해시)</b>로만 저장합니다. 운영자도 원래 비밀번호를 알 수 없습니다.</li>
+<li>게시판 자료는 Supabase(데이터 보관 서비스)에 저장됩니다. 글은 작성자가 글 비밀번호로 지우거나, 운영자가 정책에 맞지 않는 글을 지울 때까지 보관합니다.</li>
+<li>전화번호, 주민등록번호 같은 개인정보는 게시판에 쓰지 마세요. 발견하면 운영자가 지웁니다.</li>
+</ul>
+<h2>2. 자동으로 다루는 정보</h2>
+<ul>
+<li><b>방문자 수:</b> 오늘 방문자와 누적 방문자 숫자만 셉니다. 같은 브라우저를 하루에 한 번만 세기 위해 브라우저 저장소에 날짜만 기록하며, 이름이나 IP 같은 개인정보는 보내지 않습니다.</li>
+<li><b>화면 설정:</b> 어두운 화면 선택, 게시판에 쓴 닉네임 같은 편의 정보는 이용자 브라우저에만 저장됩니다.</li>
+<li>사이트는 GitHub Pages에서 제공되며, 글꼴(jsDelivr, Google Fonts)과 유튜브 영상(youtube-nocookie.com)을 불러올 때 해당 서비스가 접속 기록을 남길 수 있습니다.</li>
+</ul>
+<h2>3. 광고와 쿠키</h2>
+<ul>
+<li>사이트는 <b>Google 애드센스</b> 광고를 게재합니다. Google을 비롯한 외부 광고 업체는 쿠키를 사용해 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여 줄 수 있습니다.</li>
+<li>Google이 광고 쿠키를 쓰는 방식은 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">Google 광고 정책</a>에서 볼 수 있습니다.</li>
+<li>맞춤 광고는 <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google 광고 설정</a>에서 끌 수 있고, 브라우저 설정에서 쿠키를 막을 수도 있습니다.</li>
+</ul>
+<h2>4. 정보를 다른 곳에 주는 경우</h2>
+<p>사이트는 위에 적은 서비스 외에 이용자 정보를 팔거나 넘기지 않습니다. 법령에 따라 요청받는 경우는 예외입니다.</p>
+<h2>5. 문의</h2>
+<p>궁금한 점이나 지워야 할 글이 있으면 <a href="${'{{ROOT}}'}suggest/index.html">건의사항 게시판</a>이나 <a href="${SITE.youtube}" target="_blank" rel="noopener">유튜브 오락실</a>로 알려 주세요.</p>
+<p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
+</article>` });
+}
+
 // ---------- run ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
@@ -516,5 +551,5 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); alchemyPage(); simPage(); gamesPage(); notesPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); alchemyPage(); simPage(); gamesPage(); notesPage(); privacyPage();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);
