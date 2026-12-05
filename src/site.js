@@ -8,6 +8,22 @@
     set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e){ return false; } },
   };
 
+  // ----- visitor count: each browser is counted once per day (KST) on whatever page it opens first.
+  // Free counter at abacus.jasoncameron.dev; no personal data is sent. The home page shows today's and the total count.
+  (() => {
+    const API = 'https://abacus.jasoncameron.dev', NS = 'l2m-wiki-arcade2523';
+    const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const fresh = store.get('l2mwiki-visit') !== day;
+    const call = (op, key) => fetch(`${API}/${op}/${NS}/${key}`).then(r => r.ok ? r.json() : { value: 0 }).then(j => j.value || 0);
+    const op = fresh ? 'hit' : 'get';
+    Promise.all([call(op, 'day-' + day), call(op, 'total')]).then(([today, total]) => {
+      if (fresh) store.set('l2mwiki-visit', day);
+      const t = $('#mxToday'), a = $('#mxTotal');
+      if (t) t.textContent = today.toLocaleString('ko-KR');
+      if (a) a.textContent = ' · 누적 ' + total.toLocaleString('ko-KR');
+    }).catch(() => { const t = $('#mxToday'); if (t) t.textContent = '–'; });
+  })();
+
   // ----- light / dark toggle (light is the default; the choice is remembered per browser) -----
   const themeBtn = $('#mxTheme');
   if (themeBtn) themeBtn.addEventListener('click', () => {

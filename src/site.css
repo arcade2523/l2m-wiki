@@ -102,6 +102,7 @@ button.mx-pill{background:transparent;cursor:pointer;flex:none}
 .mx-stat{background:var(--stat-bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .mx-stat b{display:block;font-family:var(--font-num);font-size:24px;font-weight:500;color:var(--accent)}
 .mx-stat span{font-size:13px;color:var(--muted)}
+.mx-stat span em{font-style:normal;font-family:var(--font-num)}
 
 /* ---------- chips ---------- */
 .mx-chips{display:flex;flex-wrap:wrap;gap:8px}

@@ -204,7 +204,7 @@ function home(){
     <div class="mx-stat"><b>${guides.length + posts.length}</b><span>공략·실험 글</span></div>
     <div class="mx-stat"><b>${Object.values(json('data/alchemy.json').kinds).reduce((a, k) => a + k.length, 0)}</b><span>연금 단계 확률표</span></div>
     <div class="mx-stat"><b>${videos[0].date.slice(5).replace('-', '/')}</b><span>최근 영상 올린 날</span></div>
-    <div class="mx-stat"><b>${Object.keys(CATS).length}</b><span>공략 주제</span></div>
+    <div class="mx-stat" id="mxVisit"><b id="mxToday">·</b><span>오늘 방문자<em id="mxTotal"></em></span></div>
   </div>
 </section>
 
