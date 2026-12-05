@@ -402,3 +402,8 @@ body.nt-lock{overflow:hidden}
 .mx-btn.danger{border-color:var(--g4);color:var(--g4)}
 .mx-adminbtn{border:0;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;padding:4px 0;opacity:.7}
 .mx-adminbtn:hover{opacity:1}
+/* pinned board notice */
+.mx-pinned{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;font-size:14px}
+.mx-pinned b{display:block;margin-bottom:6px}
+.mx-pinned ul{margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.mx-badge.pin{background:var(--accent);color:#fff}

@@ -372,6 +372,7 @@ function boardPage(kind){
       <label>제목<input name="title" placeholder="한 줄로 요약해 주세요" maxlength="60"></label>
       <label class="wide">내용<textarea name="body" maxlength="1000" placeholder="자세히 적어 주실수록 반영하기 쉬워요"></textarea></label>` },
   }[kind];
+  const [nTitle, nLines] = {"trade":["여기는 거래소 게시판입니다.",["리니지2M 장비와 아이템을 사고파는 글을 올리는 곳이에요. 서버와 가격을 적어 주시면 찾기 쉬워요.","사고 싶은 물건이 있으면 글 제목을 눌러 답글로 연락하세요. 거래는 게임 안에서 당사자끼리 직접 하고, 이 사이트는 거래를 보증하지 않아요.","현금 거래, 계정 거래, 사기가 의심되는 글은 예고 없이 지워요.","거래가 끝나면 글 비밀번호로 \"거래 완료\" 표시를 해 주세요."]],"clan":["여기는 혈맹 모집 게시판입니다.",["혈맹원을 모집하거나, 들어갈 혈맹을 찾는 글을 올리는 곳이에요. 서버, 활동 시간, 성향을 적어 주시면 서로 맞는 혈맹을 찾기 쉬워요.","궁금한 점은 글 제목을 눌러 답글로 물어보세요.","다른 혈맹이나 사람을 비방하는 글, 같은 글 도배는 지워요.","모집이 끝나면 글 비밀번호로 \"모집 완료\" 표시를 해 주세요."]],"suggest":["여기는 건의사항 게시판입니다.",["사이트에 있었으면 하는 기능, 틀린 정보, 보고 싶은 공략을 자유롭게 남겨 주세요.","오락실이 직접 읽고 답글로 답해 드려요. 반영되면 \"반영 완료\"로 표시해요.","게임 자체에 대한 건의는 엔씨소프트 공식 고객센터로 보내 주세요. 이 사이트는 팬이 만든 비공식 사이트예요."]]}[kind];
   page({ file: `${kind}/index.html`, nav: kind, title: T.title, desc: T.lead, body: `
 <div class="mx-pagehead"><h1>${T.title}</h1><p>${T.lead}</p></div>
 <div class="mx-sec">
@@ -389,6 +390,7 @@ function boardPage(kind){
       <p class="hint">글 비밀번호는 내 글을 완료로 표시하거나 지울 때 씁니다. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
       <div class="acts"><span class="err" id="mxFormErr" role="alert"></span><button type="button" class="mx-btn" id="mxCancel">취소</button><button class="mx-btn primary">올리기</button></div>
   </form>
+  <div class="mx-pinned"><span class="mx-badge pin">공지</span><div><b>${nTitle}</b><ul>${nLines.map(l => `<li>${l}</li>`).join('')}<li>연락 방법에는 전화번호 같은 개인정보를 쓰지 마세요. 글 비밀번호는 다른 곳에서 쓰지 않는 것으로 정해 주세요.</li></ul></div></div>
   <div class="mx-adminbar" id="mxAdminBar" hidden>
     <b>관리자 모드</b><span id="mxPicked">0개 선택</span>
     <button type="button" class="mx-btn" data-admin="all">전체 선택</button>
