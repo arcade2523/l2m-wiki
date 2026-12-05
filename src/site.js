@@ -116,6 +116,14 @@
     const NICK = 'l2mwiki-nick';
     let all = [], open = new Set(location.hash.startsWith('#p') ? [+location.hash.slice(2)] : []);
     const replies = {};
+    // admin mode: the admin password is kept only for this tab (sessionStorage) and checked by the database
+    const AKEY = 'l2mwiki-admin';
+    let admin = (() => { try { return sessionStorage.getItem(AKEY) || ''; } catch (e){ return ''; } })();
+    const picked = new Set();
+    const adminCall = (fn, args) => dbCall(fn, { ...args, p_pw: admin }).then(r => {
+      if (r === -1 || r === false) throw new Error('관리자 비밀번호가 맞지 않아요');
+      return r;
+    }).catch(e => { if (/function|schema cache/i.test(e.message)) e.message = '관리자 기능이 아직 설정되지 않았어요 (supabase/admin.sql 실행 필요)'; throw e; });
 
     const meta = p => [
       p.server && `<span>${esc(p.server)} 서버</span>`,
@@ -144,7 +152,7 @@
     };
     const row = p => `
       <div class="mx-post${p.done ? ' done' : ''}${open.has(p.id) ? ' open' : ''}" id="p${p.id}">
-        ${p.done ? `<span class="mx-badge done">${DONE[kind]}</span>` : `<span class="mx-badge ${kind === 'suggest' ? 'ex' : p.kind === FIRST[kind] ? 'sell' : 'buy'}">${esc(p.kind)}</span>`}
+        ${admin ? `<span class="lead"><input type="checkbox" class="pick" data-pick="${p.id}"${picked.has(p.id) ? ' checked' : ''} aria-label="선택">` : ''}${p.done ? `<span class="mx-badge done">${DONE[kind]}</span>` : `<span class="mx-badge ${kind === 'suggest' ? 'ex' : p.kind === FIRST[kind] ? 'sell' : 'buy'}">${esc(p.kind)}</span>`}${admin ? '</span>' : ''}
         <button class="tt" data-open="${p.id}" aria-expanded="${open.has(p.id)}">${esc(p.title)}${p.reply_count ? ` <span class="rc">답글 ${p.reply_count}</span>` : ''}</button>
         <span class="rt">${p.price ? `<span class="price">${esc(p.price)}</span><br>` : ''}<span class="num" style="color:var(--muted)">${ago(p.created_at)}</span></span>
         <span class="sub">${meta(p)}</span>
@@ -162,6 +170,8 @@
       board.innerHTML = rows.length ? rows.map(row).join('')
         : `<div class="mx-empty" style="border:0">${all.length ? '조건에 맞는 글이 없습니다.' : '아직 글이 없습니다. 첫 글을 올려 보세요.'}</div>`;
       $('#mxCount').textContent = rows.length + '건';
+      $('#mxAdminBar').hidden = !admin; $('#mxAdmin').hidden = !!admin;
+      $('#mxPicked').textContent = picked.size + '개 선택';
     };
     const loadReplies = id => dbGet(`replies?select=id,nick,body,created_at&post_id=eq.${id}&order=created_at`)
       .then(rs => { replies[id] = rs; render(); }).catch(() => { replies[id] = []; render(); });
@@ -191,21 +201,48 @@
       if (o){ const id = +o.dataset.open; if (open.has(id)) open.delete(id); else { open.add(id); if (!replies[id]) loadReplies(id); } render(); return; }
       const d = e.target.closest('[data-done]');
       if (d){
-        const p = all.find(x => x.id === +d.dataset.done), pw = prompt('글 쓸 때 정한 비밀번호를 입력하세요');
+        const p = all.find(x => x.id === +d.dataset.done);
+        if (admin){ adminCall('admin_set_done', { p_ids: [p.id], p_done: !p.done }).then(load).catch(x => alert(x.message)); return; }
+        const pw = prompt('글 쓸 때 정한 비밀번호를 입력하세요');
         if (pw) dbCall('set_post_done', { p_id: p.id, p_pw: pw, p_done: !p.done }).then(load).catch(x => alert(x.message));
         return;
       }
       const x = e.target.closest('[data-del]');
       if (x){
+        if (admin){ if (confirm('이 글을 지울까요? 답글도 함께 지워집니다.')) adminCall('admin_delete_posts', { p_ids: [+x.dataset.del] }).then(load).catch(y => alert(y.message)); return; }
         const pw = prompt('글을 지우려면 글 비밀번호를 입력하세요. 답글도 함께 지워집니다.');
         if (pw) dbCall('delete_post', { p_id: +x.dataset.del, p_pw: pw }).then(load).catch(y => alert(y.message));
         return;
       }
       const r = e.target.closest('[data-rdel]');
       if (r){
+        if (admin){ adminCall('admin_delete_reply', { p_id: +r.dataset.rdel }).then(() => { delete replies[r.dataset.post]; return load(); }).catch(y => alert(y.message)); return; }
         const pw = prompt('답글을 지우려면 답글 비밀번호를 입력하세요');
         if (pw) dbCall('delete_reply', { p_id: +r.dataset.rdel, p_pw: pw }).then(() => { delete replies[r.dataset.post]; return load(); }).catch(y => alert(y.message));
       }
+    });
+    board.addEventListener('change', e => {
+      const c = e.target.closest('[data-pick]'); if (!c) return;
+      if (c.checked) picked.add(+c.dataset.pick); else picked.delete(+c.dataset.pick);
+      $('#mxPicked').textContent = picked.size + '개 선택';
+    });
+    $('#mxAdmin').addEventListener('click', () => {
+      const pw = prompt('관리자 비밀번호를 입력하세요'); if (!pw) return;
+      dbCall('admin_check', { p_pw: pw }).then(ok => {
+        if (!ok) throw new Error('관리자 비밀번호가 맞지 않아요');
+        admin = pw; try { sessionStorage.setItem(AKEY, pw); } catch (e){}
+        render();
+      }).catch(e => alert(/function|schema cache/i.test(e.message) ? '관리자 기능이 아직 설정되지 않았어요 (supabase/admin.sql 실행 필요)' : e.message));
+    });
+    $('#mxAdminBar').addEventListener('click', e => {
+      const b = e.target.closest('[data-admin]'); if (!b) return;
+      const act = b.dataset.admin, ids = [...picked];
+      if (act === 'off'){ admin = ''; picked.clear(); try { sessionStorage.removeItem(AKEY); } catch (x){} render(); return; }
+      if (act === 'all'){ $('[data-pick]', board).forEach(c => picked.add(+c.dataset.pick)); render(); return; }
+      if (!ids.length){ alert('먼저 글을 선택하세요'); return; }
+      if (act === 'del' && !confirm(ids.length + '개 글을 지울까요? 답글도 함께 지워지고 되돌릴 수 없어요.')) return;
+      (act === 'del' ? adminCall('admin_delete_posts', { p_ids: ids }) : adminCall('admin_set_done', { p_ids: ids, p_done: true }))
+        .then(() => { picked.clear(); return load(); }).catch(x => alert(x.message));
     });
     board.addEventListener('submit', e => {
       const f = e.target.closest('.mx-rform'); if (!f) return;

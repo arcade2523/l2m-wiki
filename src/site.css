@@ -393,3 +393,12 @@ body.nt-lock{overflow:hidden}
 .mx-form .hint{grid-column:1 / -1;margin:0;font-size:12.5px;color:var(--muted)}
 .mx-mini-empty{color:var(--muted);font-size:13.5px}
 .mx-mini a:hover .t{color:var(--accent)}
+/* board admin mode */
+.mx-post .lead{display:inline-flex;gap:8px;align-items:center}
+.mx-post .pick{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.mx-adminbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;font-size:14px}
+.mx-adminbar b{color:var(--accent)}
+.mx-adminbar #mxPicked{color:var(--muted);margin-right:6px}
+.mx-btn.danger{border-color:var(--g4);color:var(--g4)}
+.mx-adminbtn{border:0;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;padding:4px 0;opacity:.7}
+.mx-adminbtn:hover{opacity:1}

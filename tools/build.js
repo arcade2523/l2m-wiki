@@ -389,7 +389,15 @@ function boardPage(kind){
       <p class="hint">글 비밀번호는 내 글을 완료로 표시하거나 지울 때 씁니다. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
       <div class="acts"><span class="err" id="mxFormErr" role="alert"></span><button type="button" class="mx-btn" id="mxCancel">취소</button><button class="mx-btn primary">올리기</button></div>
   </form>
+  <div class="mx-adminbar" id="mxAdminBar" hidden>
+    <b>관리자 모드</b><span id="mxPicked">0개 선택</span>
+    <button type="button" class="mx-btn" data-admin="all">전체 선택</button>
+    <button type="button" class="mx-btn" data-admin="done">선택 완료 표시</button>
+    <button type="button" class="mx-btn danger" data-admin="del">선택 삭제</button>
+    <button type="button" class="mx-btn" data-admin="off" style="margin-left:auto">관리자 모드 끝</button>
+  </div>
   <div class="mx-board" id="mxBoard" data-board="${kind}"><div class="mx-empty" style="border:0">글을 불러오는 중…</div></div>
+  <div style="text-align:right"><button type="button" class="mx-adminbtn" id="mxAdmin">관리자</button></div>
 </div>` });
 }
 
