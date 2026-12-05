@@ -78,6 +78,7 @@ const I = {
   trade: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h13l-3-3M20 16H7l3 3"/>',
   clan: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
   suggest: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9h8M8 12h5"/>',
+  games: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7C10 3 7 4 8 6.5 8.6 7.6 12 7 12 7zm0 0c2-4 5-3 4-.5-.6 1.1-4 .5-4 .5z"/>',
   search: '<circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4.5-4.5"/>',
   yt: '<path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.800 2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800ZM10 15V9l5.200 3Z"/>',
   blog: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
@@ -94,6 +95,7 @@ const NAV = [
   { id: 'guides', label: '공략', href: 'guides/index.html' },
   { id: 'videos', label: '영상', href: 'videos/index.html' },
   { id: 'alchemy', label: '연금술', href: 'alchemy/index.html' },
+  { id: 'games', label: '미니게임', href: 'games/index.html' },
   { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
   { id: 'trade', label: '거래소', href: 'trade/index.html' },
   { id: 'clan', label: '혈맹 모집', href: 'clan/index.html' },
@@ -497,6 +499,16 @@ function notesPage(){
 ` });
 }
 
+// Mini games. Each game is one self-contained source file (style + markup + script) under src/.
+function gamesPage(){
+  const src = read('src/secretbox.src.html');
+  const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
+  const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
+  const script = src.slice(src.indexOf('<script>'));
+  page({ file: 'games/index.html', nav: 'games', title: '시크릿 박스 뽑기 미니게임', desc: '리니지2M 시크릿 박스를 실제 확률표대로 뽑아 보는 미니게임. 룰렛과 60개 한 번에 열기.',
+    head: css + '\n', body: markup, scripts: script + '\n' });
+}
+
 // ---------- run ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
@@ -504,5 +516,5 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); alchemyPage(); simPage(); notesPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); alchemyPage(); simPage(); gamesPage(); notesPage();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);
