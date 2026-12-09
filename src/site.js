@@ -256,3 +256,22 @@
     load();
   }
 })();
+
+// article photos: tap to open full size (tall images scroll inside the viewer)
+(() => {
+  const prose = document.querySelector('.mx-prose');
+  if (!prose) return;
+  prose.addEventListener('click', e => {
+    const img = e.target.closest('img');
+    if (!img || img.closest('a')) return;
+    const box = document.createElement('div');
+    box.className = 'mx-zoom';
+    box.innerHTML = `<button class="mx-zoom-x" aria-label="닫기">✕</button><img src="${img.currentSrc || img.src}" alt="${(img.alt || '').replace(/"/g, '&quot;')}">`;
+    const close = () => { box.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
+    const onKey = ev => { if (ev.key === 'Escape') close(); };
+    box.addEventListener('click', ev => { if (ev.target === box || ev.target.closest('.mx-zoom-x')) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    document.body.appendChild(box);
+  });
+})();
