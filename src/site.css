@@ -431,3 +431,26 @@ body.nt-lock{overflow:hidden}
 .mx-zoom{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:48px 12px 24px;cursor:zoom-out}
 .mx-zoom img{display:block;max-width:min(100%,1400px);height:auto;margin:auto 0;cursor:default;border-radius:6px}
 .mx-zoom-x{position:fixed;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+/* 궁금한것 (Q&A) */
+.mx-ask{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.mx-ask textarea,.mx-answer textarea{width:100%;resize:vertical;font:inherit;font-size:16px;line-height:1.6;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}
+.mx-ask .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mx-ask .row .mx-input{max-width:200px}
+.mx-ask .row .mx-btn{margin-left:auto}
+.mx-ask .err,.mx-answer .err{color:#d64545;font-size:13px}
+.mx-qalist{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mx-qa{padding:16px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.mx-qa:first-child{border-top:0}
+.mx-qa .q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.mx-qa .q p{margin:0;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.mx-qa .mk{font-weight:800;color:var(--accent);line-height:1.6}
+.mx-qa .who{font-size:13px;color:var(--muted);padding-left:24px}
+.mx-qa .a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:4px 0 0 14px;padding:10px 12px;background:var(--accent-soft);border-radius:10px}
+.mx-qa .a .mk{color:var(--muted);font-weight:700}
+.mx-qa .a b{margin-right:8px}
+.mx-qa .a .when{font-size:12px;color:var(--muted)}
+.mx-qa .a p{margin:4px 0 0;line-height:1.7;overflow-wrap:anywhere}
+.mx-qa .del{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;text-decoration:underline;padding:0;margin-left:8px}
+.mx-badge.wait{background:var(--line);color:var(--muted)}
+.mx-answer{display:flex;flex-direction:column;gap:6px;margin:6px 0 0 14px}
+.mx-answer .mx-btn{align-self:flex-end}

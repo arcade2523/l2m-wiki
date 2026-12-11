@@ -255,6 +255,86 @@
     });
     load();
   }
+
+  // ----- 궁금한것: questions from anyone, answers only from the admin (supabase/qna.sql) -----
+  const qna = $('#mxQna');
+  if (qna){
+    const form = $('#qaForm'), err = $('#qaErr'), fil = $('#qaFilter'), txt = $('#qaText');
+    const AKEY = 'l2mwiki-admin', NICK = 'l2mwiki-nick';
+    let admin = (() => { try { return sessionStorage.getItem(AKEY) || ''; } catch (e){ return ''; } })();
+    let all = [], ans = {};
+    const adminCall = (fn, args) => dbCall(fn, { ...args, p_pw: admin }).then(r => {
+      if (r === -1 || r === false) throw new Error('관리자 비밀번호가 맞지 않아요');
+      return r;
+    }).catch(e => { if (/function|schema cache/i.test(e.message)) e.message = '질문 게시판이 아직 설정되지 않았어요 (supabase/qna.sql 실행 필요)'; throw e; });
+    const lines = s => esc(s).replace(/\n/g, '<br>');
+    const item = p => {
+      const as = ans[p.id] || [];
+      return `<div class="mx-qa${p.done ? ' done' : ''}" id="p${p.id}">
+        <div class="q"><span class="mk">Q</span><p>${lines(p.body || p.title)}</p><span class="mx-badge ${p.done ? 'done' : 'wait'}">${p.done ? '답변완료' : '답변 대기'}</span></div>
+        <div class="who">${esc(p.nick)} · ${ago(p.created_at)}${admin ? ` · <button class="del" data-qdel="${p.id}">질문 삭제</button>` : ''}</div>
+        ${as.map(a => `<div class="a"><span class="mk">ㄴ</span><div><b>오락실</b><span class="when">${ago(a.created_at)}</span>${admin ? `<button class="del" data-adel="${a.id}" data-post="${p.id}">삭제</button>` : ''}<p>${lines(a.body)}</p></div></div>`).join('')}
+        ${admin ? `<form class="mx-answer" data-post="${p.id}"><textarea name="body" rows="2" maxlength="1000" placeholder="${as.length ? '답변 더 달기' : '답변 쓰기'}" aria-label="답변"></textarea><button class="mx-btn primary">답변 달기</button><span class="err" role="alert"></span></form>` : ''}
+      </div>`;
+    };
+    const render = () => {
+      const q = txt.value.trim().toLowerCase(), f = fil.value;
+      const rows = all.filter(p => (!f || (f === 'done') === !!p.done)
+        && (!q || (p.body + ' ' + (ans[p.id] || []).map(a => a.body).join(' ')).toLowerCase().includes(q)));
+      qna.innerHTML = rows.length ? rows.map(item).join('')
+        : `<div class="mx-empty" style="border:0">${all.length ? '조건에 맞는 질문이 없습니다.' : '아직 질문이 없어요. 첫 질문을 남겨 보세요.'}</div>`;
+      $('#qaCount').textContent = rows.length + '건';
+      $('#qaAdminBar').hidden = !admin; $('#qaAdmin').hidden = !!admin;
+    };
+    const load = () => dbGet(`posts?select=id,title,body,nick,done,created_at&board=eq.qna&order=created_at.desc&limit=300`).then(rows => {
+      all = rows;
+      const ids = rows.filter(p => p.done || admin).map(p => p.id);
+      return ids.length ? dbGet(`replies?select=id,post_id,body,created_at&post_id=in.(${ids.join(',')})&order=created_at`) : [];
+    }).then(rs => {
+      ans = {}; rs.forEach(r => (ans[r.post_id] = ans[r.post_id] || []).push(r));
+      render();
+      const t = location.hash && $(location.hash); if (t) t.scrollIntoView({ block: 'center' });
+    }).catch(e => { qna.innerHTML = `<div class="mx-empty" style="border:0">${esc(e.message)}. 새로고침해 보세요.</div>`; });
+
+    form.nick.value = store.get(NICK) || '';
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = $('button', form); btn.disabled = true; err.textContent = '';
+      dbCall('ask_question', { p_body: form.body.value, p_nick: form.nick.value })
+        .then(() => { if (form.nick.value.trim()) store.set(NICK, form.nick.value.trim()); form.body.value = ''; return load(); })
+        .catch(x => { err.textContent = /function|schema cache/i.test(x.message) ? '질문 게시판을 준비 중이에요. 잠시 뒤에 다시 시도해 주세요.' : x.message; })
+        .finally(() => { btn.disabled = false; });
+    });
+    fil.addEventListener('change', render);
+    txt.addEventListener('input', render);
+    qna.addEventListener('submit', e => {
+      const f = e.target.closest('.mx-answer'); if (!f) return;
+      e.preventDefault();
+      const btn = $('button', f), ferr = $('.err', f); btn.disabled = true; ferr.textContent = '';
+      adminCall('admin_answer', { p_id: +f.dataset.post, p_body: f.body.value }).then(load)
+        .catch(x => { ferr.textContent = x.message; btn.disabled = false; });
+    });
+    qna.addEventListener('click', e => {
+      const d = e.target.closest('[data-qdel]');
+      if (d){ if (confirm('이 질문을 지울까요? 답변도 함께 지워집니다.')) adminCall('admin_delete_posts', { p_ids: [+d.dataset.qdel] }).then(load).catch(x => alert(x.message)); return; }
+      const a = e.target.closest('[data-adel]');
+      if (a && confirm('이 답변을 지울까요?')){
+        const pid = +a.dataset.post, left = (ans[pid] || []).length - 1;
+        adminCall('admin_delete_reply', { p_id: +a.dataset.adel })
+          .then(() => left ? null : adminCall('admin_set_done', { p_ids: [pid], p_done: false })).then(load).catch(x => alert(x.message));
+      }
+    });
+    $('#qaAdmin').addEventListener('click', () => {
+      const pw = prompt('관리자 비밀번호를 입력하세요'); if (!pw) return;
+      dbCall('admin_check', { p_pw: pw }).then(ok => {
+        if (!ok) throw new Error('관리자 비밀번호가 맞지 않아요');
+        admin = pw; try { sessionStorage.setItem(AKEY, pw); } catch (e){}
+        load();
+      }).catch(e => alert(e.message));
+    });
+    $('#qaAdminOff').addEventListener('click', () => { admin = ''; try { sessionStorage.removeItem(AKEY); } catch (e){} load(); });
+    load();
+  }
 })();
 
 // article photos: tap to open full size (tall images scroll inside the viewer)

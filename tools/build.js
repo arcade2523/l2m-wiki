@@ -79,6 +79,7 @@ const I = {
   trade: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h13l-3-3M20 16H7l3 3"/>',
   clan: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
   suggest: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9h8M8 12h5"/>',
+  qna: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.5 9.5a2.5 2.5 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.500V14"/><circle cx="12" cy="17" r="1.200" fill="currentColor"/>',
   games: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7C10 3 7 4 8 6.5 8.6 7.6 12 7 12 7zm0 0c2-4 5-3 4-.5-.6 1.1-4 .5-4 .5z"/>',
   search: '<circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4.5-4.5"/>',
   yt: '<path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.800 2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800ZM10 15V9l5.200 3Z"/>',
@@ -98,6 +99,7 @@ const NAV = [
   { id: 'alchemy', label: '연금술', href: 'alchemy/index.html' },
   { id: 'games', label: '시크릿박스', href: 'games/index.html' },
   { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
+  { id: 'qna', label: '궁금한것', href: 'qna/index.html' },
   { id: 'trade', label: '거래소', href: 'trade/index.html' },
   { id: 'clan', label: '혈맹 모집', href: 'clan/index.html' },
   { id: 'suggest', label: '건의사항', href: 'suggest/index.html' },
@@ -406,6 +408,31 @@ function boardPage(kind){
 </div>` });
 }
 
+// "궁금한것": visitors leave a one- or two-line question; only the admin answers (supabase/qna.sql).
+function qnaPage(){
+  const lead = '오락실은 이 홈페이지를 매일 봅니다. 궁금한 걸 적으시면 빠르게 답변해 드릴게요.';
+  page({ file: 'qna/index.html', nav: 'qna', title: '궁금한것', desc: lead, body: `
+<div class="mx-pagehead"><h1>궁금한것</h1><p>${lead}</p></div>
+<div class="mx-sec">
+  <form class="mx-ask" id="qaForm">
+    <textarea name="body" rows="2" maxlength="300" placeholder="궁금한 걸 한두 줄로 적어 주세요. 예) 슈트가르트 미믹은 몇 번 소환할 수 있나요?" aria-label="질문"></textarea>
+    <div class="row">
+      <input name="nick" class="mx-input" maxlength="16" placeholder="닉네임 (선택)" aria-label="닉네임" autocomplete="nickname">
+      <span class="err" id="qaErr" role="alert"></span>
+      <button class="mx-btn primary">질문하기</button>
+    </div>
+  </form>
+  <div class="mx-toolbar">
+    <select class="mx-input" id="qaFilter" aria-label="답변 상태"><option value="">전체</option><option value="wait">답변 대기</option><option value="done">답변완료</option></select>
+    <label class="mx-search" style="max-width:300px">${svg('search')}<input type="search" id="qaText" placeholder="질문·답변으로 찾기" aria-label="질문·답변으로 찾기" autocomplete="off"></label>
+    <span class="num" id="qaCount" style="color:var(--muted)"></span>
+  </div>
+  <div class="mx-adminbar" id="qaAdminBar" hidden><b>관리자 모드</b><span>질문 아래 칸에 답변을 적으면 "답변완료"로 바뀌어요.</span><button type="button" class="mx-btn" id="qaAdminOff" style="margin-left:auto">관리자 모드 끝</button></div>
+  <div class="mx-qalist" id="mxQna"><div class="mx-empty" style="border:0">질문을 불러오는 중…</div></div>
+  <div style="text-align:right"><button type="button" class="mx-adminbtn" id="qaAdmin">관리자</button></div>
+</div>` });
+}
+
 // The alchemy tool is kept as one self-contained source file (src/alchemy.src.html);
 // here its own page chrome is swapped for the site's.
 function alchemyPage(){
@@ -551,5 +578,5 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); alchemyPage(); simPage(); gamesPage(); notesPage(); privacyPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); gamesPage(); notesPage(); privacyPage();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);
