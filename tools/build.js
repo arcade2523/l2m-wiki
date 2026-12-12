@@ -66,6 +66,8 @@ const guides = (fs.existsSync(GUIDE_DIR) ? fs.readdirSync(GUIDE_DIR) : []).filte
 const { videos, channel } = json('data/videos.json');
 const start = json('data/start.json');
 const alchemyData = read('data/alchemy.json');
+// 컬렉션 체크리스트 data; COL_DATA=path overrides it (for trying the page with sample data). No entries → no page, no menu item.
+const collections = JSON.parse(fs.readFileSync(process.env.COL_DATA || path.join(ROOT, 'data/collections.json'), 'utf8'));
 
 // ---------- icons (own drawings) ----------
 const I = {
@@ -80,6 +82,7 @@ const I = {
   clan: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
   suggest: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9h8M8 12h5"/>',
   qna: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.5 9.5a2.5 2.5 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.500V14"/><circle cx="12" cy="17" r="1.200" fill="currentColor"/>',
+  collection: '<rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 12l3 3 5-6"/>',
   games: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7C10 3 7 4 8 6.5 8.6 7.6 12 7 12 7zm0 0c2-4 5-3 4-.5-.6 1.1-4 .5-4 .5z"/>',
   search: '<circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4.5-4.5"/>',
   yt: '<path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.800 2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800ZM10 15V9l5.200 3Z"/>',
@@ -97,6 +100,7 @@ const NAV = [
   { id: 'guides', label: '공략', href: 'guides/index.html' },
   { id: 'videos', label: '영상', href: 'videos/index.html' },
   { id: 'alchemy', label: '연금술', href: 'alchemy/index.html' },
+  ...(collections.collections.length ? [{ id: 'collection', label: '컬렉션', href: 'collection/index.html' }] : []),
   { id: 'games', label: '시크릿박스', href: 'games/index.html' },
   { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
   { id: 'qna', label: '궁금한것', href: 'qna/index.html' },
@@ -499,6 +503,23 @@ function oddsPage(){
     head: css + '\n', body: markup, scripts: script + '\n' });
 }
 
+// 컬렉션 체크리스트: src/collection.src.html + data/collections.json, built only when there is at least one collection.
+function collectionPage(){
+  if (!collections.collections.length) return;
+  const ids = new Set();
+  for (const c of collections.collections){
+    if (!c.id || !c.name || !c.cat || !Array.isArray(c.items) || !c.items.length) throw new Error('collections.json: incomplete entry ' + JSON.stringify(c).slice(0, 80));
+    if (ids.has(c.id)) throw new Error('collections.json: duplicate id ' + c.id); ids.add(c.id);
+  }
+  const src = read('src/collection.src.html');
+  const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
+  const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
+  const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', JSON.stringify(collections));
+  if (script.includes('/*__DATA__*/')) throw new Error('collection.src.html: data placeholder missing');
+  page({ file: 'collection/index.html', nav: 'collection', title: '컬렉션 체크리스트', desc: '리니지2M 컬렉션을 체크하면 완성한 컬렉션, 하나만 남은 컬렉션, 완성 효과 합계를 정리해 주는 체크리스트.',
+    head: css + '\n', body: markup, scripts: script + '\n' });
+}
+
 // Idea board, private to the site owner: not in the menu, and the notes live in the Supabase database
 // behind the admin password (supabase/notes.sql). Open it at /notes/.
 function notesPage(){
@@ -593,5 +614,5 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); gamesPage(); notesPage(); privacyPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); collectionPage(); gamesPage(); notesPage(); privacyPage();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);

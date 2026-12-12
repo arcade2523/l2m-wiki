@@ -115,7 +115,7 @@ const matText = m => m.split(',').map(t => ({'파':'희귀','녹':'고급','영'
 const fmtP = p => { const v = p * 100; return (v >= 1 ? +v.toFixed(2) : v >= .01 ? +v.toFixed(3) : +v.toFixed(5)) + '%'; };
 const fmtN = n => Math.round(n).toLocaleString('ko-KR');
 
-const S = { src: 'alc', kind: 'normal', step: null, slot: 0, target: 'g5', enc: 'all', mtab: 1, box: 'L', rolled: null };
+const S = { src: 'alc', kind: 'normal', step: null, slot: 0, target: 'g5', enc: 'all', mtab: 1, box: 'tL', rolled: null };
 
 // ---------- probability of one try ----------
 function slotEntries(){

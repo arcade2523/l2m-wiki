@@ -1,0 +1,190 @@
+<!-- 컬렉션 체크리스트. Built by tools/build.js collectionPage() into collection/index.html (only when data/collections.json has entries).
+     Sections: style block, page markup, script block. Checks are kept in this browser (localStorage "l2mwiki-col-v1": { id: [item indexes checked] }),
+     with a copy/paste backup code for moving to another device. -->
+<style>
+.cl-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.cl-stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cl-stat span{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.cl-stat b{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}
+.cl-stat .bar{height:6px;border-radius:3px;background:var(--sunken);margin-top:8px;overflow:hidden}
+.cl-stat .bar i{display:block;height:100%;background:var(--accent)}
+.cl-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:960px){.cl-wrap{grid-template-columns:1fr}}
+.cl-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.cl-tools .mx-search{max-width:none;flex:1 1 240px}
+.cl-seg{display:flex;flex-wrap:wrap;gap:6px}
+.cl-seg button{font:inherit;font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.cl-seg button:hover{color:var(--ink);border-color:var(--muted)}
+.cl-seg button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.cl-seg button small{font-weight:500;color:var(--muted);margin-left:3px}
+.cl-list{display:flex;flex-direction:column;gap:10px}
+.cl-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cl-card.done{border-color:color-mix(in srgb,var(--g2) 55%,var(--line));background:color-mix(in srgb,var(--g2) 6%,var(--surface))}
+.cl-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.cl-head h3{margin:0;font-size:16px}
+.cl-head .cat{font-size:12px;font-weight:600;color:var(--muted);background:var(--sunken);border-radius:5px;padding:1px 7px}
+.cl-head .cnt{margin-left:auto;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.cl-card.done .cl-head .cnt{color:var(--g2)}
+.cl-eff{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.cl-eff span{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
+.cl-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.cl-it{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:14px;user-select:none;min-width:0}
+.cl-it:hover{border-color:var(--muted)}
+.cl-it input{width:17px;height:17px;flex:none;accent-color:var(--g2);margin:0}
+.cl-it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gc,var(--ink));font-weight:600}
+.cl-it .ex{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl-it.on{background:var(--sunken)}
+.cl-it.on .nm{text-decoration:line-through;text-decoration-color:var(--muted);opacity:.7}
+.cl-it mark{background:var(--accent-soft);color:inherit;border-radius:3px}
+.cl-empty{padding:30px 10px;text-align:center;color:var(--muted)}
+.cl-more{margin-top:12px;text-align:center}
+.cl-side{display:flex;flex-direction:column;gap:12px}
+.cl-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cl-box h2{margin:0 0 10px;font-size:15px}
+.cl-sum{list-style:none;margin:0;padding:0;font-size:14px}
+.cl-sum li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.cl-sum li:last-child{border-bottom:0}
+.cl-sum b{font-variant-numeric:tabular-nums}
+.cl-near{list-style:none;margin:0;padding:0;font-size:13.5px}
+.cl-near li{padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.cl-near li:last-child{border-bottom:0}
+.cl-near li:hover b{color:var(--accent)}
+.cl-near small{display:block;color:var(--muted)}
+.cl-hint{font-size:13px;color:var(--muted);margin:0}
+.cl-backup{display:flex;flex-wrap:wrap;gap:6px}
+.cl-backup button{font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.cl-backup button:hover{border-color:var(--muted)}
+.cl-msg{font-size:12.5px;color:var(--muted);margin:8px 0 0;min-height:1em}
+.cl-card.flash{box-shadow:0 0 0 2px var(--accent)}
+</style>
+
+<div class="mx-pagehead"><h1>컬렉션 체크리스트</h1><p>가진 아이템을 체크하면 완성한 컬렉션, 하나만 남은 컬렉션, 완성 효과 합계를 정리해 줍니다. 체크 기록은 이 기기의 브라우저에만 저장되고, 다른 기기로 옮길 때는 오른쪽 '백업 코드'를 쓰면 됩니다.</p></div>
+
+<div class="mx-sec">
+<div class="cl-top" id="top"></div>
+<div class="cl-wrap">
+  <div>
+    <div class="cl-tools">
+      <label class="mx-search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4.5-4.5"/></svg>
+        <input type="search" id="q" placeholder="컬렉션·아이템·효과 검색 (예: 카타나, 명중)" autocomplete="off" aria-label="컬렉션 검색"></label>
+    </div>
+    <div class="cl-tools"><div class="cl-seg" id="catSeg" role="group" aria-label="분류"></div></div>
+    <div class="cl-tools"><div class="cl-seg" id="stSeg" role="group" aria-label="진행 상태"></div></div>
+    <div class="cl-list" id="list"></div>
+    <div class="cl-more" id="more"></div>
+  </div>
+  <aside class="cl-side">
+    <section class="cl-box"><h2>완성 효과 합계</h2><ul class="cl-sum" id="sum"></ul></section>
+    <section class="cl-box"><h2>하나만 더 모으면 완성</h2><ul class="cl-near" id="near"></ul></section>
+    <section class="cl-box"><h2>백업 코드</h2>
+      <p class="cl-hint">체크 기록을 코드로 복사해 두었다가 다른 기기에서 붙여 넣으면 그대로 옮겨집니다.</p>
+      <div class="cl-backup" style="margin-top:10px"><button type="button" id="exp">코드 복사</button><button type="button" id="imp">코드 붙여 넣기</button><button type="button" id="reset">전부 지우기</button></div>
+      <p class="cl-msg" id="msg" role="status"></p>
+    </section>
+  </aside>
+</div>
+<p class="cl-hint" style="margin-top:18px" id="foot"></p>
+</div>
+
+<script>
+const COL = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const GRADE = {1:'--g0',2:'--g2',3:'--g3',4:'--g4',5:'--g5',6:'--g6'};
+const LIST = COL.collections;
+const CATS = COL.cats && COL.cats.length ? COL.cats : [...new Set(LIST.map(c => c.cat))];
+const KEY = 'l2mwiki-col-v1';
+const PAGE = 40;
+let have = {};
+try { have = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ have = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(have)); } catch(e){} };
+const S = { cat: 'all', st: 'all', q: '', limit: PAGE };
+
+const got = c => (have[c.id] || []).filter(i => i < c.items.length).length;
+const isDone = c => got(c) === c.items.length;
+const itemLabel = it => (it.e != null ? `+${it.e} ` : '') + it.n;
+// "명중 +5" / "최대 HP +100" / "근거리 대미지 +1%" → [stat, value, unit]
+function parseEff(t){ const m = String(t).match(/^(.*?)\s*([+-]\s*[\d.]+)\s*(%?)\s*$/); return m ? [m[1].trim(), parseFloat(m[2].replace(/\s/g, '')), m[3]] : null; }
+const matchQ = (c, q) => !q || c.name.toLowerCase().includes(q) || c.items.some(it => it.n.toLowerCase().includes(q)) || (c.effects || []).some(e => e.toLowerCase().includes(q));
+const hl = (s, q) => { if (!q) return esc(s); const i = s.toLowerCase().indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
+
+function renderTop(){
+  const done = LIST.filter(isDone).length, totI = LIST.reduce((a, c) => a + c.items.length, 0), gotI = LIST.reduce((a, c) => a + got(c), 0);
+  const near = LIST.filter(c => c.items.length - got(c) === 1).length;
+  $('#top').innerHTML = `
+    <div class="cl-stat"><span>완성한 컬렉션</span><b>${done} / ${LIST.length}</b><div class="bar"><i style="width:${LIST.length ? done / LIST.length * 100 : 0}%"></i></div></div>
+    <div class="cl-stat"><span>체크한 아이템</span><b>${gotI} / ${totI}</b><div class="bar"><i style="width:${totI ? gotI / totI * 100 : 0}%"></i></div></div>
+    <div class="cl-stat"><span>하나만 남은 컬렉션</span><b>${near}개</b></div>`;
+}
+function renderSegs(){
+  const pool = LIST.filter(c => matchQ(c, S.q));
+  $('#catSeg').innerHTML = [['all', '전체', pool.length], ...CATS.map(k => [k, k, pool.filter(c => c.cat === k).length])]
+    .map(([k, v, n]) => `<button data-cat="${esc(k)}" aria-pressed="${k === S.cat}">${esc(v)}<small>${n}</small></button>`).join('');
+  const inCat = pool.filter(c => S.cat === 'all' || c.cat === S.cat);
+  $('#stSeg').innerHTML = [['all', '모두'], ['todo', '미완성'], ['near', '하나 남음'], ['done', '완성']]
+    .map(([k, v]) => `<button data-st="${k}" aria-pressed="${k === S.st}">${v}<small>${inCat.filter(c => stOk(c, k)).length}</small></button>`).join('');
+}
+const stOk = (c, st) => st === 'all' || (st === 'done' ? isDone(c) : st === 'todo' ? !isDone(c) : c.items.length - got(c) === 1);
+function cardHtml(c){
+  const set = new Set(have[c.id] || []), n = got(c), q = S.q;
+  return `<article class="cl-card${n === c.items.length ? ' done' : ''}" id="c-${esc(c.id)}" data-id="${esc(c.id)}">
+    <div class="cl-head"><h3>${hl(c.name, q)}</h3><span class="cat">${esc(c.cat)}</span><span class="cnt">${n === c.items.length ? '완성 ' : ''}${n}/${c.items.length}</span></div>
+    ${(c.effects || []).length ? `<div class="cl-eff">${c.effects.map(e => `<span>${hl(e, q)}</span>`).join('')}</div>` : ''}
+    <div class="cl-items">${c.items.map((it, i) => `<label class="cl-it${set.has(i) ? ' on' : ''}" style="${it.g ? `--gc:var(${GRADE[it.g]})` : ''}">
+      <input type="checkbox" data-i="${i}"${set.has(i) ? ' checked' : ''}><span class="nm">${it.e != null ? `+${it.e} ` : ''}${hl(it.n, q)}</span>${it.c > 1 ? `<span class="ex">×${it.c}</span>` : ''}</label>`).join('')}</div>
+  </article>`;
+}
+function renderList(){
+  const rows = LIST.filter(c => (S.cat === 'all' || c.cat === S.cat) && matchQ(c, S.q) && stOk(c, S.st));
+  $('#list').innerHTML = rows.length ? rows.slice(0, S.limit).map(cardHtml).join('') : `<div class="cl-empty">조건에 맞는 컬렉션이 없습니다.</div>`;
+  $('#more').innerHTML = rows.length > S.limit ? `<button class="mx-btn" type="button" id="moreBtn">더 보기 (${rows.length - S.limit}개 남음)</button>` : '';
+}
+function renderSide(){
+  const tot = new Map();
+  for (const c of LIST) if (isDone(c)) for (const e of c.effects || []){ const p = parseEff(e); if (!p) continue;
+    const k = p[0] + '|' + p[2]; tot.set(k, (tot.get(k) || 0) + p[1]); }
+  const rows = [...tot].sort((a, b) => a[0].localeCompare(b[0], 'ko'));
+  $('#sum').innerHTML = rows.length ? rows.map(([k, v]) => { const [s, u] = k.split('|'); return `<li><span>${esc(s)}</span><b>+${+v.toFixed(2)}${u}</b></li>`; }).join('')
+    : `<li class="cl-hint">완성한 컬렉션이 생기면 여기에 효과가 더해집니다.</li>`;
+  const near = LIST.filter(c => c.items.length > 1 && c.items.length - got(c) === 1);
+  $('#near').innerHTML = near.length ? near.slice(0, 12).map(c => { const set = new Set(have[c.id] || []), miss = c.items.find((_, i) => !set.has(i));
+    return `<li data-go="${esc(c.id)}"><b>${esc(c.name)}</b><small>남은 것: ${esc(itemLabel(miss))}${miss.c > 1 ? ` ×${miss.c}` : ''}</small></li>`; }).join('') + (near.length > 12 ? `<li class="cl-hint">외 ${near.length - 12}개 · 위의 '하나 남음'에서 전부 볼 수 있습니다.</li>` : '')
+    : `<li class="cl-hint">아직 없습니다.</li>`;
+}
+function renderAll(){ renderTop(); renderSegs(); renderList(); renderSide(); }
+
+$('#q').addEventListener('input', e => { S.q = e.target.value.trim().toLowerCase(); S.limit = PAGE; renderSegs(); renderList(); });
+$('#catSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.cat = b.dataset.cat; S.limit = PAGE; renderSegs(); renderList(); });
+$('#stSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.st = b.dataset.st; S.limit = PAGE; renderSegs(); renderList(); });
+$('#more').addEventListener('click', e => { if (e.target.id === 'moreBtn'){ S.limit += PAGE; renderList(); } });
+$('#list').addEventListener('change', e => {
+  const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
+  const card = cb.closest('.cl-card'), id = card.dataset.id, i = +cb.dataset.i;
+  const set = new Set(have[id] || []); cb.checked ? set.add(i) : set.delete(i);
+  if (set.size) have[id] = [...set].sort((a, b) => a - b); else delete have[id];
+  save();
+  const c = LIST.find(x => x.id === id);
+  card.outerHTML = cardHtml(c);           // keep the card in place even if it no longer matches the status filter
+  renderTop(); renderSegs(); renderSide();
+});
+$('#near').addEventListener('click', e => { const li = e.target.closest('[data-go]'); if (!li) return;
+  const id = li.dataset.go; S.cat = 'all'; S.st = 'all'; S.q = ''; $('#q').value = '';
+  const idx = LIST.findIndex(c => c.id === id); S.limit = Math.max(PAGE, idx + 1); renderSegs(); renderList();
+  const el = document.getElementById('c-' + id); if (el){ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); } });
+const msg = t => { $('#msg').textContent = t; };
+$('#exp').addEventListener('click', async () => {
+  const code = 'L2MCOL1:' + btoa(unescape(encodeURIComponent(JSON.stringify(have))));
+  try { await navigator.clipboard.writeText(code); msg('백업 코드를 복사했습니다. 메모장이나 카톡 나에게 보내기에 붙여 두세요.'); }
+  catch(e){ prompt('아래 코드를 복사해 두세요.', code); }
+});
+$('#imp').addEventListener('click', () => {
+  const code = (prompt('백업 코드를 붙여 넣으세요. 지금 기기의 체크 기록은 이 코드 내용으로 바뀝니다.') || '').trim(); if (!code) return;
+  try { if (!code.startsWith('L2MCOL1:')) throw 0; const v = JSON.parse(decodeURIComponent(escape(atob(code.slice(8)))));
+    if (typeof v !== 'object' || Array.isArray(v)) throw 0; have = v; save(); renderAll(); msg('체크 기록을 불러왔습니다.'); }
+  catch(e){ msg('코드를 읽지 못했습니다. 복사한 코드 전체를 붙여 넣었는지 확인해 주세요.'); }
+});
+$('#reset').addEventListener('click', () => { if (!confirm('이 기기의 체크 기록을 전부 지울까요? 백업 코드가 없으면 되돌릴 수 없습니다.')) return; have = {}; save(); renderAll(); msg('체크 기록을 지웠습니다.'); });
+
+$('#foot').textContent = `컬렉션 ${LIST.length}개 · 게임 화면 캡처로 직접 정리한 자료입니다${COL.updated ? ` (마지막 갱신 ${COL.updated})` : ''}. 아직 모든 분류가 들어 있지는 않고 계속 추가합니다.`;
+renderAll();
+</script>
