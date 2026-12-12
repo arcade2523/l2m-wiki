@@ -1,0 +1,313 @@
+<!-- 기대값 계산기. Built by tools/build.js oddsPage() into alchemy/odds.html.
+     Sections: style block, page markup, script block.
+     Data: data/alchemy.json (일반·상급 슬롯, 마스터 테이블) and the 시크릿 박스 ITEMS list read out of src/secretbox.src.html.
+     Math: 목표 k개를 얻을 때까지의 시도 횟수 N은 음이항분포. P(N ≤ n) = P(이항(n, p) ≥ k)로 계산하고, 이진 탐색으로 분위수를 찾는다. -->
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.ev{grid-template-columns:1fr}}
+.ev-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ev-card h2{margin:0 0 12px;font-size:17px}
+.ev-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.ev-field > span{font-size:13px;font-weight:600;color:var(--muted)}
+.ev-field small{font-size:12px;color:var(--muted);font-weight:400}
+.ev select,.ev input[type=number],.ev input[type=text]{font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+.ev-row{display:flex;gap:8px}
+.ev-row > *{flex:1}
+.ev-row .unit{flex:0 0 96px}
+.ev-seg{display:flex;flex-wrap:wrap;gap:6px}
+.ev-seg button{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.ev-seg button:hover{color:var(--ink);border-color:var(--muted)}
+.ev-seg button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.ev-seg.big button{flex:1;padding:10px 12px;font-size:15px}
+.ev-mats{font-size:12.5px;color:var(--muted);margin-top:-2px}
+.ev-hint{font-size:13px;color:var(--muted);margin:0}
+.ev-warn{font-size:13px;color:var(--g4);margin:8px 0 0}
+
+.ev-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.ev-head .tg{font-size:15px;font-weight:700;color:var(--tc,var(--ink))}
+.ev-head .p{font-size:13px;color:var(--muted)}
+.ev-big{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 18px}
+.ev-big > div{flex:1 1 160px;background:var(--sunken);border-radius:12px;padding:14px 16px}
+.ev-big span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.ev-big b{display:block;font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ev-big em{display:block;font-style:normal;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.ev-luck{width:100%;border-collapse:collapse;font-size:14.5px}
+.ev-luck th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ev-luck td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ev-luck td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.ev-luck td.c{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.ev-luck .who{font-weight:600}
+.ev-luck .who small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.ev-luck tr.me td{background:var(--accent-soft)}
+.ev-bar{height:6px;border-radius:3px;background:var(--sunken);margin-top:6px;overflow:hidden}
+.ev-bar i{display:block;height:100%;background:var(--tc,var(--accent));border-radius:3px}
+
+.ev-sub{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.ev-sub h3{margin:0 0 10px;font-size:15px}
+.ev-try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.ev-try input{width:120px !important;flex:none}
+.ev-try b{font-variant-numeric:tabular-nums}
+.ev-roll{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ev-roll .mx-btn{height:44px;padding:0 20px}
+.ev-rollout{font-size:15px;min-height:24px}
+.ev-rollout b{font-variant-numeric:tabular-nums}
+.ev-none{padding:28px 8px;text-align:center;color:var(--muted)}
+.ev-note{font-size:12.5px;color:var(--muted);margin:16px 0 0;line-height:1.6}
+</style>
+
+<div class="mx-pagehead"><h1>기대값 계산기</h1><p>연금 슬롯이나 시크릿 박스에서 원하는 걸 고르면, 평균 몇 번 만에 나오는지와 운이 좋을 때·나쁠 때 몇 번까지 갈 수 있는지 보여 줍니다. 1회 비용을 넣으면 총비용도 계산합니다. 확률은 <a href="index.html">연금술 확률표</a>, <a href="../games/index.html">시크릿 박스</a>와 같은 자료입니다.</p></div>
+
+<div class="mx-sec">
+<div class="ev">
+  <section class="ev-card" aria-label="조건">
+    <h2>무엇을 노리나요?</h2>
+    <div class="ev-field"><div class="ev-seg big" id="srcSeg" role="group" aria-label="종류">
+      <button data-src="alc" aria-pressed="true">연금술</button>
+      <button data-src="box" aria-pressed="false">시크릿 박스</button>
+      <button data-src="custom" aria-pressed="false">직접 입력</button>
+    </div></div>
+
+    <div id="alcBox">
+      <div class="ev-field"><span>연금 종류</span><div class="ev-seg" id="kindSeg" role="group" aria-label="연금 종류">
+        <button data-k="normal" aria-pressed="true">일반</button>
+        <button data-k="advanced" aria-pressed="false">상급</button>
+        <button data-k="master" aria-pressed="false">마스터</button>
+      </div></div>
+      <label class="ev-field"><span id="stepLabel">단계</span><select id="stepSel"></select><div class="ev-mats" id="mats"></div></label>
+      <div class="ev-field" id="slotField"><span>결과 슬롯</span><div class="ev-seg" id="slotSeg" role="group" aria-label="결과 슬롯"></div></div>
+      <label class="ev-field"><span>목표</span><select id="targetSel"></select></label>
+      <label class="ev-field" id="encField"><span>강화 수치</span><select id="encSel"></select></label>
+    </div>
+
+    <div id="boxBox" hidden>
+      <label class="ev-field"><span>목표 <small>2026년 12월 확률표</small></span><select id="boxSel"></select></label>
+    </div>
+
+    <div id="customBox" hidden>
+      <label class="ev-field"><span>이름 <small>(선택)</small></span><input type="text" id="cName" placeholder="예: +10 무기 강화 성공" maxlength="40"></label>
+      <label class="ev-field"><span>1회 확률 (%)</span><input type="number" id="cP" value="1" min="0.0001" max="100" step="any" inputmode="decimal"></label>
+    </div>
+
+    <label class="ev-field"><span>몇 개 필요한가요?</span><input type="number" id="kIn" value="1" min="1" max="100" step="1" inputmode="numeric"></label>
+    <div class="ev-field"><span>1회 비용 <small>(비워 두면 횟수만 보여 줍니다)</small></span>
+      <div class="ev-row"><input type="number" id="costIn" min="0" step="any" placeholder="예: 3000" inputmode="decimal">
+        <select class="unit" id="unitSel"><option>다이아</option><option>원</option><option>아데나</option><option>골드</option></select></div>
+      <p class="ev-hint" id="costHint"></p>
+    </div>
+  </section>
+
+  <section class="ev-card" aria-label="결과" aria-live="polite" id="out"></section>
+</div>
+<p class="ev-note">계산 방법: 매번 확률이 같고 서로 영향을 주지 않는다고 보고 계산한 값입니다(천장·보정 같은 시스템은 반영하지 않습니다). '10명 중 9명'은 같은 걸 노리는 사람 10명 중 9명이 그 횟수 안에 끝낸다는 뜻입니다. 연금 확률은 purple2m 연금 데이터(2023년 기준)와 직접 모은 마스터 연금 표를 씁니다. 슬롯 확률 합계가 100%에 못 미치는 슬롯은 원본에 빠진 항목이 있어서 실제 확률과 다를 수 있습니다.</p>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const BOX = /*__BOX__*/null;
+const ITEMS = DATA.items, KINDS = DATA.kinds, MASTER = DATA.master || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const GRADE = {0:['기타','--g0'],1:['일반','--g0'],2:['고급','--g2'],3:['희귀','--g3'],4:['영웅','--g4'],5:['전설','--g5'],6:['신화','--g6']};
+const gvar = g => `var(${(GRADE[g] || GRADE[0])[1]})`;
+const BOX_TIER = { L: 5, H: 4, R: 3, C: 1 };
+const matText = m => m.split(',').map(t => ({'파':'희귀','녹':'고급','영':'영웅'})[t.trim()] || t.trim()).join(' · ');
+const fmtP = p => { const v = p * 100; return (v >= 1 ? +v.toFixed(2) : v >= .01 ? +v.toFixed(3) : +v.toFixed(5)) + '%'; };
+const fmtN = n => Math.round(n).toLocaleString('ko-KR');
+
+const S = { src: 'alc', kind: 'normal', step: null, slot: 0, target: 'g5', enc: 'all', mtab: 1, box: 'L', rolled: null };
+
+// ---------- probability of one try ----------
+function slotEntries(){
+  if (S.kind === 'master'){ const t = MASTER.find(x => x.id === S.mtab); return t ? t.items.map(([n, g, p]) => [n, g, p, null]) : []; }
+  const r = KINDS[S.kind].find(x => x.n === S.step);
+  return r ? r.slots[S.slot].map(([i, e, p]) => [ITEMS[i][0], ITEMS[i][2], p, e, i]) : [];
+}
+function current(){
+  if (S.src === 'custom'){
+    const p = Math.min(100, Math.max(0, parseFloat($('#cP').value) || 0)) / 100;
+    return { p, name: $('#cName').value.trim() || '목표', g: null };
+  }
+  if (S.src === 'box'){
+    if (S.box.startsWith('t')){ const t = S.box.slice(1), tiers = 'LHRC'.slice(0, 'LHRC'.indexOf(t) + 1);
+      return { p: BOX.filter(it => tiers.includes(it.tier)).reduce((a, it) => a + it.p, 0) / 100,
+        name: `${({L:'전설',H:'영웅 이상',R:'희귀 이상'})[t]} 아무거나`, g: BOX_TIER[t] }; }
+    const it = BOX[+S.box]; return { p: it.p / 100, name: it.name + (it.n ? ` ×${it.n}` : ''), g: BOX_TIER[it.tier] };
+  }
+  const es = slotEntries();
+  if (S.target.startsWith('g')){ const g = +S.target.slice(1);
+    return { p: es.filter(e => e[1] >= g).reduce((a, e) => a + e[2], 0) / 1e6, name: `${GRADE[g][0]}${g < 6 ? ' 이상' : ''} 아무거나`, g, total: es.reduce((a, e) => a + e[2], 0) / 1e6 }; }
+  const name = S.target.slice(2), hit = es.filter(e => e[0] === name && (S.enc === 'all' || String(e[3]) === S.enc));
+  const g = (es.find(e => e[0] === name) || [])[1];
+  return { p: hit.reduce((a, e) => a + e[2], 0) / 1e6, name: (S.enc !== 'all' ? `+${S.enc} ` : '') + name, g, total: es.reduce((a, e) => a + e[2], 0) / 1e6 };
+}
+
+// ---------- negative binomial: tries needed for k successes ----------
+function lgamma(x){            // Stirling series with shift; accurate to ~1e-10 for x > 0
+  let s = 0; while (x < 8){ s -= Math.log(x); x++; }
+  const x2 = 1 / (x * x);
+  return s + (x - .5) * Math.log(x) - x + .9189385332046727 + (1/12 - x2 * (1/360 - x2 * (1/1260 - x2 / 1680))) / x;
+}
+// P(N ≤ n) = P(Binomial(n, p) ≥ k)
+function cdf(n, p, k){
+  if (n < k) return 0; if (p >= 1) return 1;
+  const lp = Math.log(p), lq = Math.log1p(-p), lgn = lgamma(n + 1);
+  let below = 0;
+  for (let j = 0; j < k; j++) below += Math.exp(lgn - lgamma(j + 1) - lgamma(n - j + 1) + j * lp + (n - j) * lq);
+  return Math.min(1, Math.max(0, 1 - below));
+}
+function quantile(q, p, k){
+  if (p >= 1) return k;
+  let lo = k, hi = Math.max(k, Math.ceil(k / p));
+  while (cdf(hi, p, k) < q) hi *= 2;
+  while (lo < hi){ const mid = Math.floor((lo + hi) / 2); if (cdf(mid, p, k) >= q) hi = mid; else lo = mid + 1; }
+  return lo;
+}
+const rnd = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return (a[0] + 1) / 4294967297; };
+function rollOnce(p, k){ let n = 0; for (let j = 0; j < k; j++) n += p >= 1 ? 1 : Math.max(1, Math.ceil(Math.log(rnd()) / Math.log1p(-p))); return n; }
+
+// ---------- left panel ----------
+function fillSteps(){
+  const sel = $('#stepSel');
+  if (S.kind === 'master'){
+    $('#stepLabel').textContent = '테이블';
+    sel.innerHTML = MASTER.map(t => `<option value="${t.id}">${esc(t.light)} 불빛 · ${esc(t.mats.join(' + '))}</option>`).join('');
+    if (!MASTER.some(t => t.id === S.mtab)) S.mtab = MASTER[0] && MASTER[0].id;
+    sel.value = S.mtab;
+  } else {
+    $('#stepLabel').textContent = '단계';
+    const rs = KINDS[S.kind].filter(r => r.has);
+    sel.innerHTML = rs.map(r => `<option value="${r.n}">${r.n}단계${r.mats[0] ? ' · ' + esc(matText(r.mats[0])) : ''}</option>`).join('');
+    if (!rs.some(r => r.n === S.step)) S.step = (rs.find(r => r.n === 12) || rs[0]).n;
+    sel.value = S.step;
+  }
+  $('#slotField').hidden = S.kind === 'master';
+  fillSlot();
+}
+function fillSlot(){
+  if (S.kind === 'master'){ const t = MASTER.find(x => x.id === S.mtab); $('#mats').textContent = t && t.matsNote ? '재료: ' + t.matsNote : ''; }
+  else {
+    const r = KINDS[S.kind].find(x => x.n === S.step);
+    $('#mats').textContent = r && r.mats.length > 1 ? '다른 재료 조합: ' + r.mats.slice(1).map(matText).join(' / ') : '';
+    $('#slotSeg').innerHTML = [0,1,2,3,4].map(k => {
+      const top = r.slots[k].reduce((m, [i]) => Math.max(m, ITEMS[i][2]), 0);
+      return `<button data-s="${k}" aria-pressed="${k === S.slot}" style="${top >= 5 ? `border-bottom:3px solid ${gvar(top)}` : ''}">슬롯 ${k + 1}</button>`; }).join('');
+  }
+  fillTargets();
+}
+function fillTargets(){
+  const es = slotEntries();
+  const grades = [...new Set(es.map(e => e[1]))].filter(g => g >= 3).sort((a, b) => b - a);
+  const names = new Map();
+  for (const e of es){ const o = names.get(e[0]) || { g: e[1], p: 0 }; o.p += e[2]; names.set(e[0], o); }
+  const list = [...names].sort((a, b) => (b[1].g - a[1].g) || (b[1].p - a[1].p));
+  const byG = {};
+  for (const [n, o] of list) (byG[o.g] = byG[o.g] || []).push([n, o]);
+  $('#targetSel').innerHTML = `<optgroup label="등급으로">${grades.map(g => `<option value="g${g}">${GRADE[g][0]}${g < 6 ? ' 이상' : ''} 아무거나</option>`).join('')}</optgroup>`
+    + Object.keys(byG).sort((a, b) => b - a).map(g => `<optgroup label="${GRADE[g] ? GRADE[g][0] : '기타'} 아이템">${byG[g].map(([n, o]) => `<option value="i:${esc(n)}">${esc(n)} (${fmtP(o.p / 1e6)})</option>`).join('')}</optgroup>`).join('');
+  const vals = [...$('#targetSel').options].map(o => o.value);
+  if (!vals.includes(S.target)) S.target = vals.includes('g5') ? 'g5' : vals[0] || 'g3';
+  $('#targetSel').value = S.target;
+  fillEnc();
+}
+function fillEnc(){
+  const isItem = S.target.startsWith('i:') && S.kind !== 'master';
+  $('#encField').hidden = !isItem;
+  if (isItem){
+    const name = S.target.slice(2);
+    const encs = slotEntries().filter(e => e[0] === name).sort((a, b) => a[3] - b[3]);
+    $('#encSel').innerHTML = `<option value="all">강화 상관없음</option>` + encs.map(e => `<option value="${e[3]}">+${e[3]} (${fmtP(e[2] / 1e6)})</option>`).join('');
+    if (!encs.some(e => String(e[3]) === S.enc)) S.enc = 'all';
+    $('#encSel').value = S.enc;
+  } else S.enc = 'all';
+  render();
+}
+function fillBox(){
+  const sorted = BOX.map((it, i) => [it, i]).sort((a, b) => ('LHRC'.indexOf(a[0].tier) - 'LHRC'.indexOf(b[0].tier)) || (a[0].p - b[0].p));
+  $('#boxSel').innerHTML = `<optgroup label="등급으로"><option value="tL">전설 아무거나</option><option value="tH">영웅 이상 아무거나</option><option value="tR">희귀 이상 아무거나</option></optgroup>`
+    + ['L','H','R','C'].map(t => `<optgroup label="${({L:'전설',H:'영웅',R:'희귀',C:'일반'})[t]}">${sorted.filter(([it]) => it.tier === t).map(([it, i]) => `<option value="${i}">${esc(it.name)}${it.n ? ` ×${it.n}` : ''} (${it.p}%)</option>`).join('')}</optgroup>`).join('');
+  $('#boxSel').value = S.box;
+}
+function setSrc(src){
+  S.src = src; S.rolled = null;
+  document.querySelectorAll('#srcSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.src === src));
+  $('#alcBox').hidden = src !== 'alc'; $('#boxBox').hidden = src !== 'box'; $('#customBox').hidden = src !== 'custom';
+  if (src === 'box'){ if (!$('#costIn').value || $('#costIn').dataset.auto){ $('#costIn').value = Math.round(55000 / 60); $('#costIn').dataset.auto = '1'; $('#unitSel').value = '원'; } }
+  else if ($('#costIn').dataset.auto){ $('#costIn').value = ''; delete $('#costIn').dataset.auto; $('#unitSel').value = '다이아'; }
+  $('#costHint').textContent = src === 'box' ? '시크릿 박스 60개 55,000원 기준으로 1개 약 917원을 넣어 두었습니다.' : src === 'alc' ? '재료값과 연금 비용을 합친 1회 비용을 넣어 보세요.' : '';
+  render();
+}
+
+// ---------- result panel ----------
+const LUCK = [
+  [.1, '10명 중 1명', '운이 좋으면 여기서 끝'],
+  [.5, '10명 중 5명', '딱 절반이 이 안에 끝'],
+  [.9, '10명 중 9명', '대부분은 이 안에 끝'],
+  [.99, '100명 중 99명', '정말 운이 없어도 이 정도'],
+];
+function render(){
+  const c = current(), k = Math.min(100, Math.max(1, parseInt($('#kIn').value, 10) || 1));
+  const cost = parseFloat($('#costIn').value), unit = $('#unitSel').value, hasCost = cost > 0;
+  const money = n => hasCost ? `${fmtN(n * cost)} ${unit}` : '';
+  const out = $('#out');
+  const tc = c.g != null ? gvar(c.g) : 'var(--ink)';
+  const head = `<div class="ev-head" style="--tc:${tc}"><span class="tg">${esc(c.name)}${k > 1 ? ` ${k}개` : ''}</span><span class="p">1회 확률 ${fmtP(c.p)}</span></div>`;
+  if (!(c.p > 0)){ out.innerHTML = `<h2>결과</h2>${head}<div class="ev-none">이 조건에서는 나오지 않습니다. 다른 목표나 슬롯을 골라 보세요.</div>`; return; }
+  const mean = k / c.p;
+  const qs = LUCK.map(([q]) => quantile(q, c.p, k));
+  const maxN = qs[qs.length - 1];
+  const warn = c.total != null && c.total < .99 ? `<p class="ev-warn">이 슬롯은 원본 확률 합계가 ${fmtP(c.total)}라서, 빠진 항목만큼 실제 확률과 다를 수 있습니다.</p>` : '';
+  const rolled = S.rolled && S.rolled.key === key() ? S.rolled.n : null;
+  out.innerHTML = `<h2>결과</h2>${head}${warn}
+    <div class="ev-big">
+      <div><span>평균</span><b>${fmtN(Math.max(k, mean))}회</b>${hasCost ? `<em>${money(mean)}</em>` : ''}</div>
+      <div><span>절반이 끝나는 횟수</span><b>${fmtN(qs[1])}회</b>${hasCost ? `<em>${money(qs[1])}</em>` : ''}</div>
+    </div>
+    <table class="ev-luck" style="--tc:${tc}"><thead><tr><th>누가</th><th style="text-align:right">몇 번 안에</th>${hasCost ? '<th style="text-align:right">비용</th>' : ''}</tr></thead><tbody>
+    ${LUCK.map(([q, who, sub], i) => `<tr><td class="who">${who}<small>${sub}</small><div class="ev-bar"><i style="width:${Math.max(2, qs[i] / maxN * 100)}%"></i></div></td>
+      <td class="n">${fmtN(qs[i])}회</td>${hasCost ? `<td class="c">${money(qs[i])}</td>` : ''}</tr>`).join('')}
+    </tbody></table>
+    <div class="ev-sub"><h3>정해진 횟수만 해 보면?</h3>
+      <div class="ev-try"><input type="number" id="tryN" min="1" step="1" value="${S.tryKey === key() && S.tryN ? S.tryN : Math.max(1, Math.round(mean))}" inputmode="numeric" aria-label="시도 횟수"><span>번 하면 ${k > 1 ? `${k}개 이상` : '한 번 이상'} 나올 확률</span><b id="tryP"></b></div>
+    </div>
+    <div class="ev-sub"><h3>직접 돌려 보기</h3>
+      <div class="ev-roll"><button class="mx-btn primary" type="button" id="rollBtn">한 번 해 보기</button><span class="ev-rollout" id="rollOut">${rolled ? rollText(rolled, c.p, k, money) : '같은 확률로 처음부터 끝까지 한 번 돌려 봅니다.'}</span></div>
+    </div>`;
+  updTry();
+}
+function rollText(n, p, k, money){
+  const pr = cdf(n, p, k), m = money(n);
+  const verdict = pr <= .1 ? '엄청난 행운이네요!' : pr <= .4 ? '운이 좋은 편입니다.' : pr <= .6 ? '딱 평범한 운입니다.' : pr <= .9 ? '조금 아쉬운 운입니다.' : '이건 정말 운이 없었네요…';
+  return `<b>${fmtN(n)}번째</b>에 ${k > 1 ? `${k}개를 다 모았습니다` : '나왔습니다'}${m ? ` (${m})` : ''}. 100명 중 ${Math.max(1, Math.round(pr * 100))}등쯤 되는 운으로, ${verdict}`;
+}
+function updTry(){
+  const el = $('#tryN'); if (!el) return;
+  const c = current(), k = Math.min(100, Math.max(1, parseInt($('#kIn').value, 10) || 1));
+  const n = Math.max(1, parseInt(el.value, 10) || 1); S.tryN = el.value; S.tryKey = key();
+  const v = cdf(n, c.p, k) * 100;
+  $('#tryP').textContent = (v >= 99.995 ? '99.99% 이상' : v < .01 ? '0.01% 미만' : v.toFixed(2) + '%');
+}
+const key = () => [S.src, S.kind, S.step, S.slot, S.mtab, S.target, S.enc, S.box, $('#cP').value, $('#kIn').value].join('|');
+
+// ---------- events ----------
+$('#srcSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSrc(b.dataset.src); });
+$('#kindSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  S.kind = b.dataset.k; document.querySelectorAll('#kindSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); fillSteps(); });
+$('#stepSel').addEventListener('change', e => { if (S.kind === 'master') S.mtab = +e.target.value; else S.step = +e.target.value; fillSlot(); });
+$('#slotSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.slot = +b.dataset.s;
+  document.querySelectorAll('#slotSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); fillTargets(); });
+$('#targetSel').addEventListener('change', e => { S.target = e.target.value; fillEnc(); });
+$('#encSel').addEventListener('change', e => { S.enc = e.target.value; render(); });
+$('#boxSel').addEventListener('change', e => { S.box = e.target.value; render(); });
+['#cP', '#cName', '#kIn', '#unitSel'].forEach(s => $(s).addEventListener('input', render));
+$('#costIn').addEventListener('input', () => { delete $('#costIn').dataset.auto; render(); });
+$('#out').addEventListener('input', e => { if (e.target.id === 'tryN') updTry(); });
+$('#out').addEventListener('click', e => { if (e.target.id !== 'rollBtn') return;
+  const c = current(), k = Math.min(100, Math.max(1, parseInt($('#kIn').value, 10) || 1));
+  S.rolled = { key: key(), n: rollOnce(c.p, k) };
+  const cost = parseFloat($('#costIn').value), unit = $('#unitSel').value;
+  $('#rollOut').innerHTML = rollText(S.rolled.n, c.p, k, n => cost > 0 ? `${fmtN(n * cost)} ${unit}` : '');
+});
+
+fillBox(); fillSteps(); setSrc('alc');
+</script>

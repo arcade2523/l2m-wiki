@@ -452,6 +452,7 @@ function alchemyPage(){
   <a class="mx-btn primary" href="sim.html">${svg('alchemy')}일반 연금 시뮬레이터</a>
   <span class="mx-btn soon" aria-disabled="true">상급 연금 시뮬레이터<small>준비 중</small></span>
   <span class="mx-btn soon" aria-disabled="true">마스터 연금 시뮬레이터<small>준비 중</small></span>
+  <a class="mx-btn" href="odds.html">기대값 계산기<small style="margin-left:6px;font-size:12px;font-weight:500;color:var(--muted)">평균 몇 번 만에 뜰까?</small></a>
 </div></div>
 <div class="alc-bar">
   <span id="brandSub">리니지2M · 일반 연금</span>
@@ -481,6 +482,20 @@ function simPage(){
   const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', alchemyData);
   if (!script.includes('"kinds"')) throw new Error('alchemy-sim.src.html: data placeholder missing');
   page({ file: 'alchemy/sim.html', nav: 'alchemy', title: '일반 연금 시뮬레이터', desc: '리니지2M 일반 연금에 재료를 넣으면 단계와 결과 슬롯별 아이템 확률을 보여 주는 시뮬레이터.',
+    head: css + '\n', body: markup, scripts: script + '\n' });
+}
+
+// 기대값 계산기: src/odds.src.html, alchemy data + the 시크릿 박스 item list read out of src/secretbox.src.html.
+function oddsPage(){
+  const src = read('src/odds.src.html');
+  const box = read('src/secretbox.src.html').match(/const ITEMS = (\[[\s\S]*?\n  \]);/);
+  if (!box) throw new Error('secretbox.src.html: ITEMS list not found');
+  const boxItems = Function('return ' + box[1])().map(({ name, p, tier, n }) => ({ name, p, tier, ...(n ? { n } : {}) }));
+  const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
+  const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
+  const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', alchemyData).replace('/*__BOX__*/null', JSON.stringify(boxItems));
+  if (!script.includes('"kinds"') || script.includes('/*__BOX__*/')) throw new Error('odds.src.html: data placeholder missing');
+  page({ file: 'alchemy/odds.html', nav: 'alchemy', title: '기대값 계산기', desc: '리니지2M 연금 슬롯·시크릿 박스에서 원하는 아이템이 평균 몇 번 만에 나오는지, 운이 좋을 때와 나쁠 때의 횟수와 비용을 계산합니다.',
     head: css + '\n', body: markup, scripts: script + '\n' });
 }
 
@@ -578,5 +593,5 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); gamesPage(); notesPage(); privacyPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); gamesPage(); notesPage(); privacyPage();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);
