@@ -29,8 +29,8 @@ for k, v in names.items():
     if v > 1: errs.append(f'중복 이름: {k} x{v}')
 for k, v in grades.items():
     if len(v) > 1: errs.append(f'등급 불일치: {k} {sorted(v)}')
-four = [c['name'] for c in out if len(c['items']) >= 4]
-print('아이템 4개(잘림 가능) :', len(four))
+bad = [c['name'] for c in out if len(c['items']) > 4]  # 컬렉션 아이템은 최대 4개
+if bad: errs.append(f'아이템 5개 이상(오독): {bad}')
 print('\n'.join(errs) or '오류 없음')
 print('스탯 종류:', len({e['stat'] for c in out for e in c['effects']}))
 if len(sys.argv) > 1: json.dump(out, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
