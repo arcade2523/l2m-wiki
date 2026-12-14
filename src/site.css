@@ -103,6 +103,18 @@ button.mx-pill{background:transparent;cursor:pointer;flex:none}
 .mx-stat b{display:block;font-family:var(--font-num);font-size:24px;font-weight:500;color:var(--accent)}
 .mx-stat span{font-size:13px;color:var(--muted)}
 .mx-stat span em{font-style:normal;font-family:var(--font-num)}
+.mx-stats:has(.mx-news){display:flex;flex-direction:column;gap:10px;width:min(360px,100%)}
+.mx-news{background:var(--stat-bg);border:1px solid var(--line);border-radius:12px;padding:10px 6px 6px;display:flex;flex-direction:column}
+.mx-news-h{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;padding:0 10px 4px}
+.mx-news-i{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:center;padding:7px 10px;border-radius:8px;font-size:13.5px}
+.mx-news-i:hover{background:var(--sunken)}
+.mx-news-i time{font-family:var(--font-num);font-size:12px;color:var(--muted)}
+.mx-news-i i{font-style:normal;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.mx-news-i i[data-tag="공략"]{color:#5c9cf5;background:rgba(92,156,245,.14)}
+.mx-news-i i[data-tag="수정"]{color:var(--muted);background:var(--sunken)}
+.mx-news-i span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-visit{display:flex;align-items:baseline;gap:10px;padding:10px 16px}
+.mx-visit b{display:inline;font-size:20px}
 
 /* ---------- chips ---------- */
 .mx-chips{display:flex;flex-wrap:wrap;gap:8px}

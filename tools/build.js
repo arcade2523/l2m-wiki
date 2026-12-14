@@ -195,6 +195,13 @@ const chips = (target, extra = '', list = posts) => {
 };
 const head = (h, sub, more) => `<div class="mx-h"><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ''}${more ? `<a class="mx-more" href="{{ROOT}}${more[1]}">${more[0]} →</a>` : ''}</div>`;
 
+// 홈 '최근 업데이트': new guides (automatic) + site changes from data/updates.json, newest first
+function recentUpdates(n = 4){
+  const site = json('data/updates.json').items;
+  const fromGuides = guides.map(g => ({ date: g.date, tag: '공략', text: g.clean, href: g.url }));
+  return [...fromGuides, ...site].filter(u => u.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
+}
+
 // ---------- pages ----------
 function home(){
   const tradeRows = '<div class="mx-mini-empty">불러오는 중…</div>', clanRows = tradeRows;
@@ -210,10 +217,10 @@ function home(){
     </div>
   </div>
   <div class="mx-stats">
-    <div class="mx-stat"><b>${guides.length + posts.length}</b><span>공략·실험 글</span></div>
-    <div class="mx-stat"><b>${Object.values(json('data/alchemy.json').kinds).reduce((a, k) => a + k.length, 0)}</b><span>연금 단계 확률표</span></div>
-    <div class="mx-stat"><b>${videos[0].date.slice(5).replace('-', '/')}</b><span>최근 영상 올린 날</span></div>
-    <div class="mx-stat" id="mxVisit"><b id="mxToday">·</b><span>오늘 방문자<em id="mxTotal"></em></span></div>
+    <div class="mx-news"><b class="mx-news-h">최근 업데이트</b>
+      ${recentUpdates().map(u => `<a class="mx-news-i" href="{{ROOT}}${u.href}"><time>${u.date.slice(5).replace('-', '/')}</time><i data-tag="${u.tag}">${u.tag}</i><span>${esc(u.text)}</span></a>`).join('\n      ')}
+    </div>
+    <div class="mx-stat mx-visit" id="mxVisit"><span>오늘 방문자</span><b id="mxToday">·</b><span><em id="mxTotal"></em></span></div>
   </div>
 </section>
 

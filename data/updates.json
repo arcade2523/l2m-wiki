@@ -1,0 +1,11 @@
+{
+  "_note": "홈 상단 '최근 업데이트'에 나오는 사이트 변경 기록. 새 공략 글은 자동으로 들어가므로 여기엔 기능 추가·수정만 적는다. tag: 추가 | 수정",
+  "items": [
+    { "date": "2026-12-14", "tag": "추가", "text": "마스터 연금 '한 번 돌려보기' 연출", "href": "alchemy/index.html#m1-play" },
+    { "date": "2026-12-12", "tag": "추가", "text": "기대값 계산기: 평균 몇 번 만에 뜰까?", "href": "alchemy/odds.html" },
+    { "date": "2026-12-11", "tag": "추가", "text": "궁금한것 게시판: 누구나 질문, 답변 달아드림", "href": "qna/index.html" },
+    { "date": "2026-12-09", "tag": "수정", "text": "디스트로이어 공략에 12월 9일 패치 내용 추가", "href": "guides/20261204-destroyer.html" },
+    { "date": "2026-12-05", "tag": "추가", "text": "시크릿박스 뽑기 (12월 확률표)", "href": "games/index.html" },
+    { "date": "2026-12-01", "tag": "추가", "text": "일반 연금 시뮬레이터", "href": "alchemy/sim.html" }
+  ]
+}
