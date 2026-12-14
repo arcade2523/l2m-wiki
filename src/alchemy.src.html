@@ -188,6 +188,50 @@ main{max-width:1240px;margin:0 auto;padding-block:20px 48px}
 .ovlegend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:10px}
 .ovlegend i{display:block;width:120px;height:10px;border-radius:5px}
 
+/* master play: "한 번 돌려보기" — the stage is always dark, like the in-game screen */
+.mp{margin:16px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--sunken)}
+.mp-open{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:12px 16px;cursor:pointer;text-align:left}
+.mp-open b{font-size:15px}
+.mp-open span{font-size:12px;color:var(--muted)}
+.mp-open i{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px}
+.mp-open .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lc);color:#111;font-size:12px;flex:none}
+.mp-stage{--g0:#8e95a8;--g2:#5cc06b;--g3:#5c9cf5;--g4:#f06a64;--g5:#b689f5;--g6:#f2a14a;--dim:#8796a8;
+  position:relative;aspect-ratio:16/9;max-height:460px;width:100%;overflow:hidden;user-select:none;isolation:isolate;color:#d9e1ea;
+  background:radial-gradient(ellipse at 50% 46%,#1d2836 0,#121a24 40%,#0a0e14 78%)}
+.mp-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mp-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,var(--fc,#fff) 0,transparent 60%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.mp-stage.shake{animation:mpShake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes mpShake{10%,90%{transform:translate(-1px,0)}20%,80%{transform:translate(3px,1px)}30%,50%,70%{transform:translate(-5px,-1px)}40%,60%{transform:translate(5px,1px)}}
+.mp-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.8);min-width:240px;max-width:84%;text-align:center;padding:14px 22px 12px;border-radius:12px;
+  background:rgba(10,14,20,.8);border:1px solid color-mix(in srgb,var(--gc) 70%,transparent);box-shadow:0 0 40px color-mix(in srgb,var(--gc) 45%,transparent);opacity:0;pointer-events:none}
+.mp-card.on{animation:mpCard .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes mpCard{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.mp-card .gl{display:inline-block;font-size:12px;font-weight:700;color:var(--gc);border:1px solid var(--gc);border-radius:99px;padding:0 10px;margin-bottom:6px}
+.mp-card .nm{font-size:21px;font-weight:700;color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--gc) 80%,transparent);word-break:keep-all;line-height:1.3}
+.mp-card .pr{margin-top:4px;font-size:12px;color:var(--dim)}
+.mp-card .pr b{font-family:var(--font-num);color:#d9e1ea;font-weight:500}
+.mp-multi{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(92%,640px);pointer-events:none}
+.mp-mc{border-radius:9px;padding:9px 5px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font-size:12px;line-height:1.25;word-break:keep-all;
+  background:rgba(12,17,24,.86);border:1px solid color-mix(in srgb,var(--gc) 65%,transparent);opacity:0;transform:translateY(10px) rotateX(70deg)}
+.mp-mc.on{animation:mpMc .38s cubic-bezier(.2,1.3,.4,1) forwards}
+.mp-mc.hi{box-shadow:0 0 22px color-mix(in srgb,var(--gc) 60%,transparent)}
+@keyframes mpMc{to{opacity:1;transform:none}}
+.mp-mc i{font-style:normal;font-size:10px;font-weight:700;color:var(--gc)}
+.mp-mc span{color:#fff;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.mp-tip{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:12px;color:var(--dim);pointer-events:none;opacity:0;transition:opacity .3s}
+.mp-ctrl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:center}
+.mp-ctrl button{border:1px solid color-mix(in srgb,var(--lc) 60%,#3a4a5c);background:#18202b;color:#fff;font-weight:700;font-size:14px;padding:9px 20px;border-radius:8px;cursor:pointer}
+.mp-ctrl button.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 55%,#18202b),color-mix(in srgb,var(--lc) 25%,#10161e))}
+.mp-ctrl button:disabled{opacity:.45;cursor:default}
+.mp-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;font-size:12px;color:var(--muted)}
+.mp-foot .tl{display:flex;gap:6px;flex-wrap:wrap}
+.mp-foot .tl span{background:var(--surface);border-radius:6px;padding:2px 8px}
+.mp-foot .tl b{font-family:var(--font-num);font-weight:500;color:var(--gc);margin-left:4px}
+.mp-foot .last{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-foot .last em{font-style:normal;color:var(--gc)}
+.mp-foot button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer;color:var(--muted)}
+@media (max-width:560px){.mp-stage{aspect-ratio:auto;max-height:none;height:420px}.mp-multi{width:96%;gap:5px}.mp-mc{padding:7px 3px;min-height:62px;font-size:10.5px}.mp-card .nm{font-size:18px}}
+
 /* finder */
 .finder .ftable{width:100%;border-collapse:collapse;font-size:14px}
 .ftable th{font-size:11px;letter-spacing:.04em;color:var(--muted);text-align:left;font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
@@ -569,7 +613,7 @@ function renderMaster(){
     if (!groups.length || groups[groups.length - 1].g !== o.g) groups.push({ g: o.g, items: [], sum: 0 });
     const G = groups[groups.length - 1]; G.items.push(o); G.sum += o.p;
   }
-  $('#mdetail').innerHTML = head + '<div class="list">' + groups.map(G => `<section class="grp" style="--gc:${gvar(G.g)}">
+  $('#mdetail').innerHTML = head + '<div id="mplay"></div><div class="list">' + groups.map(G => `<section class="grp" style="--gc:${gvar(G.g)}">
       <div class="ghead" style="cursor:default"><i class="gdot"></i><b>${GRADE[G.g][0]}</b><span class="gn">${G.items.length}개</span>
         <span class="gs">이 등급이 나올 확률<b>${pct(G.sum)}</b></span></div>
       <div class="gitems">${G.items.map(o => `<div class="row" style="--gc:${gvar(o.g)}">
@@ -581,7 +625,182 @@ function renderMaster(){
     <div class="stat"><b>${all.length}</b><span>나올 수 있는 아이템</span></div>
     <div class="stat"><b style="color:var(--g5)">${pct(legend)}</b><span>전설 이상</span></div>
     <div class="stat"><b>${pct(sum)}</b><span>확률 합계</span></div>`;
+  MP.mount(t);
 }
+// master play: roll the current table with the in-game odds and play a reveal sized to the grade.
+// It is a toy for feel only; nothing is saved. Stage colours come from .mp-stage (always dark).
+const MP = (() => {
+  const LV = { 황금: '--g6', 보라: '--g5' };
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = false, t = null, root = null, cv = null, cx = null, W = 0, H = 0, raf = 0, last = 0, busy = false, gen = 0, hist = [];
+  let tweens = [], waits = [];
+  const S = { spin: 0, charge: 0, pull: 0, glow: 0, tint: null, rays: 0, rayCol: '#fff', ring: [], parts: [], shards: [] };
+  const q = s => root.querySelector(s);
+  const css = n => getComputedStyle(q('.mp-stage')).getPropertyValue(n).trim();
+  const gcol = g => css((GRADE[g] || GRADE[0])[1]);
+  const lcol = () => css(LV[t.light] || '--g5');
+  const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+  const easeIn = k => k * k * k, easeOut = k => 1 - Math.pow(1 - k, 3);
+  const tween = (key, to, ms, ease = k => k) => new Promise(res => tweens.push({ key, from: S[key], to, ms, t0: performance.now(), ease, res }));
+  const wait = ms => new Promise(res => { const id = setTimeout(res, ms); waits.push(() => { clearTimeout(id); res(); }); });
+  const skip = () => { for (const w of tweens.splice(0)){ S[w.key] = w.to; w.res(); } for (const f of waits.splice(0)) f(); };
+
+  function mount(table){
+    t = table; root = $('#mplay'); if (!root || !t.items) return;
+    skip(); gen++; busy = false; hist = [];
+    root.className = 'mp'; root.style.setProperty('--lc', `var(${LV[t.light] || '--g5'})`);
+    root.innerHTML = `<button class="mp-open" type="button" aria-expanded="${open}"><span class="ic" aria-hidden="true">▶</span>
+      <span><b>${esc(t.light)} 불빛으로 한 번 돌려보기</b><br><span>위 확률표 그대로 뽑아 보는 체험용입니다. 실제 게임 결과와는 무관합니다</span></span><i>${open ? '접기' : '펼치기'}</i></button>
+      ${open ? `<div class="mp-stage"><canvas></canvas><div class="mp-flash"></div>
+        <div class="mp-card"><div class="gl"></div><div class="nm"></div><div class="pr"></div></div><div class="mp-multi"></div>
+        <div class="mp-tip">연출 중 화면을 누르면 바로 결과로 넘어갑니다</div>
+        <div class="mp-ctrl"><button class="pri" type="button" data-n="1">연금 1회</button><button type="button" data-n="10">10회 연속</button></div></div>
+        <div class="mp-foot"><span class="tl"></span><span class="last"></span><button type="button" class="rs">기록 지우기</button></div>` : ''}`;
+    q('.mp-open').onclick = () => { open = !open; mount(t); };
+    cancelAnimationFrame(raf);
+    if (!open) return;
+    cv = q('canvas'); cx = cv.getContext('2d');
+    Object.assign(S, { charge: 0, pull: 0, glow: 0, tint: null, rays: 0, ring: [], parts: [], shards: [] });
+    q('.mp-ctrl').onclick = e => { const b = e.target.closest('[data-n]'); if (b) run(+b.dataset.n); };
+    q('.mp-stage').addEventListener('click', e => { if (busy && !e.target.closest('button')) skip(); });
+    q('.rs').onclick = () => { hist = []; tally(); };
+    tally(); size(); last = performance.now(); raf = requestAnimationFrame(frame);
+  }
+  function size(){ if (!cv) return; const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  addEventListener('resize', size);
+
+  function roll(){ let r = Math.random() * 1000000; for (const it of t.items){ r -= it[2]; if (r < 0) return it; } return t.items[t.items.length - 1]; }
+  const C = () => ({ x: W / 2, y: H * .46, R: Math.min(W, H) * .32 });
+
+  function draw(){
+    const { x, y, R } = C(), lc = lcol();
+    const gg = cx.createRadialGradient(x, y, 0, x, y, R * 1.3);
+    gg.addColorStop(0, hexA(S.tint || lc, .10 + S.glow * .45)); gg.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = gg; cx.fillRect(0, 0, W, H);
+    cx.save(); cx.translate(x, y); cx.lineWidth = 1.2;
+    for (const [rr, a, dash, dir] of [[1, .55, [], 1], [.93, .35, [2, 7], -1], [.62, .45, [], 1], [.55, .3, [14, 6], -1]]){
+      cx.save(); cx.rotate(S.spin * dir * (rr > .8 ? .5 : 1)); cx.setLineDash(dash);
+      cx.strokeStyle = hexA(lc, a * (.55 + S.glow * .45)); cx.beginPath(); cx.arc(0, 0, R * rr, 0, Math.PI * 2); cx.stroke(); cx.restore();
+    }
+    cx.save(); cx.rotate(-S.spin * .7); cx.strokeStyle = hexA(lc, .28 + S.glow * .4);
+    for (let k = 0; k < 2; k++){ cx.beginPath(); for (let i = 0; i <= 3; i++){ const a = i / 3 * Math.PI * 2 + k * Math.PI / 3 - Math.PI / 2; i ? cx.lineTo(Math.cos(a) * R * .9, Math.sin(a) * R * .9) : cx.moveTo(Math.cos(a) * R * .9, Math.sin(a) * R * .9); } cx.stroke(); }
+    for (let i = 0; i < 36; i++){ const a = i / 36 * Math.PI * 2, o = i % 3 ? .975 : 1; cx.beginPath(); cx.moveTo(Math.cos(a) * R * .95, Math.sin(a) * R * .95); cx.lineTo(Math.cos(a) * R * o, Math.sin(a) * R * o); cx.stroke(); }
+    cx.restore();
+    // the three 영웅 materials
+    const red = css('--g4'), p = S.pull;
+    if (p < .999) for (let i = 0; i < 3; i++){
+      const a = -Math.PI / 2 + i * Math.PI * 2 / 3 + S.spin * (1 + p * 3), d = R * .9 * (1 - p * .92), ox = Math.cos(a) * d, oy = Math.sin(a) * d, s = R * .085 * (1 - p * .6);
+      const og = cx.createRadialGradient(ox, oy, 0, ox, oy, s * 2.4); og.addColorStop(0, hexA(red, .55)); og.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.fillStyle = og; cx.beginPath(); cx.arc(ox, oy, s * 2.4, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#1a1014'; cx.strokeStyle = red; cx.lineWidth = 2; cx.beginPath(); cx.arc(ox, oy, s, 0, Math.PI * 2); cx.fill(); cx.stroke();
+      if (p > 0){ cx.strokeStyle = hexA(red, .35 * p); cx.lineWidth = s * .5; cx.beginPath(); cx.arc(0, 0, d, a - .5 * p, a); cx.stroke(); }
+    }
+    const cr = R * (.12 + S.charge * .1), cg = cx.createRadialGradient(0, 0, 0, 0, 0, cr * 2.2);
+    cg.addColorStop(0, hexA('#ffffff', .25 + S.charge * .7)); cg.addColorStop(.35, hexA(S.tint || lc, .2 + S.charge * .6)); cg.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = cg; cx.beginPath(); cx.arc(0, 0, cr * 2.2, 0, Math.PI * 2); cx.fill();
+    if (S.rays > 0){
+      cx.save(); cx.rotate(S.spin * .3); cx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 14; i++){
+        const a = i / 14 * Math.PI * 2, len = R * (1.6 + (i % 2) * .7) * S.rays, w = .06 + (i % 3) * .02, rg = cx.createLinearGradient(0, 0, Math.cos(a) * len, Math.sin(a) * len);
+        rg.addColorStop(0, hexA(S.rayCol, .5 * S.rays)); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        cx.fillStyle = rg; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(Math.cos(a - w) * len, Math.sin(a - w) * len); cx.lineTo(Math.cos(a + w) * len, Math.sin(a + w) * len); cx.fill();
+      }
+      cx.restore();
+    }
+    cx.restore();
+  }
+  function fx(dt){
+    const { x, y } = C();
+    cx.save(); cx.globalCompositeOperation = 'lighter';
+    for (const r of S.ring){ r.r += r.v * dt; r.a -= dt * 1.4; if (r.a > 0){ cx.strokeStyle = hexA(r.c, r.a); cx.lineWidth = r.w; cx.beginPath(); cx.arc(x, y, r.r, 0, Math.PI * 2); cx.stroke(); } }
+    S.ring = S.ring.filter(r => r.a > 0);
+    for (const o of S.parts){ o.vx *= .985; o.vy = o.vy * .985 + 60 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.life -= dt; const a = Math.max(0, o.life / o.max);
+      cx.fillStyle = hexA(o.c, a); cx.beginPath(); cx.arc(o.x, o.y, o.s * (.4 + a * .6), 0, Math.PI * 2); cx.fill(); }
+    S.parts = S.parts.filter(o => o.life > 0);
+    for (const s of S.shards){ s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= .97; s.vy *= .97; s.rot += s.vr * dt; s.life -= dt; const a = Math.max(0, s.life / s.max);
+      cx.save(); cx.translate(s.x, s.y); cx.rotate(s.rot); cx.fillStyle = hexA(s.c, a * .9);
+      cx.beginPath(); cx.moveTo(0, -s.s); cx.lineTo(s.s * .35, 0); cx.lineTo(0, s.s * .9); cx.lineTo(-s.s * .35, 0); cx.closePath(); cx.fill(); cx.restore(); }
+    S.shards = S.shards.filter(s => s.life > 0);
+    cx.restore();
+  }
+  function frame(now){
+    if (!cv || !cv.isConnected) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    for (let i = tweens.length - 1; i >= 0; i--){ const w = tweens[i], k = Math.min(1, (now - w.t0) / w.ms); S[w.key] = w.from + (w.to - w.from) * w.ease(k); if (k >= 1){ tweens.splice(i, 1); w.res(); } }
+    S.spin += dt * (.25 + S.charge * 2.2);
+    cx.clearRect(0, 0, W, H); draw(); fx(dt);
+    raf = requestAnimationFrame(frame);
+  }
+  function burst(g){
+    const { x, y, R } = C(), c = gcol(g), lc = lcol();
+    const n = [0, 18, 18, 24, 60, 110, 170][g] || 18, sp = [0, 120, 120, 160, 260, 340, 420][g] || 120;
+    for (let i = 0; i < n; i++){ const a = Math.random() * Math.PI * 2, v = sp * (.3 + Math.random() * .9), life = .6 + Math.random() * (g >= 5 ? 1.4 : .8);
+      S.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life, max: life, s: 1.2 + Math.random() * (g >= 5 ? 3 : 2), c: Math.random() < .25 ? '#ffffff' : Math.random() < .3 ? lc : c }); }
+    S.ring.push({ r: R * .2, v: R * (g >= 4 ? 3.2 : 1.8), a: g >= 4 ? 1 : .5, w: g >= 4 ? 3 : 1.5, c });
+    if (g >= 5){ S.ring.push({ r: R * .1, v: R * 2.2, a: .8, w: 6, c: '#ffffff' });
+      for (let i = 0; i < (g >= 6 ? 34 : 22); i++){ const a = Math.random() * Math.PI * 2, v = 200 + Math.random() * 260, life = 1 + Math.random();
+        S.shards.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, rot: a, vr: (Math.random() - .5) * 8, s: 6 + Math.random() * 10, life, max: life, c }); } }
+    if (g >= 6) S.ring.push({ r: R * .3, v: R * 4.5, a: 1, w: 2, c: lc });
+  }
+  function flash(c, a, ms){ const f = q('.mp-flash'); f.style.setProperty('--fc', c); f.animate([{ opacity: a }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }); }
+  async function reset(){ waits = []; S.parts = []; S.shards = []; S.ring = []; S.tint = null; S.rays = 0; if (S.pull > 0) await tween('pull', 0, 350, easeOut); }
+
+  function card([n, g, p]){
+    const el = q('.mp-card'); el.style.setProperty('--gc', gcol(g));
+    el.querySelector('.gl').textContent = GRADE[g][0]; el.querySelector('.nm').textContent = n;
+    el.querySelector('.pr').innerHTML = `이 아이템이 나올 확률 <b>${pct(p)}</b>`;
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  }
+  async function one(it){
+    const g = it[1], c = gcol(g);
+    q('.mp-card').classList.remove('on'); q('.mp-multi').innerHTML = '';
+    if (RM.matches) return card(it);
+    await reset();
+    await Promise.all([tween('pull', 1, 1000, easeIn), tween('charge', .7, 1000, easeIn), tween('glow', .6, 1000)]);
+    if (g >= 4) S.tint = c;                                           // foreshadow: the core takes the grade colour
+    await tween('charge', 1, g >= 6 ? 900 : g >= 5 ? 600 : 350, easeIn);
+    if (g >= 6){ flash(css('--g6'), .25, 300); await wait(350); }      // 신화: one beat of silence
+    burst(g); flash(g >= 4 ? c : '#ffffff', g >= 5 ? 1 : g >= 4 ? .7 : .35, g >= 5 ? 900 : 500);
+    if (g >= 5){ S.rayCol = c; S.rays = 1; tween('rays', 0, g >= 6 ? 2600 : 1800, easeOut); }
+    if (g >= 6){ const st = q('.mp-stage'); st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake'); }
+    tween('charge', 0, 700, easeOut); tween('glow', g >= 4 ? .5 : .1, 900);
+    card(it);
+  }
+  async function ten(list){
+    q('.mp-card').classList.remove('on');
+    const top = Math.max(...list.map(i => i[1])), box = q('.mp-multi');
+    box.innerHTML = list.map(([n, g]) => `<div class="mp-mc${g === top && g >= 4 ? ' hi' : ''}" style="--gc:${gcol(g)}"><i>${GRADE[g][0]}</i><span>${esc(n)}</span></div>`).join('');
+    const cards = [...box.children];
+    if (RM.matches){ cards.forEach(c => c.classList.add('on')); return; }
+    await reset();
+    if (top >= 4) S.tint = gcol(top);
+    await Promise.all([tween('pull', 1, 800, easeIn), tween('charge', 1, 800, easeIn), tween('glow', .6, 800)]);
+    burst(Math.min(top, 5)); flash(top >= 4 ? gcol(top) : '#ffffff', top >= 5 ? .8 : .4, 600);
+    tween('charge', 0, 600, easeOut);
+    let shown = false;                                                 // burst once, on the first card of the best grade
+    for (let i = 0; i < cards.length; i++){
+      const g = list[i][1], big = g === top && g >= 5 && !shown;
+      if (big){ shown = true; await wait(250); burst(g); flash(gcol(g), .6, 500); S.rayCol = gcol(g); S.rays = 1; tween('rays', 0, 1400, easeOut); }
+      cards[i].classList.add('on');
+      await wait(big ? 300 : 90);
+    }
+  }
+  function tally(){
+    const cnt = {}; for (const [, g] of hist) cnt[g] = (cnt[g] || 0) + 1;
+    q('.tl').innerHTML = `<span>${hist.length}회</span>` + [6, 5, 4].map(g => `<span style="--gc:${gvar(g)}">${GRADE[g][0]}<b>${cnt[g] || 0}</b></span>`).join('');
+    q('.last').innerHTML = hist.length ? '최근: ' + hist.slice(0, 5).map(([n, g]) => `<em style="--gc:${gvar(g)}">${esc(n)}</em>`).join(' · ') : '';
+  }
+  async function run(k){
+    if (busy) return; busy = true; const my = gen;
+    root.querySelectorAll('.mp-ctrl button').forEach(b => b.disabled = true); q('.mp-tip').style.opacity = RM.matches ? 0 : 1;
+    const items = Array.from({ length: k }, roll);
+    if (k === 1) await one(items[0]); else await ten(items);
+    if (my !== gen) return;                                            // table switched meanwhile
+    hist.unshift(...items); tally();
+    busy = false; root.querySelectorAll('.mp-ctrl button').forEach(b => b.disabled = false); q('.mp-tip').style.opacity = 0;
+  }
+  return { mount, show(){ open = true; } };
+})();
 function openMaster(id){
   if (!MASTER.some(t => t.id === id)) id = MASTER[0].id;
   mcur = id; setKind('master');
@@ -633,8 +852,8 @@ function openRecipe(kind, n, s = 0){
   }
 }
 function parseHash(){
-  const m = location.hash.match(/^#([ram])(\d+)$/);
-  return m ? { kind: m[1] === 'a' ? 'advanced' : m[1] === 'm' ? 'master' : 'normal', n: +m[2] } : null;
+  const m = location.hash.match(/^#([ram])(\d+)(-play)?$/);
+  return m ? { kind: m[1] === 'a' ? 'advanced' : m[1] === 'm' ? 'master' : 'normal', n: +m[2], play: !!m[3] } : null;
 }
 
 // events
@@ -670,12 +889,14 @@ $('#encFilter').addEventListener('click', e => { const b = e.target.closest('[da
 $('#kindFilter').addEventListener('click', e => { const b = e.target.closest('[data-fk]'); if (b){ state.fkind = b.dataset.fk; renderFind(); } });
 $('#findBody').addEventListener('click', e => { const t = e.target.closest('tr.go'); if (t) openRecipe(t.dataset.k, +t.dataset.r, +t.dataset.s); });
 window.addEventListener('hashchange', () => { const h = parseHash(); if (!h) return;
-  if (h.kind === 'master'){ if (state.kind !== 'master' || h.n !== mcur) openMaster(h.n); return; }
+  if (h.kind === 'master'){ if (h.play){ MP.show(); openMaster(h.n); $('#mplay').scrollIntoView({ block: 'center' }); return; }
+    if (state.kind !== 'master' || h.n !== mcur) openMaster(h.n); return; }
   if (h.kind !== state.kind || h.n !== state.recipe) openRecipe(h.kind, h.n); });
 
 // boot
 (() => {
   const h = parseHash();
+  if (h && h.play) MP.show();
   if (h) return h.kind === 'master' ? openMaster(h.n) : openRecipe(h.kind, h.n);
   if (store.get('alc-kind') === 'master') return openMaster(mcur);
   const kind = store.get('alc-kind') === 'advanced' ? 'advanced' : 'normal';

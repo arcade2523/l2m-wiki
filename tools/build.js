@@ -455,7 +455,7 @@ function alchemyPage(){
 <div class="alc-sims"><span>연금 시뮬레이터</span>
   <a class="mx-btn primary" href="sim.html">${svg('alchemy')}일반 연금 시뮬레이터</a>
   <span class="mx-btn soon" aria-disabled="true">상급 연금 시뮬레이터<small>준비 중</small></span>
-  <span class="mx-btn soon" aria-disabled="true">마스터 연금 시뮬레이터<small>준비 중</small></span>
+  <a class="mx-btn" href="#m1-play">마스터 연금 돌려보기</a>
   <a class="mx-btn" href="odds.html">기대값 계산기<small style="margin-left:6px;font-size:12px;font-weight:500;color:var(--muted)">평균 몇 번 만에 뜰까?</small></a>
 </div></div>
 <div class="alc-bar">
