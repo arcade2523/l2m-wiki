@@ -1,6 +1,7 @@
 {
   "_note": "홈 상단 '최근 업데이트'에 나오는 사이트 변경 기록. 새 공략 글은 자동으로 들어가므로 여기엔 기능 추가·수정만 적는다. tag: 추가 | 수정",
   "items": [
+    { "date": "2026-12-14", "tag": "추가", "text": "연금술 확률 텍스트 요약: 전설 아이템별 최고 레시피", "href": "alchemy/index.html#text-summary" },
     { "date": "2026-12-14", "tag": "추가", "text": "마스터 연금 '한 번 돌려보기' 연출", "href": "alchemy/index.html#m1-play" },
     { "date": "2026-12-12", "tag": "추가", "text": "기대값 계산기: 평균 몇 번 만에 뜰까?", "href": "alchemy/odds.html" },
     { "date": "2026-12-11", "tag": "추가", "text": "궁금한것 게시판: 누구나 질문, 답변 달아드림", "href": "qna/index.html" },

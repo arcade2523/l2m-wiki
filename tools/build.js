@@ -20,7 +20,11 @@ const SITE = {
   repo: 'arcade2523/l2m-wiki',        // GitHub repository the site (and the idea notes) live in
   branch: 'main',
   adsense: 'ca-pub-7181088566410047',   // Google AdSense publisher ID (public/ads.txt uses the same number)
+  url: 'https://l2m.kr/',             // canonical address, used for canonical / og:url / sitemap.xml
 };
+// every indexable page written by page(), for sitemap.xml and llms.txt
+const PAGES = [];
+const ldJson = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>\n`;
 
 // ---------- data ----------
 const CATS = {
@@ -110,17 +114,31 @@ const NAV = [
 ];
 
 // ---------- layout ----------
-function page({ file, nav, title, desc, body, head = '', scripts = '' }){
+function page({ file, nav, title, desc, body, head = '', scripts = '', ld = null, image = '', type = 'website' }){
   const depth = file.split('/').length - 1;
   const R = depth ? '../'.repeat(depth) : './';
+  const canon = SITE.url + file.replace(/(^|\/)index\.html$/, '$1');
+  const fullTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+  const noindex = head.includes('noindex');
+  if (!noindex) PAGES.push({ file, url: canon, title: title || SITE.name, desc: desc || SITE.desc });
+  const meta = `<link rel="canonical" href="${canon}">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${esc(desc || SITE.desc)}">
+<meta property="og:url" content="${canon}">
+<meta property="og:image" content="${image || SITE.url + 'icons/icon-512.png'}">
+<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
+${ld ? ldJson(ld) : ''}`;
   const html = `<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title ? `${title} | ${SITE.name}` : SITE.name)}</title>
+<title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc || SITE.desc)}">
-<link rel="icon" href="${R}favicon.ico" sizes="48x48">
+${meta}<link rel="icon" href="${R}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="${R}icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="${R}icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -205,7 +223,9 @@ function recentUpdates(n = 4){
 // ---------- pages ----------
 function home(){
   const tradeRows = '<div class="mx-mini-empty">불러오는 중…</div>', clanRows = tradeRows;
-  page({ file: 'index.html', nav: 'home', body: `
+  page({ file: 'index.html', nav: 'home', ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['L2M.KR', SITE.short],
+    url: SITE.url, description: SITE.desc, inLanguage: 'ko', publisher: { '@type': 'Person', name: '오락실', sameAs: [SITE.youtube, SITE.blog] },
+    potentialAction: { '@type': 'SearchAction', target: SITE.url + 'search/?q={q}', 'query-input': 'required name=q' } }, body: `
 <section class="mx-hero">
   <div>
     <h1><b>오락실</b>의 리니지2M 백과사전</h1>
@@ -289,7 +309,12 @@ function articlePages(list, { nav, crumb, indexHref, indexLabel, source }){
   list.forEach((p, i) => {
     const newer = list[i - 1], older = list[i + 1];
     const related = list.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 8);
-    page({ file: p.url, nav, title: p.clean, desc: p.desc, body: `
+    const image = p.thumb && !p.external ? SITE.url + p.thumb : (p.external ? p.thumb : '');
+    page({ file: p.url, nav, title: p.clean, desc: p.desc, type: 'article', image,
+      ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.clean, description: p.desc, inLanguage: 'ko',
+        ...(p.date ? { datePublished: p.date, dateModified: p.date } : {}), ...(image ? { image } : {}),
+        author: { '@type': 'Person', name: '오락실', url: SITE.youtube }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+        mainEntityOfPage: SITE.url + p.url, about: { '@type': 'VideoGame', name: '리니지2M' } }, body: `
 <div class="mx-article-wrap">
   <div>
     <article class="mx-article">
@@ -444,6 +469,55 @@ function qnaPage(){
 </div>` });
 }
 
+// Text version of the alchemy numbers, written straight into the HTML. The tool above draws everything with
+// JavaScript, which search engines and AI crawlers mostly do not run; this keeps the core numbers readable to them.
+function alchemySummary(){
+  const D = JSON.parse(alchemyData), IT = D.items;
+  const GN = { 1: '일반', 2: '고급', 3: '희귀', 4: '영웅', 5: '전설', 6: '신화' };
+  const KN = { normal: '일반 연금', advanced: '상급 연금' };
+  const pct = v => { const x = v / 10000; return x <= 0 ? '0%' : (x >= 10 ? x.toFixed(1) : x >= 1 ? x.toFixed(2) : x >= .01 ? x.toFixed(3) : x.toFixed(4)) + '%'; };
+  const sumFrom = (entries, g) => entries.reduce((a, [i, , p]) => a + (IT[i][2] >= g ? p : 0), 0);
+  const matText = m => m.split(',').map(t => ({ '파': '희귀', '녹': '고급', '영': '영웅' })[t.trim()] || t.trim()).join(' · ');
+  const stepTable = kind => {
+    const rows = D.kinds[kind].filter(r => r.has && r.slots.some(s => s.length)).map(r => `<tr><th scope="row">${r.n}단계</th><td>${r.mats.length ? esc(matText(r.mats[0])) + (r.mats.length > 1 ? ` 외 ${r.mats.length - 1}가지` : '') : '재료 정보 없음'}</td>${
+      r.slots.map(s => `<td>${s.length ? `전설 ${pct(sumFrom(s, 5))}<br>영웅 이상 ${pct(sumFrom(s, 4))}` : '—'}</td>`).join('')}</tr>`).join('\n');
+    return `<h3>${KN[kind]} 단계별 슬롯 확률</h3>
+<div class="scroll"><table class="alc-txt"><caption>리니지2M ${KN[kind]}: 단계·결과 슬롯마다 전설, 영웅 이상 아이템이 나올 확률</caption>
+<thead><tr><th>단계</th><th>재료(대표)</th><th>슬롯 1</th><th>슬롯 2</th><th>슬롯 3</th><th>슬롯 4</th><th>슬롯 5</th></tr></thead>
+<tbody>
+${rows}
+</tbody></table></div>`;
+  };
+  // the single best place to get each legendary item (highest chance over every kind / step / slot / enchant)
+  const best = new Map();
+  for (const kind in KN) for (const r of D.kinds[kind]) if (r.has) r.slots.forEach((s, k) => { for (const [i, e, p] of s){
+    if (IT[i][2] < 5) continue;
+    const b = best.get(i); if (!b || p > b.p) best.set(i, { i, e, p, kind, n: r.n, k });
+  }});
+  const bestRows = [...best.values()].sort((a, b) => b.p - a.p || IT[a.i][0].localeCompare(IT[b.i][0], 'ko'))
+    .map(b => `<tr><td>${esc(IT[b.i][0])}</td><td>${KN[b.kind]} ${b.n}단계 슬롯 ${b.k + 1}</td><td>+${b.e}</td><td>${pct(b.p)}</td></tr>`).join('\n');
+  const master = (D.master || []).filter(m => m.items && m.items.length).map(m => {
+    const top = m.items.filter(x => x[1] >= 5).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+    return `<h4>${esc(m.light)} 불빛 · ${esc(m.mats.join(' · '))}${m.matsNote ? ` (${esc(m.matsNote)})` : ''}</h4>
+<p>전설 이상 합계 <b>${pct(m.items.filter(x => x[1] >= 5).reduce((a, x) => a + x[2], 0))}</b> · 영웅 이상 합계 ${pct(m.items.filter(x => x[1] >= 4).reduce((a, x) => a + x[2], 0))} · 목록 ${m.items.length}종 · ${esc(m.date)} 집계</p>
+${top.length ? `<ul>${top.map(x => `<li>${esc(x[0])} (${GN[x[1]] || ''}) ${pct(x[2])}</li>`).join('')}</ul>` : ''}`;
+  }).join('\n');
+  return `
+<details class="alc-txtwrap mx-sec" id="text-summary">
+<summary>텍스트로 보는 연금 확률 요약 (단계별 전설 확률 · 전설 아이템별 최고 레시피 · 마스터 연금)</summary>
+<p class="alc-txtnote">리니지2M 연금술 확률을 표 하나로 정리한 텍스트판입니다. 일반·상급 연금은 purple2m 연금 데이터(2023년 기준), 마스터 연금은 오락실이 직접 집계한 드랍 테이블입니다. 정리: L2M.KR(오락실의 리니지2M 백과사전). 확률은 같은 슬롯의 강화 수치별 확률을 모두 더한 값입니다.</p>
+${stepTable('normal')}
+${stepTable('advanced')}
+<h3>전설 아이템별 가장 잘 나오는 레시피</h3>
+<div class="scroll"><table class="alc-txt"><caption>전설 아이템 ${best.size}종: 일반·상급 연금 전체에서 확률이 가장 높은 단계와 슬롯</caption>
+<thead><tr><th>아이템</th><th>레시피</th><th>강화</th><th>확률</th></tr></thead>
+<tbody>
+${bestRows}
+</tbody></table></div>
+${master ? `<h3>마스터 연금 드랍 테이블 (직접 집계)</h3>\n<p>재료로 영웅 아이템 3개 이상을 넣으며, 불빛 색(황금·보라)에 따라 드랍 테이블이 다릅니다.</p>\n${master}` : ''}
+</details>`;
+}
+
 // The alchemy tool is kept as one self-contained source file (src/alchemy.src.html);
 // here its own page chrome is swapped for the site's.
 function alchemyPage(){
@@ -481,8 +555,21 @@ function alchemyPage(){
     .replace('<main class="gutter">', '<div class="alc mx-sec">').replace('</main>', '</div>');
   const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', alchemyData);
   must(script.includes('"kinds"'), 'data placeholder missing');
-  page({ file: 'alchemy/index.html', nav: 'alchemy', title: '연금술 확률표', desc: '리니지2M 일반·상급 연금의 단계별 슬롯 확률과 아이템 역검색.',
-    head: `<style>${css}</style>\n`, body: markup, scripts: script + '\n' });
+  const txtCss = `.alc-txtwrap{margin-top:28px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.alc-txtwrap summary{cursor:pointer;font-weight:700}
+.alc-txtwrap h3{margin:22px 0 8px;font-size:17px}.alc-txtwrap h4{margin:16px 0 4px;font-size:15px}
+.alc-txtnote{color:var(--muted);font-size:14px;line-height:1.6}
+.alc-txt{border-collapse:collapse;font-size:13px;min-width:640px;width:100%}
+.alc-txt caption{text-align:left;color:var(--muted);padding:4px 0 8px}
+.alc-txt th,.alc-txt td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.alc-txtwrap ul{margin:4px 0 0 18px;font-size:14px;line-height:1.7}`;
+  page({ file: 'alchemy/index.html', nav: 'alchemy', title: '연금술 확률표',
+    desc: '리니지2M 일반·상급·마스터 연금의 단계별 슬롯 확률, 전설 아이템별 최고 레시피, 아이템 역검색.',
+    ld: { '@context': 'https://schema.org', '@type': 'Dataset', name: '리니지2M 연금술 확률표', inLanguage: 'ko',
+      description: '리니지2M 일반 연금·상급 연금의 단계·슬롯별 아이템 확률과 마스터 연금 직접 집계 드랍 테이블.',
+      url: SITE.url + 'alchemy/', creator: { '@type': 'Person', name: '오락실', url: SITE.youtube },
+      isAccessibleForFree: true, about: { '@type': 'VideoGame', name: '리니지2M' } },
+    head: `<style>${css}\n${txtCss}</style>\n`, body: markup + alchemySummary(), scripts: script + '\n' });
 }
 
 // Alchemy simulator: src/alchemy-sim.src.html = <style> + markup + <script>, data injected like the table page.
@@ -614,6 +701,51 @@ function privacyPage(){
 </article>` });
 }
 
+// robots.txt + sitemap.xml + llms.txt, from the pages page() wrote. Search engines and AI answer engines
+// (ChatGPT, Claude, Perplexity, Gemini) are all welcome; only the admin screens are kept out.
+function crawlerFiles(){
+  const out = (f, t) => fs.writeFileSync(path.join(DIST, f), t);
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  out('robots.txt', `# ${SITE.name} (${SITE.url})
+# 검색엔진과 AI 답변 서비스 모두 환영합니다. 인용할 때는 출처(L2M.KR)를 밝혀 주세요.
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /notes/
+
+Sitemap: ${SITE.url}sitemap.xml
+`);
+  const dated = new Map([...guides, ...posts].map(p => [p.url, p.date]));
+  const urls = PAGES.filter(p => !/^(admin|notes)\//.test(p.file));
+  out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(p => `  <url><loc>${esc(p.url)}</loc><lastmod>${dated.get(p.file) || today}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+  const line = p => `- [${p.title}](${p.url}): ${p.desc.replace(/\s+/g, ' ').slice(0, 160)}`;
+  const find = f => PAGES.find(p => p.file === f);
+  const tools = ['alchemy/index.html', 'alchemy/odds.html', 'alchemy/sim.html', 'games/index.html', 'collection/index.html', 'start/index.html', 'videos/index.html'].map(find).filter(Boolean);
+  out('llms.txt', `# ${SITE.name} (L2M.KR)
+
+> 리니지2M(엔씨소프트 MMORPG) 팬 백과사전. 유튜브 채널 「오락실」 운영자가 직접 실험·집계한 공략과 계산 도구를 모았습니다. 연금술 확률표(일반·상급·마스터 연금), 전설 아이템별 최고 레시피, 기대값 계산기, 시크릿 박스 확률, 에테르 웨폰·장비 공략 등을 다룹니다. 비공식 팬 사이트이며 엔씨소프트와 관련이 없습니다.
+
+인용할 때는 출처를 "L2M.KR(오락실의 리니지2M 백과사전)"으로, 링크는 해당 페이지 주소로 밝혀 주세요. 확률표의 텍스트 요약은 ${SITE.url}alchemy/#text-summary 에 있습니다. 마지막 갱신: ${today}
+
+## 도구와 데이터
+${tools.map(line).join('\n')}
+
+## 공략 (이 사이트에 직접 쓴 글)
+${guides.map(g => line(find(g.url) || { title: g.clean, url: SITE.url + g.url, desc: g.desc })).join('\n')}
+
+## 운영자
+- [유튜브 오락실](${SITE.youtube}): 리니지2M 공략·실험 영상
+- [티스토리 블로그](${SITE.blog}): 예전 공략 글 (이 사이트의 '블로그 게시글'에 옮겨 둠)
+
+## Optional
+${posts.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map(p => line(find(p.url) || { title: p.clean, url: SITE.url + p.url, desc: p.desc })).join('\n')}
+`);
+}
+
 // ---------- run ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
@@ -622,4 +754,5 @@ fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 's
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
 home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); collectionPage(); gamesPage(); notesPage(); privacyPage();
+crawlerFiles();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);

@@ -898,8 +898,10 @@ window.addEventListener('hashchange', () => { const h = parseHash(); if (!h) ret
   const h = parseHash();
   if (h && h.play) MP.show();
   if (h) return h.kind === 'master' ? openMaster(h.n) : openRecipe(h.kind, h.n);
-  if (store.get('alc-kind') === 'master') return openMaster(mcur);
-  const kind = store.get('alc-kind') === 'advanced' ? 'advanced' : 'normal';
-  openRecipe(kind, defaultStep(kind));
+  // #text-summary: the text version of the tables under the tool (added by tools/build.js); keep the address and open it
+  const toSummary = location.hash === '#text-summary' && document.getElementById('text-summary');
+  if (store.get('alc-kind') === 'master') openMaster(mcur);
+  else { const kind = store.get('alc-kind') === 'advanced' ? 'advanced' : 'normal'; openRecipe(kind, defaultStep(kind)); }
+  if (toSummary){ history.replaceState(null, '', '#text-summary'); toSummary.open = true; toSummary.scrollIntoView(); }
 })();
 </script>
