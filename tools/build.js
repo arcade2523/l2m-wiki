@@ -122,7 +122,7 @@ function page({ file, nav, title, desc, body, head = '', scripts = '', ld = null
   const noindex = head.includes('noindex');
   if (!noindex) PAGES.push({ file, url: canon, title: title || SITE.name, desc: desc || SITE.desc });
   const meta = `<link rel="canonical" href="${canon}">
-<meta property="og:type" content="${type}">
+${file === 'index.html' ? '<meta name="naver-site-verification" content="aeb9a064d25ec2a1b400a1a6114ecb4e1065c50e">\n' : ''}<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="${esc(fullTitle)}">
