@@ -19,7 +19,8 @@ const SITE = {
   blog: 'https://tobebetter32.tistory.com/',
   repo: 'arcade2523/l2m-wiki',        // GitHub repository the site (and the idea notes) live in
   branch: 'main',
-  adsense: 'ca-pub-7181088566410047',   // Google AdSense publisher ID (public/ads.txt uses the same number)
+  adsense: 'ca-pub-7181088566410047',
+  cfBeacon: 'b9e836804bdb42e9b9ee648d74b76e03',   // Cloudflare Web Analytics (cookieless page views + referrers)   // Google AdSense publisher ID (public/ads.txt uses the same number)
   url: 'https://l2m.kr/',             // canonical address, used for canonical / og:url / sitemap.xml
 };
 // every indexable page written by page(), for sitemap.xml and llms.txt
@@ -181,7 +182,7 @@ ${body.replace(/\{\{ROOT\}\}/g, R)}
   </footer>
 </div>
 <script src="${R}assets/site.js?v=${BUILD}"></script>
-${scripts.replace(/\{\{ROOT\}\}/g, R)}</body>
+${noindex ? '' : `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${SITE.cfBeacon}"}'></script>\n`}${scripts.replace(/\{\{ROOT\}\}/g, R)}</body>
 </html>`;
   const out = path.join(DIST, file);
   fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -684,6 +685,7 @@ function privacyPage(){
 <h2>2. 자동으로 다루는 정보</h2>
 <ul>
 <li><b>방문자 수:</b> 오늘 방문자와 누적 방문자 숫자만 셉니다. 같은 브라우저를 하루에 한 번만 세기 위해 브라우저 저장소에 날짜만 기록하며, 이름이나 IP 같은 개인정보는 보내지 않습니다.</li>
+<li><b>방문 통계:</b> Cloudflare Web Analytics로 페이지별 조회 수와 어느 사이트를 거쳐 들어왔는지를 집계합니다. 쿠키를 쓰지 않고 개별 방문자를 추적하지 않습니다.</li>
 <li><b>화면 설정:</b> 어두운 화면 선택, 게시판에 쓴 닉네임 같은 편의 정보는 이용자 브라우저에만 저장됩니다.</li>
 <li>사이트는 GitHub Pages에서 제공되며, 글꼴(jsDelivr, Google Fonts)과 유튜브 영상(youtube-nocookie.com)을 불러올 때 해당 서비스가 접속 기록을 남길 수 있습니다.</li>
 </ul>
