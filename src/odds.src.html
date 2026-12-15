@@ -111,7 +111,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const GRADE = {0:['기타','--g0'],1:['일반','--g0'],2:['고급','--g2'],3:['희귀','--g3'],4:['영웅','--g4'],5:['전설','--g5'],6:['신화','--g6']};
 const gvar = g => `var(${(GRADE[g] || GRADE[0])[1]})`;
 const BOX_TIER = { L: 5, H: 4, R: 3, C: 1 };
-const matText = m => m.split(',').map(t => ({'파':'희귀','녹':'고급','영':'영웅'})[t.trim()] || t.trim()).join(' · ');
+// purple2m material notation → words: 파/녹/영 = 희귀/고급/영웅, "N/M" = +N 강화 · 안전 강화 M (0 장신구, 4 무기, 6 방어구)
+const MTYPE = { 0: '장신구', 4: '무기', 6: '방어구' };
+function matWord(t){
+  t = t.trim();
+  const g = ({'파':'희귀','녹':'고급','영':'영웅'})[t]; if (g) return g;
+  let m = t.match(/^(영웅|희귀)?(\d+)\/(\d+)$/); if (m) return `${m[1] || '희귀'} +${m[2]} ${MTYPE[m[3]] || '(안전 ' + m[3] + ')'}`;
+  m = t.match(/^(영웅|희귀)\+(\d+)(무기|악세|방어구)$/); if (m) return `${m[1]} +${m[2]} ${m[3] === '악세' ? '장신구' : m[3]}`;
+  return t;
+}
+const matText = m => m.split(',').map(matWord).join(' · ');
 const fmtP = p => { const v = p * 100; return (v >= 1 ? +v.toFixed(2) : v >= .01 ? +v.toFixed(3) : +v.toFixed(5)) + '%'; };
 const fmtN = n => Math.round(n).toLocaleString('ko-KR');
 

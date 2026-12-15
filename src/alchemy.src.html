@@ -384,16 +384,21 @@ function gradeSums(entries){
 const GRADES_DESC = [5,4,3,2,1,0];
 
 // material shorthand → readable chips
+// purple2m material notation → words: 파/녹/영 = 희귀/고급/영웅, "N/M" = +N 강화 · 안전 강화 M (0 장신구, 4 무기, 6 방어구)
+const MTYPE = { 0: '장신구', 4: '무기', 6: '방어구' };
+function matWord(t){
+  t = t.trim();
+  const g = ({'파':'희귀','녹':'고급','영':'영웅'})[t]; if (g) return g;
+  let m = t.match(/^(영웅|희귀)?(\d+)\/(\d+)$/); if (m) return `${m[1] || '희귀'} +${m[2]} ${MTYPE[m[3]] || '(안전 ' + m[3] + ')'}`;
+  m = t.match(/^(영웅|희귀)\+(\d+)(무기|악세|방어구)$/); if (m) return `${m[1]} +${m[2]} ${m[3] === '악세' ? '장신구' : m[3]}`;
+  return t;
+}
 function matChip(t){
-  t = t.trim(); let g = 0, label = t;
-  if (t === '파') { g = 3; label = '희귀'; }
-  else if (t === '녹') { g = 2; label = '고급'; }
-  else if (t === '영') { g = 4; label = '영웅'; }
-  else if (t.startsWith('영웅')) { g = 4; label = '영웅 ' + t.slice(2); }
-  else if (t.startsWith('희귀')) { g = 3; label = '희귀 ' + t.slice(2); }
+  t = t.trim(); const label = matWord(t);
+  const g = label.startsWith('영웅') ? 4 : label.startsWith('희귀') ? 3 : label.startsWith('고급') ? 2 : 0;
   return `<span class="chip"${g ? '' : ' title="원본 표기 그대로"'}>${g ? `<i style="background:${gvar(g)}"></i>` : ''}${esc(label)}</span>`;
 }
-const matText = m => m.split(',').map(t => ({'파':'희귀','녹':'고급','영':'영웅'})[t] || t).join(' · ');
+const matText = m => m.split(',').map(matWord).join(' · ');
 
 // group a slot's entries by item → {i, total, encs:[[enc,p]]}
 function grouped(entries){
@@ -898,10 +903,10 @@ window.addEventListener('hashchange', () => { const h = parseHash(); if (!h) ret
   const h = parseHash();
   if (h && h.play) MP.show();
   if (h) return h.kind === 'master' ? openMaster(h.n) : openRecipe(h.kind, h.n);
-  // #text-summary: the text version of the tables under the tool (added by tools/build.js); keep the address and open it
-  const toSummary = location.hash === '#text-summary' && document.getElementById('text-summary');
+  // #text-summary / #equiv: sections under the tool (added by tools/build.js); keep the address and go there
+  const want = location.hash, toSummary = /^#[a-z][\w-]*$/.test(want) && document.getElementById(want.slice(1));
   if (store.get('alc-kind') === 'master') openMaster(mcur);
   else { const kind = store.get('alc-kind') === 'advanced' ? 'advanced' : 'normal'; openRecipe(kind, defaultStep(kind)); }
-  if (toSummary){ history.replaceState(null, '', '#text-summary'); toSummary.open = true; toSummary.scrollIntoView(); }
+  if (toSummary){ history.replaceState(null, '', want); if ('open' in toSummary) toSummary.open = true; setTimeout(() => toSummary.scrollIntoView(), 30); }
 })();
 </script>

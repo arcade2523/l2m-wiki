@@ -558,6 +558,7 @@ function alchemyPage(){
   <a class="mx-btn primary" href="sim.html">${svg('alchemy')}일반 연금 시뮬레이터</a>
   <span class="mx-btn soon" aria-disabled="true">상급 연금 시뮬레이터<small>준비 중</small></span>
   <a class="mx-btn" href="#m1-play">마스터 연금 돌려보기</a>
+  <a class="mx-btn" href="#equiv">재료 동등표<small style="margin-left:6px;font-size:12px;font-weight:500;color:var(--muted)">이 재료 대신 뭘 넣지?</small></a>
   <a class="mx-btn" href="odds.html">기대값 계산기<small style="margin-left:6px;font-size:12px;font-weight:500;color:var(--muted)">평균 몇 번 만에 뜰까?</small></a>
 </div></div>
 <div class="alc-bar">
@@ -583,14 +584,31 @@ function alchemyPage(){
 .alc-txt{border-collapse:collapse;font-size:13px;min-width:640px;width:100%}
 .alc-txt caption{text-align:left;color:var(--muted);padding:4px 0 8px}
 .alc-txt th,.alc-txt td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.alc-txtwrap ul{margin:4px 0 0 18px;font-size:14px;line-height:1.7}`;
+.alc-txtwrap ul{margin:4px 0 0 18px;font-size:14px;line-height:1.7}
+.eq-wrap{margin-top:32px;scroll-margin-top:140px}
+.eq-wrap h3{margin:18px 0 0;font-size:18px}
+.eq-legend{padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14.5px;line-height:1.7}
+.eq-legend p{margin:0 0 6px}.eq-legend p:last-child{margin:0}
+.eq-legend code{font-family:var(--font-num);background:var(--sunken);padding:1px 6px;border-radius:5px}
+.eq-note{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.eq-table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.eq-table th,.eq-table td{border-top:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.eq-table thead th{color:var(--muted);font-size:13px;font-weight:600}
+.eq-table tbody th{white-space:nowrap;width:80px}
+.eq-swap td:first-child{white-space:nowrap;width:170px;color:var(--muted)}
+.eq-combo{display:flex;flex-wrap:wrap;gap:6px;padding:3px 0}
+.eq-combo + .eq-combo{border-top:1px dashed var(--line);padding-top:7px;margin-top:4px}
+.eq-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--sunken);font-weight:600;font-size:13.5px;white-space:nowrap}
+.eq-chip i{width:9px;height:9px;border-radius:50%;background:var(--gc)}
+.eq-chip b{font-family:var(--font-num);color:var(--muted)}
+.eq-eq{margin:0 8px;font-weight:800;color:var(--accent)}`;
   page({ file: 'alchemy/index.html', nav: 'alchemy', title: '연금술 확률표',
     desc: '리니지2M 일반·상급·마스터 연금의 단계별 슬롯 확률, 전설 아이템별 최고 레시피, 아이템 역검색.',
     ld: { '@context': 'https://schema.org', '@type': 'Dataset', name: '리니지2M 연금술 확률표', inLanguage: 'ko',
       description: '리니지2M 일반 연금·상급 연금의 단계·슬롯별 아이템 확률과 마스터 연금 직접 집계 드랍 테이블.',
       url: SITE.url + 'alchemy/', creator: { '@type': 'Person', name: '오락실', url: SITE.youtube },
       isAccessibleForFree: true, about: { '@type': 'VideoGame', name: '리니지2M' } },
-    head: `<style>${css}\n${txtCss}</style>\n`, body: markup + ytBox('연금 연금술 마스터연금') + alchemySummary(), scripts: script + '\n' });
+    head: `<style>${css}\n${txtCss}</style>\n`, body: markup + require('./alchemy-equiv')(esc) + ytBox('연금 연금술 마스터연금') + alchemySummary(), scripts: script + '\n' });
 }
 
 // Alchemy simulator: src/alchemy-sim.src.html = <style> + markup + <script>, data injected like the table page.
