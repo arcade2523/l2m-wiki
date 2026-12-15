@@ -466,3 +466,13 @@ body.nt-lock{overflow:hidden}
 .mx-badge.wait{background:var(--line);color:var(--muted)}
 .mx-answer{display:flex;flex-direction:column;gap:6px;margin:6px 0 0 14px}
 .mx-answer .mx-btn{align-self:flex-end}
+
+/* 유튜브 오락실 box under articles and tools */
+.mx-ytbox{margin-top:32px}
+.mx-ytbox .mx-h h2{display:flex;align-items:center;gap:8px}
+.mx-ytbox .mx-h h2 svg{width:24px;height:24px;color:#e62117}
+.mx-ytbox .mx-h .mx-btn{margin-left:auto}
+.mx-ytbox .mx-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.mx-ytbox .mx-cards{grid-template-columns:minmax(0,1fr)}}
+.mx-ytbox .mx-h{align-items:center}
+.mx-ytbox .mx-h h2::before{display:none}

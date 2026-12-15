@@ -139,7 +139,8 @@ ${ld ? ldJson(ld) : ''}`;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc || SITE.desc)}">
-${meta}<link rel="icon" href="${R}favicon.ico" sizes="48x48">
+${meta}<link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}" href="${SITE.url}feed.xml">
+<link rel="icon" href="${R}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="${R}icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="${R}icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -205,6 +206,24 @@ const card = p => `<a class="mx-card" style="${cc(p.cat)}" href="{{ROOT}}${p.url
 const vcard = v => `<a class="mx-card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
   <span class="mx-cover"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span class="mx-play"><span>${svg('play')}</span></span></span>
   <span class="mx-body"><h3>${esc(v.title)}</h3><span class="mx-meta">${v.date}</span></span></a>`;
+// "유튜브 오락실" box under articles and tools: up to 3 recent uploads, the ones sharing words with the page first,
+// videos the page already embeds left out, plus the subscribe button. Turns a search/AI visit into a channel visit.
+const VSTOP = new Set(['리니지2m', '리니지2', '공략', '정리', '총정리', '방법', '추천', '이번', '오늘', '실험', '정보']);
+const vwords = t => (String(t).toLowerCase().match(/[가-힣a-z0-9]{2,}/g) || []).filter(w => !VSTOP.has(w));
+function ytBox(text, html = ''){
+  const skip = new Set([...String(html).matchAll(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/vi\/)([\w-]{11})/g)].map(m => m[1]));
+  const words = new Set(vwords(text));
+  const pool = videos.filter(v => !skip.has(v.id))
+    .map((v, i) => ({ v, i, score: vwords(v.title).filter(w => [...words].some(x => x.includes(w) || w.includes(x))).length }));
+  const pick = [...pool.filter(x => x.score).sort((a, b) => b.score - a.score || a.i - b.i), ...pool.filter(x => !x.score)].slice(0, 3).map(x => x.v);
+  if (!pick.length) return '';
+  return `
+<section class="mx-sec mx-ytbox">
+  <div class="mx-h"><h2>${svg('yt')}유튜브 오락실</h2><p>새 공략과 실험은 영상으로 먼저 올라옵니다.</p>
+    <a class="mx-btn primary" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">채널 구독하기</a></div>
+  <div class="mx-cards">${pick.map(vcard).join('')}</div>
+</section>`;
+}
 const chips = (target, extra = '', list = posts) => {
   const count = c => list.filter(p => p.cat === c).length;
   return `<div class="mx-chips" data-filter="${target}"${extra}>
@@ -334,6 +353,7 @@ function articlePages(list, { nav, crumb, indexHref, indexLabel, source }){
       ${older ? `<a href="{{ROOT}}${older.url}"><span>← 이전 글</span>${esc(older.clean)}</a>` : '<span></span>'}
       ${newer ? `<a href="{{ROOT}}${newer.url}"><span>다음 글 →</span>${esc(newer.clean)}</a>` : '<span></span>'}
     </nav>
+    ${ytBox(p.clean + ' ' + (p.weapon || '') + ' ' + CATS[p.cat].name, p.html)}
   </div>
   <aside class="mx-side">
     ${related.length ? `<h4>같은 주제의 글</h4>
@@ -570,7 +590,7 @@ function alchemyPage(){
       description: '리니지2M 일반 연금·상급 연금의 단계·슬롯별 아이템 확률과 마스터 연금 직접 집계 드랍 테이블.',
       url: SITE.url + 'alchemy/', creator: { '@type': 'Person', name: '오락실', url: SITE.youtube },
       isAccessibleForFree: true, about: { '@type': 'VideoGame', name: '리니지2M' } },
-    head: `<style>${css}\n${txtCss}</style>\n`, body: markup + alchemySummary(), scripts: script + '\n' });
+    head: `<style>${css}\n${txtCss}</style>\n`, body: markup + ytBox('연금 연금술 마스터연금') + alchemySummary(), scripts: script + '\n' });
 }
 
 // Alchemy simulator: src/alchemy-sim.src.html = <style> + markup + <script>, data injected like the table page.
@@ -581,7 +601,7 @@ function simPage(){
   const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', alchemyData);
   if (!script.includes('"kinds"')) throw new Error('alchemy-sim.src.html: data placeholder missing');
   page({ file: 'alchemy/sim.html', nav: 'alchemy', title: '일반 연금 시뮬레이터', desc: '리니지2M 일반 연금에 재료를 넣으면 단계와 결과 슬롯별 아이템 확률을 보여 주는 시뮬레이터.',
-    head: css + '\n', body: markup, scripts: script + '\n' });
+    head: css + '\n', body: markup + ytBox('연금 연금술 시뮬레이터'), scripts: script + '\n' });
 }
 
 // 기대값 계산기: src/odds.src.html, alchemy data + the 시크릿 박스 item list read out of src/secretbox.src.html.
@@ -595,7 +615,7 @@ function oddsPage(){
   const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', alchemyData).replace('/*__BOX__*/null', JSON.stringify(boxItems));
   if (!script.includes('"kinds"') || script.includes('/*__BOX__*/')) throw new Error('odds.src.html: data placeholder missing');
   page({ file: 'alchemy/odds.html', nav: 'alchemy', title: '기대값 계산기', desc: '리니지2M 연금 슬롯·시크릿 박스에서 원하는 아이템이 평균 몇 번 만에 나오는지, 운이 좋을 때와 나쁠 때의 횟수와 비용을 계산합니다.',
-    head: css + '\n', body: markup, scripts: script + '\n' });
+    head: css + '\n', body: markup + ytBox('연금 시크릿박스 확률 기대값'), scripts: script + '\n' });
 }
 
 // 컬렉션 체크리스트: src/collection.src.html + data/collections.json, built only when there is at least one collection.
@@ -666,7 +686,7 @@ function gamesPage(){
   const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
   const script = src.slice(src.indexOf('<script>'));
   page({ file: 'games/index.html', nav: 'games', title: '시크릿 박스 뽑기 미니게임', desc: '리니지2M 시크릿 박스를 실제 확률표대로 뽑아 보는 미니게임. 룰렛과 60개 한 번에 열기.',
-    head: css + '\n', body: markup, scripts: script + '\n' });
+    head: css + '\n', body: markup + ytBox('시크릿박스 뽑기 확률'), scripts: script + '\n' });
 }
 
 // Privacy policy (needed for Google AdSense review: ads cookies, board data, visitor counter).
@@ -723,6 +743,30 @@ Sitemap: ${SITE.url}sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(p => `  <url><loc>${esc(p.url)}</loc><lastmod>${dated.get(p.file) || today}</lastmod></url>`).join('\n')}
 </urlset>
+`);
+  // RSS: newest 30 articles (site guides first by date, then blog posts) — for Naver Search Advisor's RSS 제출 and feed readers
+  const cdata = t => `<![CDATA[${String(t).replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
+  const rfc = d => new Date((d || today) + 'T09:00:00+09:00').toUTCString();
+  const feedItems = [...guides, ...posts].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 30);
+  out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${esc(SITE.name)}</title>
+<link>${SITE.url}</link>
+<description>${esc(SITE.desc)}</description>
+<language>ko</language>
+<atom:link href="${SITE.url}feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${feedItems.map(p => `<item>
+<title>${cdata(p.clean)}</title>
+<link>${SITE.url}${p.url}</link>
+<guid isPermaLink="true">${SITE.url}${p.url}</guid>
+<pubDate>${rfc(p.date)}</pubDate>
+<category>${esc(CATS[p.cat].name)}</category>
+<description>${cdata(p.desc)}</description>
+</item>`).join('\n')}
+</channel>
+</rss>
 `);
   const line = p => `- [${p.title}](${p.url}): ${p.desc.replace(/\s+/g, ' ').slice(0, 160)}`;
   const find = f => PAGES.find(p => p.file === f);
