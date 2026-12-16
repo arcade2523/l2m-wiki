@@ -364,8 +364,6 @@ button.mx-pill{background:transparent;cursor:pointer;flex:none}
 .nt-done{margin:0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--g2) 12%,var(--surface));font-size:13.5px}
 .nt-done a{text-decoration:underline}
 .nt-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
-.nt-promote{display:inline-flex;gap:6px;align-items:center}
-.nt-promote select{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 8px}
 .nt-del{margin-left:auto}
 .nt-del.armed{border-color:var(--g4);color:var(--g4)}
 .nt-sh-msg{margin:0;font-size:13px;color:var(--muted);min-height:1em}
