@@ -1,0 +1,918 @@
+{
+ "source": {
+  "title": "[안내] 프리 클래스 체인지 (전체) 상품 안내 (전체 월드)",
+  "date": "2026-12-09",
+  "url": "https://lineage2m.plaync.com/board/notice/view?articleId=6b185ab8784f350278104ff6"
+ },
+ "api": "Powered by PLAYNC Developers",
+ "tiers": [
+  [
+   {
+    "name": "다이너스티 소드",
+    "item_id": 100120003,
+    "grade": "전설",
+    "category": "한손검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png"
+   },
+   {
+    "name": "다이너스티 듀얼 소드",
+    "item_id": 100220002,
+    "grade": "전설",
+    "category": "이도류",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png"
+   },
+   {
+    "name": "다이너스티 슬레이어",
+    "item_id": 100320002,
+    "grade": "전설",
+    "category": "단검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png"
+   },
+   {
+    "name": "다이너스티 보우",
+    "item_id": 100420003,
+    "grade": "전설",
+    "category": "활",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png"
+   },
+   {
+    "name": "다이너스티 스태프",
+    "item_id": 100520002,
+    "grade": "전설",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png"
+   },
+   {
+    "name": "다이너스티 오브",
+    "item_id": 100620002,
+    "grade": "전설",
+    "category": "오브",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png"
+   },
+   {
+    "name": "다이너스티 핼버드",
+    "item_id": 100720003,
+    "grade": "전설",
+    "category": "창",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png"
+   },
+   {
+    "name": "다이너스티 크로스보우",
+    "item_id": 100820003,
+    "grade": "전설",
+    "category": "석궁",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png"
+   },
+   {
+    "name": "다이너스티 버스터",
+    "item_id": 100920003,
+    "grade": "전설",
+    "category": "대검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png"
+   },
+   {
+    "name": "다이너스티 체인소드",
+    "item_id": 101020003,
+    "grade": "전설",
+    "category": "체인소드",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_003.png"
+   },
+   {
+    "name": "다이너스티 레이피어",
+    "item_id": 101120003,
+    "grade": "전설",
+    "category": "레이피어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_003.png"
+   },
+   {
+    "name": "다이너스티 캐논",
+    "item_id": 101220003,
+    "grade": "전설",
+    "category": "매직캐논",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_003.png"
+   },
+   {
+    "name": "다이너스티 트윈 액스",
+    "item_id": 101320003,
+    "grade": "전설",
+    "category": "쌍도끼",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_003.png"
+   },
+   {
+    "name": "다이너스티 소울 브레이커",
+    "item_id": 101420003,
+    "grade": "전설",
+    "category": "소울 브레이커",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_003.png"
+   },
+   {
+    "name": "다이너스티 디스트로이어",
+    "item_id": 101520003,
+    "grade": "전설",
+    "category": "디스트로이어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_003.png"
+   }
+  ],
+  [
+   {
+    "name": "포가튼 블레이드",
+    "item_id": 100120001,
+    "grade": "전설",
+    "category": "한손검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_002.png"
+   },
+   {
+    "name": "페리 엘",
+    "item_id": 100220003,
+    "grade": "전설",
+    "category": "이도류",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_003.png"
+   },
+   {
+    "name": "다인슬라이프",
+    "item_id": 100320003,
+    "grade": "전설",
+    "category": "단검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_003.png"
+   },
+   {
+    "name": "드라코닉 보우",
+    "item_id": 100420001,
+    "grade": "전설",
+    "category": "활",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_002.png"
+   },
+   {
+    "name": "아스트라페",
+    "item_id": 100520003,
+    "grade": "전설",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_003.png"
+   },
+   {
+    "name": "세이크리디움",
+    "item_id": 100620003,
+    "grade": "전설",
+    "category": "오브",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_003.png"
+   },
+   {
+    "name": "타이폰 스피어",
+    "item_id": 100720002,
+    "grade": "전설",
+    "category": "창",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_002.png"
+   },
+   {
+    "name": "사룽가",
+    "item_id": 100820002,
+    "grade": "전설",
+    "category": "석궁",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_002.png"
+   },
+   {
+    "name": "라바몬드 쏘우",
+    "item_id": 100920002,
+    "grade": "전설",
+    "category": "대검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_002.png"
+   },
+   {
+    "name": "파이씰 체인소드",
+    "item_id": 101020001,
+    "grade": "전설",
+    "category": "체인소드",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_001.png"
+   },
+   {
+    "name": "미스틸테인",
+    "item_id": 101120002,
+    "grade": "전설",
+    "category": "레이피어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_002.png"
+   },
+   {
+    "name": "바살트 캐논",
+    "item_id": 101220002,
+    "grade": "전설",
+    "category": "매직캐논",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_001.png"
+   },
+   {
+    "name": "우콘바사라",
+    "item_id": 101320002,
+    "grade": "전설",
+    "category": "쌍도끼",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_002.png"
+   },
+   {
+    "name": "코스믹 블레이드",
+    "item_id": 101420002,
+    "grade": "전설",
+    "category": "소울 브레이커",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_002.png"
+   },
+   {
+    "name": "가이아 크래셔",
+    "item_id": 101520002,
+    "grade": "전설",
+    "category": "디스트로이어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_002.png"
+   }
+  ],
+  [
+   {
+    "name": "칼라드볼그",
+    "item_id": 100120002,
+    "grade": "전설",
+    "category": "한손검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/icon_WP_Sword_G2_001.png"
+   },
+   {
+    "name": "아스타로트",
+    "item_id": 100220001,
+    "grade": "전설",
+    "category": "이도류",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_001.png"
+   },
+   {
+    "name": "나가스톰",
+    "item_id": 100320001,
+    "grade": "전설",
+    "category": "단검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_001.png"
+   },
+   {
+    "name": "샤이드 보우",
+    "item_id": 100420002,
+    "grade": "전설",
+    "category": "활",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_001.png"
+   },
+   {
+    "name": "임페리얼 스탭",
+    "item_id": 100520001,
+    "grade": "전설",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_001.png"
+   },
+   {
+    "name": "아르카나 오브",
+    "item_id": 100620001,
+    "grade": "전설",
+    "category": "오브",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_001.png"
+   },
+   {
+    "name": "세인트 스피어",
+    "item_id": 100720001,
+    "grade": "전설",
+    "category": "창",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_001.png"
+   },
+   {
+    "name": "루드커터 크로스보우",
+    "item_id": 100820001,
+    "grade": "전설",
+    "category": "석궁",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_001.png"
+   },
+   {
+    "name": "페더아이 버스터",
+    "item_id": 100920001,
+    "grade": "전설",
+    "category": "대검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_001.png"
+   },
+   {
+    "name": "핀 인빈시블 체인소드",
+    "item_id": 101020002,
+    "grade": "전설",
+    "category": "체인소드",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_002.png"
+   },
+   {
+    "name": "베스페르 핀서",
+    "item_id": 101120001,
+    "grade": "전설",
+    "category": "레이피어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_001.png"
+   },
+   {
+    "name": "인피니티 블래스터",
+    "item_id": 101220001,
+    "grade": "전설",
+    "category": "매직캐논",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_002.png"
+   },
+   {
+    "name": "파라슈",
+    "item_id": 101320001,
+    "grade": "전설",
+    "category": "쌍도끼",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_001.png"
+   },
+   {
+    "name": "터미누스 에스트",
+    "item_id": 101420001,
+    "grade": "전설",
+    "category": "소울 브레이커",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_001.png"
+   },
+   {
+    "name": "테네브리스",
+    "item_id": 101520001,
+    "grade": "전설",
+    "category": "디스트로이어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_001.png"
+   }
+  ],
+  [
+   {
+    "name": "신탁의 아크엔젤 블레이드"
+   },
+   {
+    "name": "신탁의 아크엔젤 듀얼 소드"
+   },
+   {
+    "name": "신탁의 아크엔젤 슬레이어"
+   },
+   {
+    "name": "신탁의 아크엔젤 보우"
+   },
+   {
+    "name": "신탁의 아크엔젤 스태프"
+   },
+   {
+    "name": "신탁의 아크엔젤 오브"
+   },
+   {
+    "name": "신탁의 아크엔젤 핼버드"
+   },
+   {
+    "name": "신탁의 아크엔젤 크로스보우"
+   },
+   {
+    "name": "신탁의 아크엔젤 버스터"
+   },
+   {
+    "name": "신탁의 아크엔젤 체인소드"
+   },
+   {
+    "name": "신탁의 아크엔젤 레이피어"
+   },
+   {
+    "name": "신탁의 아크엔젤 블래스터"
+   },
+   {
+    "name": "신탁의 아크엔젤 트윈 액스"
+   },
+   {
+    "name": "신탁의 아크엔젤 소울 브레이커"
+   },
+   {
+    "name": "신탁의 아크엔젤 디스트로이어"
+   }
+  ],
+  [
+   {
+    "name": "가디언스 소드",
+    "item_id": 100130005,
+    "grade": "영웅",
+    "category": "한손검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_005.png"
+   },
+   {
+    "name": "데스 로드 듀얼 소드",
+    "item_id": 100230005,
+    "grade": "영웅",
+    "category": "이도류",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_005.png"
+   },
+   {
+    "name": "플레임 브레이커",
+    "item_id": 100330005,
+    "grade": "영웅",
+    "category": "단검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_005.png"
+   },
+   {
+    "name": "플라즈마 보우",
+    "item_id": 100430005,
+    "grade": "영웅",
+    "category": "활",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_005.png"
+   },
+   {
+    "name": "블러디 네뷸라이트",
+    "item_id": 100530006,
+    "grade": "영웅",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_006.png"
+   },
+   {
+    "name": "엘리시온",
+    "item_id": 100630005,
+    "grade": "영웅",
+    "category": "오브",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_005.png"
+   },
+   {
+    "name": "아스칼론",
+    "item_id": 100730005,
+    "grade": "영웅",
+    "category": "창",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_005.png"
+   },
+   {
+    "name": "버스트 어벤져",
+    "item_id": 100830005,
+    "grade": "영웅",
+    "category": "석궁",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_005.png"
+   },
+   {
+    "name": "드래곤 슬레이어",
+    "item_id": 100930005,
+    "grade": "영웅",
+    "category": "대검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_005.png"
+   },
+   {
+    "name": "드래곤 헌터",
+    "item_id": 101030001,
+    "grade": "영웅",
+    "category": "체인소드",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G3_001.png"
+   },
+   {
+    "name": "레바테인",
+    "item_id": 101130004,
+    "grade": "영웅",
+    "category": "레이피어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G3_004.png"
+   },
+   {
+    "name": "제피로스",
+    "item_id": 101230004,
+    "grade": "영웅",
+    "category": "매직캐논",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G3_004.png"
+   },
+   {
+    "name": "미티어 임팩트",
+    "item_id": 101330001,
+    "grade": "영웅",
+    "category": "쌍도끼",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G3_001.png"
+   },
+   {
+    "name": "흐룬팅",
+    "item_id": 101430001,
+    "grade": "영웅",
+    "category": "소울 브레이커",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G3_001.png"
+   },
+   {
+    "name": "드래곤 스케일",
+    "item_id": 101530001,
+    "grade": "영웅",
+    "category": "디스트로이어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G3_001.png"
+   }
+  ],
+  [
+   {
+    "name": "소드 오브 발할라",
+    "item_id": 100130004,
+    "grade": "영웅",
+    "category": "한손검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_004.png"
+   },
+   {
+    "name": "마르딜의 분노",
+    "item_id": 100230004,
+    "grade": "영웅",
+    "category": "이도류",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_004.png"
+   },
+   {
+    "name": "소울세퍼레이터",
+    "item_id": 100330004,
+    "grade": "영웅",
+    "category": "단검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_004.png"
+   },
+   {
+    "name": "영혼의 활",
+    "item_id": 100430004,
+    "grade": "영웅",
+    "category": "활",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_004.png"
+   },
+   {
+    "name": "정령의 지팡이",
+    "item_id": 100530005,
+    "grade": "영웅",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_005.png"
+   },
+   {
+    "name": "영혼의 눈",
+    "item_id": 100630004,
+    "grade": "영웅",
+    "category": "오브",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_004.png"
+   },
+   {
+    "name": "핼버드",
+    "item_id": 100730004,
+    "grade": "영웅",
+    "category": "창",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_004.png"
+   },
+   {
+    "name": "소울 슈터",
+    "item_id": 100830004,
+    "grade": "영웅",
+    "category": "석궁",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_004.png"
+   },
+   {
+    "name": "헤븐즈 윙블레이드",
+    "item_id": 100930004,
+    "grade": "영웅",
+    "category": "대검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_004.png"
+   },
+   {
+    "name": "페인 오브 가드네스",
+    "item_id": 101030004,
+    "grade": "영웅",
+    "category": "체인소드",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G3_004.png"
+   },
+   {
+    "name": "바리사다",
+    "item_id": 101130001,
+    "grade": "영웅",
+    "category": "레이피어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G3_001.png"
+   },
+   {
+    "name": "스코필드",
+    "item_id": 101230001,
+    "grade": "영웅",
+    "category": "매직캐논",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G3_005.png"
+   },
+   {
+    "name": "블러디 앵기쉬",
+    "item_id": 101330003,
+    "grade": "영웅",
+    "category": "쌍도끼",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G3_004.png"
+   },
+   {
+    "name": "소드 오브 미라클",
+    "item_id": 100130003,
+    "grade": "영웅",
+    "category": "한손검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_003.png"
+   },
+   {
+    "name": "다크 레기온",
+    "item_id": 100230002,
+    "grade": "영웅",
+    "category": "이도류",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_001.png"
+   },
+   {
+    "name": "크루마의 뿔",
+    "item_id": 100330003,
+    "grade": "영웅",
+    "category": "단검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_003.png"
+   },
+   {
+    "name": "카르니움 보우",
+    "item_id": 100430001,
+    "grade": "영웅",
+    "category": "활",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_002.png"
+   },
+   {
+    "name": "세계수의 가지",
+    "item_id": 100530002,
+    "grade": "영웅",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_001.png"
+   },
+   {
+    "name": "드래곤 플레임 헤드",
+    "item_id": 100630001,
+    "grade": "영웅",
+    "category": "오브",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_002.png"
+   },
+   {
+    "name": "탈룸 글레이브",
+    "item_id": 100730001,
+    "grade": "영웅",
+    "category": "창",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_001.png"
+   },
+   {
+    "name": "쏜 크로스보우",
+    "item_id": 100830001,
+    "grade": "영웅",
+    "category": "석궁",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_001.png"
+   },
+   {
+    "name": "카오스 브레이커",
+    "item_id": 100930001,
+    "grade": "영웅",
+    "category": "대검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_001.png"
+   },
+   {
+    "name": "그람",
+    "item_id": 101030002,
+    "grade": "영웅",
+    "category": "체인소드",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G3_002.png"
+   },
+   {
+    "name": "오트클레르",
+    "item_id": 101130005,
+    "grade": "영웅",
+    "category": "레이피어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G3_005.png"
+   },
+   {
+    "name": "디바인 블래스터",
+    "item_id": 101230005,
+    "grade": "영웅",
+    "category": "매직캐논",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G3_001.png"
+   },
+   {
+    "name": "클라렌트",
+    "item_id": 101330004,
+    "grade": "영웅",
+    "category": "쌍도끼",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G3_003.png"
+   },
+   {
+    "name": "태양의 심판자",
+    "item_id": 101430003,
+    "grade": "영웅",
+    "category": "소울 브레이커",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G3_003.png"
+   },
+   {
+    "name": "영혼의 검",
+    "item_id": 101430004,
+    "grade": "영웅",
+    "category": "소울 브레이커",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G3_004.png"
+   },
+   {
+    "name": "윙 디스트로이어",
+    "item_id": 101530003,
+    "grade": "영웅",
+    "category": "디스트로이어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G3_003.png"
+   },
+   {
+    "name": "영혼의 디스트로이어",
+    "item_id": 101530004,
+    "grade": "영웅",
+    "category": "디스트로이어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G3_004.png"
+   }
+  ],
+  [
+   {
+    "name": "아크엔젤 블레이드",
+    "item_id": 100130002,
+    "grade": "영웅",
+    "category": "한손검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_002.png"
+   },
+   {
+    "name": "아크엔젤 듀얼 소드",
+    "item_id": 100230003,
+    "grade": "영웅",
+    "category": "이도류",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_002.png"
+   },
+   {
+    "name": "아크엔젤 슬레이어",
+    "item_id": 100330002,
+    "grade": "영웅",
+    "category": "단검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_002.png"
+   },
+   {
+    "name": "아크엔젤 보우",
+    "item_id": 100430003,
+    "grade": "영웅",
+    "category": "활",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_003.png"
+   },
+   {
+    "name": "아크엔젤 스태프",
+    "item_id": 100530003,
+    "grade": "영웅",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_002.png"
+   },
+   {
+    "name": "아크엔젤 오브",
+    "item_id": 100630003,
+    "grade": "영웅",
+    "category": "오브",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_001.png"
+   },
+   {
+    "name": "아크엔젤 핼버드",
+    "item_id": 100730003,
+    "grade": "영웅",
+    "category": "창",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_003.png"
+   },
+   {
+    "name": "아크엔젤 크로스보우",
+    "item_id": 100830003,
+    "grade": "영웅",
+    "category": "석궁",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_003.png"
+   },
+   {
+    "name": "아크엔젤 버스터",
+    "item_id": 100930003,
+    "grade": "영웅",
+    "category": "대검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_003.png"
+   },
+   {
+    "name": "아크엔젤 체인소드",
+    "item_id": 101030003,
+    "grade": "영웅",
+    "category": "체인소드",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G3_003.png"
+   },
+   {
+    "name": "아크엔젤 레이피어",
+    "item_id": 101130003,
+    "grade": "영웅",
+    "category": "레이피어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G3_003.png"
+   },
+   {
+    "name": "아크엔젤 블래스터",
+    "item_id": 101230003,
+    "grade": "영웅",
+    "category": "매직캐논",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G3_003.png"
+   },
+   {
+    "name": "아크엔젤 트윈 액스",
+    "item_id": 101330002,
+    "grade": "영웅",
+    "category": "쌍도끼",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G3_002.png"
+   },
+   {
+    "name": "아크엔젤 소울 브레이커",
+    "item_id": 101430002,
+    "grade": "영웅",
+    "category": "소울 브레이커",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G3_002.png"
+   },
+   {
+    "name": "아크엔젤 디스트로이어",
+    "item_id": 101530002,
+    "grade": "영웅",
+    "category": "디스트로이어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G3_002.png"
+   }
+  ],
+  [
+   {
+    "name": "시르 블레이드",
+    "item_id": 100130001,
+    "grade": "영웅",
+    "category": "한손검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_001.png"
+   },
+   {
+    "name": "탈룸 듀얼 소드",
+    "item_id": 100230001,
+    "grade": "영웅",
+    "category": "이도류",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_003.png"
+   },
+   {
+    "name": "악마의 단검",
+    "item_id": 100330001,
+    "grade": "영웅",
+    "category": "단검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_001.png"
+   },
+   {
+    "name": "해저드 보우",
+    "item_id": 100430002,
+    "grade": "영웅",
+    "category": "활",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_001.png"
+   },
+   {
+    "name": "데이몬의 결정",
+    "item_id": 100530001,
+    "grade": "영웅",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_003.png"
+   },
+   {
+    "name": "스타카토 퀸의 지팡이",
+    "item_id": 100530004,
+    "grade": "영웅",
+    "category": "지팡이",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_004.png"
+   },
+   {
+    "name": "핸드 오브 카브리오",
+    "item_id": 100630002,
+    "grade": "영웅",
+    "category": "오브",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_003.png"
+   },
+   {
+    "name": "랜시아",
+    "item_id": 100730002,
+    "grade": "영웅",
+    "category": "창",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_002.png"
+   },
+   {
+    "name": "둠 싱어",
+    "item_id": 100830002,
+    "grade": "영웅",
+    "category": "석궁",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_002.png"
+   },
+   {
+    "name": "티르빙",
+    "item_id": 100930002,
+    "grade": "영웅",
+    "category": "대검",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_002.png"
+   },
+   {
+    "name": "불트강",
+    "item_id": 101030005,
+    "grade": "영웅",
+    "category": "체인소드",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G3_005.png"
+   },
+   {
+    "name": "글로리어스",
+    "item_id": 101130002,
+    "grade": "영웅",
+    "category": "레이피어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G3_002.png"
+   },
+   {
+    "name": "둠 크러셔",
+    "item_id": 101230002,
+    "grade": "영웅",
+    "category": "매직캐논",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G3_002.png"
+   },
+   {
+    "name": "퓨리어스 버서커",
+    "item_id": 101330005,
+    "grade": "영웅",
+    "category": "쌍도끼",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G3_005.png"
+   },
+   {
+    "name": "프로스트 바이트",
+    "item_id": 101430005,
+    "grade": "영웅",
+    "category": "소울 브레이커",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G3_005.png"
+   },
+   {
+    "name": "프로즌 크래셔",
+    "item_id": 101530005,
+    "grade": "영웅",
+    "category": "디스트로이어",
+    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G3_005.png"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,6588 @@
+{
+ "source": "Powered by PLAYNC Developers",
+ "fetched": "2026-12-17T02:50:03.546Z",
+ "items": [
+  {
+   "item_id": 100110001,
+   "name": "발라카스 커터",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+60"
+    },
+    {
+     "name": "명중",
+     "value": "+45"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+10"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+15%"
+    },
+    {
+     "name": "헤이트 적중",
+     "value": "+20%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 스턴 내성을 감소시킵니다."
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100120001,
+   "name": "포가튼 블레이드",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+32"
+    },
+    {
+     "name": "명중",
+     "value": "+20"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+8"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "헤이트 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 스턴 내성을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100120002,
+   "name": "칼라드볼그",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/icon_WP_Sword_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "명중",
+     "value": "+16"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "배틀 엑스타시",
+     "value": null,
+     "desc": "스턴 적중 시 전투에 극도로 몰입하여 집중해 힘과 정확도를 높힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100120003,
+   "name": "다이너스티 소드",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+45"
+    },
+    {
+     "name": "명중",
+     "value": "+25"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+20%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+9"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+6"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+35%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "헤이트 적중",
+     "value": "+15%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100130001,
+   "name": "시르 블레이드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+10%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100130002,
+   "name": "아크엔젤 블레이드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+9"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "디바인 퍼니쉬먼트",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 근거리 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100130003,
+   "name": "소드 오브 미라클",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+8"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "매직 사일런스",
+     "value": "3%",
+     "desc": "공격 적중 시 마법의 힘으로 대상에게 침묵을 겁니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100130004,
+   "name": "소드 오브 발할라",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+25"
+    },
+    {
+     "name": "명중",
+     "value": "+11"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+10%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100130005,
+   "name": "가디언스 소드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+27"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "헤이트 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "가디언스 파워",
+     "value": "3%",
+     "desc": "공격 적중 시 가디언의 힘으로 PVP 근거리 추가 대미지가 증가합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100140001,
+   "name": "크샨베르크",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+18"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100140002,
+   "name": "거인의 검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100140003,
+   "name": "싸울아비 장검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    }
+   ]
+  },
+  {
+   "item_id": 100140004,
+   "name": "츠루기",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+1"
+    }
+   ]
+  },
+  {
+   "item_id": 100140005,
+   "name": "악몽의 검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100140006,
+   "name": "엘레멘탈 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+18"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100140007,
+   "name": "레이드 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100140008,
+   "name": "스피릿츠 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "소울 콜렉트",
+     "value": null,
+     "desc": "대상 사망 시 영혼을 흡수해 자신의 마나를 회복합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100140009,
+   "name": "소드 오브 이클립스",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "한손검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G4_009.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100210001,
+   "name": "안타라스 슬래셔",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+58"
+    },
+    {
+     "name": "명중",
+     "value": "+46"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+30%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+20%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+50%"
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+15%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 스킬 대미지 내성을 감소시킵니다."
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100220001,
+   "name": "아스타로트",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+29"
+    },
+    {
+     "name": "명중",
+     "value": "+15"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "대미지 리덕션 무시",
+     "value": "+6"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "블러드 커스",
+     "value": "1%",
+     "desc": "공격 적중 시 핏빛 축제를 벌여 대상에게 대미지를 입히고 치명타를 쉽게 당하게 만듭니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100220002,
+   "name": "다이너스티 듀얼 소드",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+42"
+    },
+    {
+     "name": "명중",
+     "value": "+25"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+7"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+15"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+40%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100220003,
+   "name": "페리 엘",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "명중",
+     "value": "+21"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+6"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+13"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+35%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 스킬 대미지 내성을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100230001,
+   "name": "탈룸 듀얼 소드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+9"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "대미지 리덕션 무시",
+     "value": "+3"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100230002,
+   "name": "다크 레기온",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+23"
+    },
+    {
+     "name": "명중",
+     "value": "+12"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+8"
+    },
+    {
+     "name": "대미지 리덕션 무시",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    }
+   ]
+  },
+  {
+   "item_id": 100230003,
+   "name": "아크엔젤 듀얼 소드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "대미지 리덕션 무시",
+     "value": "+3"
+    },
+    {
+     "name": "디바인 퍼니쉬먼트",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 근거리 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100230004,
+   "name": "마르딜의 분노",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+11"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+9"
+    },
+    {
+     "name": "대미지 리덕션 무시",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100230005,
+   "name": "데스 로드 듀얼 소드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+13"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+10"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "다크 스테인",
+     "value": "1%",
+     "desc": "치명타 적중 시 어두운 얼룩을 가해 암흑 속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100240001,
+   "name": "테미스의 혀",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+18"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "아이 오브 테미스",
+     "value": "3%",
+     "desc": "치명타 적중 시 대상의 눈을 멀게 하여 정확도를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100240002,
+   "name": "거인의 듀얼 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+1"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100240003,
+   "name": "카리브스 듀얼 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+2"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100240004,
+   "name": "다마스커스 듀얼 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100240005,
+   "name": "티어스 오브 워리어",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100240006,
+   "name": "호문쿨러스 듀얼 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100240007,
+   "name": "미스터리 듀얼 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "퓨리어스 슬래셔",
+     "value": "1%",
+     "desc": "공격 적중 시 분노의 일격을 가해 무속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100240008,
+   "name": "세인트 듀얼 소드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "이도류",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+18"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100310001,
+   "name": "린드비오르 셰이퍼",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+58"
+    },
+    {
+     "name": "명중",
+     "value": "+45"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+25"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+50%"
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+12%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+90%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 더블 저항을 감소시킵니다."
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100320001,
+   "name": "나가스톰",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+26"
+    },
+    {
+     "name": "명중",
+     "value": "+15"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+50%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "라이트닝 블로우",
+     "value": "1%",
+     "desc": "공격 적중 시 폭풍번개로 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100320002,
+   "name": "다이너스티 슬레이어",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+45"
+    },
+    {
+     "name": "명중",
+     "value": "+25"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+8"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+40%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+70%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100320003,
+   "name": "다인슬라이프",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+29"
+    },
+    {
+     "name": "명중",
+     "value": "+21"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+40%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+45%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 더블 저항을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100330001,
+   "name": "악마의 단검",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+7"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100330002,
+   "name": "아크엔젤 슬레이어",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+23"
+    },
+    {
+     "name": "명중",
+     "value": "+8"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "디바인 퍼니쉬먼트",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 근거리 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100330003,
+   "name": "크루마의 뿔",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+20%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+30%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    }
+   ]
+  },
+  {
+   "item_id": 100330004,
+   "name": "소울세퍼레이터",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+12"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+20%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100330005,
+   "name": "플레임 브레이커",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+20%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+25%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+20%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+3%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "플레임 버스터",
+     "value": "1%",
+     "desc": "더블 적중 시 불꽃이 폭발하여 불 속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100340001,
+   "name": "크리스",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100340002,
+   "name": "거인의 단검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100340003,
+   "name": "헬나이프",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "포이즌 버스트",
+     "value": null,
+     "desc": "중독 적중 시 지옥의 어금니로 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100340004,
+   "name": "크리스탈 단검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+5%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    }
+   ]
+  },
+  {
+   "item_id": 100340005,
+   "name": "블러디오키드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100340006,
+   "name": "스틸레토",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    }
+   ]
+  },
+  {
+   "item_id": 100340007,
+   "name": "마염의 단검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100340008,
+   "name": "마나의 단검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "단검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "소울 콜렉트",
+     "value": null,
+     "desc": "대상 사망 시 영혼을 흡수해 자신의 마나를 회복합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100410001,
+   "name": "안타라스 스로워",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+55"
+    },
+    {
+     "name": "명중",
+     "value": "+42"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+26"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+55%"
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+15%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+80%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 스킬 저항을 감소시킵니다."
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100420001,
+   "name": "드라코닉 보우",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+29"
+    },
+    {
+     "name": "명중",
+     "value": "+19"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+40%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 스킬 저항을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100420002,
+   "name": "샤이드 보우",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+28"
+    },
+    {
+     "name": "명중",
+     "value": "+15"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "DEX",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "샤이드 포스",
+     "value": "3%",
+     "desc": "공격 적중 시 샤이드 포스가 깃들어 마법을 쉽고 빠르게 사용하며 정확도를 높힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100420003,
+   "name": "다이너스티 보우",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+40"
+    },
+    {
+     "name": "명중",
+     "value": "+23"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+22%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+6"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+50%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+60%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100430001,
+   "name": "카르니움 보우",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+11"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100430002,
+   "name": "해저드 보우",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+8"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "MP 회복(틱)",
+     "value": "+5"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100430003,
+   "name": "아크엔젤 보우",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+9"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "디바인 블래스트",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 원거리 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100430004,
+   "name": "영혼의 활",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+11"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100430005,
+   "name": "플라즈마 보우",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+23"
+    },
+    {
+     "name": "명중",
+     "value": "+11"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+20%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "플라즈마 버스트",
+     "value": "1%",
+     "desc": "공격 적중 시 빛이 폭발하여 무속성 대미지를 주고 대상의 스킬 저항을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100440001,
+   "name": "아카트 장궁",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100440002,
+   "name": "거인의 활",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+14"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100440003,
+   "name": "애머넌스 보우",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100440004,
+   "name": "엘레멘탈 보우",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100440005,
+   "name": "얼음 결정의 활",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "프로스트바이트",
+     "value": "1%",
+     "desc": "공격 적중 시 서리의 기운으로 대상을 느리게 만듭니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100440006,
+   "name": "문라이트 보우",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100440007,
+   "name": "신궁의 활",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+14"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    }
+   ]
+  },
+  {
+   "item_id": 100440008,
+   "name": "악마의 활",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+14"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "데빌 컨트렉트",
+     "value": "1%",
+     "desc": "공격 적중 시 악마의 힘으로 암흑 속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100440009,
+   "name": "망각의 활",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "활",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G4_009.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+15"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+10%"
+    }
+   ]
+  },
+  {
+   "item_id": 100510001,
+   "name": "발라카스 레트리뷰터",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+54"
+    },
+    {
+     "name": "명중",
+     "value": "+42"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+35%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+27"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+55%"
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+15%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+90%"
+    },
+    {
+     "name": "모든 속성 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 모든 속성 저항을 감소시킵니다."
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100520001,
+   "name": "임페리얼 스탭",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "명중",
+     "value": "+12"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+30%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+40%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+50%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+3%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "임페리얼 비전",
+     "value": "1%",
+     "desc": "공격 적중 시 장엄한 빛이 대상에게 내려쳐 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100520002,
+   "name": "다이너스티 스태프",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+42"
+    },
+    {
+     "name": "명중",
+     "value": "+20"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+35%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+7"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+14"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+70%"
+    },
+    {
+     "name": "모든 속성 증폭",
+     "value": "+10%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100520003,
+   "name": "아스트라페",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "명중",
+     "value": "+16"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+35%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+50%"
+    },
+    {
+     "name": "모든 속성 증폭",
+     "value": "+10%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 모든 속성 저항을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100530001,
+   "name": "데이몬의 결정",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "MP 절대회복",
+     "value": "+6"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100530002,
+   "name": "세계수의 가지",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+23"
+    },
+    {
+     "name": "명중",
+     "value": "+7"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+30%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+11"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+25%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+30%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+5%"
+    }
+   ]
+  },
+  {
+   "item_id": 100530003,
+   "name": "아크엔젤 스태프",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+22"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+7"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "디바인 포스",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 마법 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100530004,
+   "name": "스타카토 퀸의 지팡이",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+9"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "INT",
+     "value": "+3"
+    },
+    {
+     "name": "MP 회복(틱)",
+     "value": "+8"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100530005,
+   "name": "정령의 지팡이",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+18"
+    },
+    {
+     "name": "명중",
+     "value": "+12"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+20%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100530006,
+   "name": "블러디 네뷸라이트",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G3_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+12"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+25%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+20%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "네뷸라이트 폴",
+     "value": "1%",
+     "desc": "공격 적중 시 핏빛 네뷸라이트가 떨어지며 무속성 대미지를 주고 대상의 스킬 저항을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100540001,
+   "name": "데스페리온의 지팡이",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "MP 회복(틱)",
+     "value": "+4"
+    }
+   ]
+  },
+  {
+   "item_id": 100540002,
+   "name": "거인의 지팡이",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100540003,
+   "name": "크리스탈 지팡이",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+14"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "INT",
+     "value": "+1"
+    },
+    {
+     "name": "크리스탈 베리어",
+     "value": "1%",
+     "desc": "공격 적중 시 크리스탈 베리어가 펼쳐져 스스로를 보호합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100540004,
+   "name": "사령의 지팡이",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+14"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "소울 콜렉트",
+     "value": null,
+     "desc": "대상 사망 시 영혼을 흡수해 자신의 마나를 회복합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100540005,
+   "name": "망자의 지팡이",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "MP 회복(틱)",
+     "value": "+4"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100540006,
+   "name": "구울의 지팡이",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+15"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100540007,
+   "name": "인페르노 지팡이",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100540008,
+   "name": "생명의 가지",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "지팡이",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "윈드 거스트",
+     "value": "1%",
+     "desc": "공격 적중 시 세찬 바람으로 바람 속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100610001,
+   "name": "린드비오르 캐스터",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+58"
+    },
+    {
+     "name": "명중",
+     "value": "+42"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+23"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "힐 증폭",
+     "value": "+70%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 무기 대미지를 감소시킵니다."
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100620001,
+   "name": "아르카나 오브",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+29"
+    },
+    {
+     "name": "명중",
+     "value": "+13"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "힐 증폭",
+     "value": "+40%"
+    },
+    {
+     "name": "MP 절대회복",
+     "value": "+10"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "아르카나 레이지",
+     "value": "1%",
+     "desc": "공격 적중 시 신성한 아르카나의 격노가 대상을 덮쳐 대미지를 입히고 물약 회복을 방해합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100620002,
+   "name": "다이너스티 오브",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+44"
+    },
+    {
+     "name": "명중",
+     "value": "+20"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+20%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+35%"
+    },
+    {
+     "name": "힐 증폭",
+     "value": "+60%"
+    },
+    {
+     "name": "MP 절대회복",
+     "value": "+10"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100620003,
+   "name": "세이크리디움",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+34"
+    },
+    {
+     "name": "명중",
+     "value": "+17"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+17%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "힐 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 무기 대미지를 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100630001,
+   "name": "드래곤 플레임 헤드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+10%"
+    },
+    {
+     "name": "힐 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "드래곤 퓨리",
+     "value": "1%",
+     "desc": "공격 적중 시 용의 분노가 대상을 덮쳐 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100630002,
+   "name": "핸드 오브 카브리오",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "MP 회복(틱)",
+     "value": "+8"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100630003,
+   "name": "아크엔젤 오브",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+7"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "힐 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "디바인 포스",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 마법 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100630004,
+   "name": "영혼의 눈",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+26"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "힐 증폭",
+     "value": "+25%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+10%"
+    }
+   ]
+  },
+  {
+   "item_id": 100630005,
+   "name": "엘리시온",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+27"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "힐 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "글로리 오브 엘리시움",
+     "value": "1%",
+     "desc": "더블 적중 시 천상의 영광된 빛으로 신성 속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100640001,
+   "name": "악마의 오브",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+2"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "MP 회복(틱)",
+     "value": "+4"
+    },
+    {
+     "name": "WIS",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100640002,
+   "name": "거인의 오브",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100640003,
+   "name": "이클립스 오브",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+2"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "생티피케이션",
+     "value": "1%",
+     "desc": "공격 적중 시 자신의 마나를 회복합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100640004,
+   "name": "스펠 브레이커",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "소울 번",
+     "value": "3%",
+     "desc": "공격 적중 시 대상의 마나를 태워버립니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100640005,
+   "name": "카임 바눌의 뼈",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    }
+   ]
+  },
+  {
+   "item_id": 100640006,
+   "name": "너바나",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+2"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "MP 회복(틱)",
+     "value": "+4"
+    },
+    {
+     "name": "WIS",
+     "value": "+2"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100640007,
+   "name": "신앙의 홀",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    }
+   ]
+  },
+  {
+   "item_id": 100640008,
+   "name": "페어리 퀸",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "오브",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "마법 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "윈드 거스트",
+     "value": "1%",
+     "desc": "공격 적중 시 세찬 바람으로 바람 속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100710001,
+   "name": "안타라스 스토머",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+60"
+    },
+    {
+     "name": "명중",
+     "value": "+45"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+15%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+10"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 스킬 대미지 내성을 감소시킵니다."
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100720001,
+   "name": "세인트 스피어",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+33"
+    },
+    {
+     "name": "명중",
+     "value": "+16"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+6"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+6"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "디바인 플래쉬",
+     "value": "1%",
+     "desc": "공격 적중 시 신성한 빛으로 신성 속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100720002,
+   "name": "타이폰 스피어",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+33"
+    },
+    {
+     "name": "명중",
+     "value": "+21"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+7"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 스킬 대미지 내성을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100720003,
+   "name": "다이너스티 핼버드",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+45"
+    },
+    {
+     "name": "명중",
+     "value": "+25"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+10"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+35%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+8"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100730001,
+   "name": "탈룸 글레이브",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+27"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+10%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100730002,
+   "name": "랜시아",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+26"
+    },
+    {
+     "name": "명중",
+     "value": "+7"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100730003,
+   "name": "아크엔젤 핼버드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "디바인 퍼니쉬먼트",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 근거리 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100730004,
+   "name": "핼버드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+27"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+7"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "페이탈 스트라이크",
+     "value": "1%",
+     "desc": "공격 적중 시 치명적인 일격을 가해 무속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100730005,
+   "name": "아스칼론",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+26"
+    },
+    {
+     "name": "명중",
+     "value": "+9"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+9"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+7%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "매직 사일런스",
+     "value": "3%",
+     "desc": "공격 적중 시 마법의 힘으로 대상에게 침묵을 겁니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100740001,
+   "name": "그레이트 액스",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+18"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100740002,
+   "name": "바디슬래셔",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    }
+   ]
+  },
+  {
+   "item_id": 100740003,
+   "name": "거인의 창",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100740004,
+   "name": "위도우메이커",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "소울 번",
+     "value": "3%",
+     "desc": "공격 적중 시 대상의 마나를 태워버립니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100740005,
+   "name": "스콜피언",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+2"
+    }
+   ]
+  },
+  {
+   "item_id": 100740006,
+   "name": "사이드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100740007,
+   "name": "헤비 워 액스",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+19"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    }
+   ]
+  },
+  {
+   "item_id": 100740008,
+   "name": "배틀 스피어",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "창",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+2"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "퓨리어스 슬래셔",
+     "value": "1%",
+     "desc": "공격 적중 시 분노의 일격을 가해 무속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100810001,
+   "name": "린드비오르 슈트제",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+55"
+    },
+    {
+     "name": "명중",
+     "value": "+42"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+25%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+29"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+55%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+12%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+12%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+80%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 일정확률로 방어력 및 무기대미지 감소"
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100820001,
+   "name": "루드커터 크로스보우",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+28"
+    },
+    {
+     "name": "명중",
+     "value": "+15"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+40%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+20%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "포커스 에리어",
+     "value": "1%",
+     "desc": "<span color=\"White\">[대상 : 우호적 대상 제외 3~5인]</>\n\n공격 적중 시 일정 확률로 광역 대미지"
+    }
+   ]
+  },
+  {
+   "item_id": 100820002,
+   "name": "사룽가",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "명중",
+     "value": "+18"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+17%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+8%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+30%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 일정확률로 방어력 및 무기대미지 감소"
+    }
+   ]
+  },
+  {
+   "item_id": 100820003,
+   "name": "다이너스티 크로스보우",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+42"
+    },
+    {
+     "name": "명중",
+     "value": "+21"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+20%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+9"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+45%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+8%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+8%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+55%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100830001,
+   "name": "쏜 크로스보우",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+10%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    },
+    {
+     "name": "센트럴 샷",
+     "value": "1%",
+     "desc": "<span color=\"White\">[대상 : 우호적 대상 제외 2~3인]</>\n\n공격 적중 시 일정 확률로 광역 대미지"
+    }
+   ]
+  },
+  {
+   "item_id": 100830002,
+   "name": "둠 싱어",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+8"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+5%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100830003,
+   "name": "아크엔젤 크로스보우",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+8"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "디바인 블래스트",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 원거리 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100830004,
+   "name": "소울 슈터",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+5%"
+    }
+   ]
+  },
+  {
+   "item_id": 100830005,
+   "name": "버스트 어벤져",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+3%"
+    },
+    {
+     "name": "홀드 적중",
+     "value": "+3%"
+    },
+    {
+     "name": "상태이상 적중",
+     "value": "+20%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100840001,
+   "name": "알바레스트",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    }
+   ]
+  },
+  {
+   "item_id": 100840002,
+   "name": "헬 하운드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+12"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100840003,
+   "name": "거인의 석궁",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100840004,
+   "name": "피스메이커",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+15"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100840005,
+   "name": "타스람",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+14"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "슬로 아스테틱",
+     "value": "1%",
+     "desc": "공격 적중 시 일정 확률로 슬로우 효과"
+    }
+   ]
+  },
+  {
+   "item_id": 100840006,
+   "name": "앤틱 크로스보우",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+15"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "관통 효과",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100840007,
+   "name": "크리스탈 보우건",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    }
+   ]
+  },
+  {
+   "item_id": 100840008,
+   "name": "발리스타",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "석궁",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "명중",
+     "value": "+3"
+    },
+    {
+     "name": "원거리 치명타",
+     "value": "+10%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    }
+   ]
+  },
+  {
+   "item_id": 100910001,
+   "name": "발라카스 디바이더",
+   "grade": 6,
+   "grade_name": "신화",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G1_001.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+58"
+    },
+    {
+     "name": "명중",
+     "value": "+46"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+30%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+20%"
+    },
+    {
+     "name": "트리플 확률",
+     "value": "+30%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+30"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+16"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+50%"
+    },
+    {
+     "name": "무기 대미지 증폭",
+     "value": "+30%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+15%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 무기 대미지 내성을 감소시킵니다."
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "10%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    },
+    {
+     "name": "프레이 브레이크",
+     "value": "10%",
+     "desc": "공격 적중 시 확률적으로 프레이 상태를 제거합니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100920001,
+   "name": "페더아이 버스터",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+29"
+    },
+    {
+     "name": "명중",
+     "value": "+15"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+8"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+6"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+25%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+8%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "마크 오브 블러드",
+     "value": "1%",
+     "desc": "공격 적중 시 핏빛 축제를 벌여 대상에게 대미지를 입히고 치명타 리덕션을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100920002,
+   "name": "라바몬드 쏘우",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+31"
+    },
+    {
+     "name": "명중",
+     "value": "+19"
+    },
+    {
+     "name": "PVP 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+8"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+11"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+35%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "레전더리 포스",
+     "value": null,
+     "desc": "공격 적중 시 확률적으로 대상의 방어력과 무기 대미지 내성을 감소시킵니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100920003,
+   "name": "다이너스티 버스터",
+   "grade": 5,
+   "grade_name": "전설",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+42"
+    },
+    {
+     "name": "명중",
+     "value": "+27"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+15%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+10"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+13"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+40%"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+12%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "아케인 브레이크",
+     "value": "1%",
+     "desc": "[아케인 브레이크] 공격 적중 시 일정 확률로 아케인 실드 계열 효과 제거, 효과가 제거된 대상은 일정 시간 동안 아케인 실드 계열 효과 사용 불가"
+    }
+   ]
+  },
+  {
+   "item_id": 100930001,
+   "name": "카오스 브레이커",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+11"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+10%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "매직 사일런스",
+     "value": "3%",
+     "desc": "공격 적중 시 마법의 힘으로 대상에게 침묵을 겁니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100930002,
+   "name": "티르빙",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+26"
+    },
+    {
+     "name": "명중",
+     "value": "+8"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100930003,
+   "name": "아크엔젤 버스터",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_003.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+28"
+    },
+    {
+     "name": "명중",
+     "value": "+7"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "디바인 퍼니쉬먼트",
+     "value": "3%",
+     "desc": "공격 적중 시 신성한 심판을 가해 대상의 방어력과 근거리 회피를 낮춥니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100930004,
+   "name": "헤븐즈 윙블레이드",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+27"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "추가 대미지",
+     "value": "+4"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+15%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100930005,
+   "name": "드래곤 슬레이어",
+   "grade": 4,
+   "grade_name": "영웅",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G3_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+26"
+    },
+    {
+     "name": "명중",
+     "value": "+10"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+10%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+5"
+    },
+    {
+     "name": "스턴 적중",
+     "value": "+5%"
+    },
+    {
+     "name": "스킬 대미지 증폭",
+     "value": "+20%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "페이탈 스트라이크",
+     "value": "1%",
+     "desc": "공격 적중 시 치명적인 일격을 가해 무속성 대미지를 줍니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100940001,
+   "name": "소드 오브 이포스",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G4_001.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100940002,
+   "name": "광전사의 대검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G4_002.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100940003,
+   "name": "거인의 대검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G4_003.png",
+   "tradeable": true,
+   "safe_enchant": 0,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+24"
+    },
+    {
+     "name": "명중",
+     "value": "+5"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+15%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "치명타 시 추가 대미지",
+     "value": "+3"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    },
+    {
+     "name": "피스트 오브 자이언트",
+     "value": "1%",
+     "desc": "공격 적중 시 거인의 힘으로 폭발시켜 대상에게 대미지를 입힙니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100940004,
+   "name": "플랑베르주",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G4_004.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+18"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "플레임 샤클",
+     "value": "1%",
+     "desc": "공격 적중 시 불의 기운으로 대상을 느리게 만듭니다."
+    }
+   ]
+  },
+  {
+   "item_id": 100940005,
+   "name": "수호의 양손 대검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G4_005.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+20"
+    },
+    {
+     "name": "명중",
+     "value": "+4"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    }
+   ]
+  },
+  {
+   "item_id": 100940006,
+   "name": "인페르노 마스터",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G4_006.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+18"
+    },
+    {
+     "name": "명중",
+     "value": "+7"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+20%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "item_id": 100940007,
+   "name": "퍼스트 블러드",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G4_007.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+21"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    }
+   ]
+  },
+  {
+   "item_id": 100940008,
+   "name": "사령의 대검",
+   "grade": 3,
+   "grade_name": "희귀",
+   "category": "대검",
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G4_008.png",
+   "tradeable": true,
+   "safe_enchant": 6,
+   "options": [
+    {
+     "name": "무기 대미지",
+     "value": "+17"
+    },
+    {
+     "name": "명중",
+     "value": "+6"
+    },
+    {
+     "name": "근거리 치명타",
+     "value": "+25%"
+    },
+    {
+     "name": "더블 확률",
+     "value": "+5%"
+    },
+    {
+     "name": "손상 방지",
+     "value": ""
+    }
+   ]
+  }
+ ]
+}

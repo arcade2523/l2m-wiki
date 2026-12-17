@@ -474,3 +474,27 @@ body.nt-lock{overflow:hidden}
 @media (max-width:900px){.mx-ytbox .mx-cards{grid-template-columns:minmax(0,1fr)}}
 .mx-ytbox .mx-h{align-items:center}
 .mx-ytbox .mx-h h2::before{display:none}
+
+/* ---------- 무기 티어표 (공략 글 안의 표, tools/render-weapon-tier-post.js) ---------- */
+.mx-prose:has(.wt){max-width:none}
+.mx-prose .wt-scroll{overflow-x:auto;margin:1.2em 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);width:100%;max-width:100%}
+.wt{display:grid;min-width:1240px;font-size:12px;line-height:1.3}
+.wt-row{display:grid;grid-template-columns:104px repeat(15,minmax(74px,1fr));border-bottom:1px solid var(--line)}
+.wt-row:last-child{border-bottom:0}
+.wt-headrow{background:var(--sunken);font-weight:700;color:var(--muted);position:sticky;top:0}
+.wt-tier{position:sticky;left:0;z-index:1;background:var(--surface);display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 10px;border-right:1px solid var(--line)}
+.wt-headrow .wt-tier{background:var(--sunken)}
+.wt-tier b{font-size:16px;color:var(--ink)}
+.wt-tier span{font-weight:700}
+.wt-tier small{color:var(--muted);font-size:11px}
+.wt-tier.g5 span{color:var(--g5)} .wt-tier.g4 span{color:var(--g4)} .wt-tier.g0 span{color:var(--g0)}
+.wt-tier.g5{box-shadow:inset 4px 0 0 var(--g5)} .wt-tier.g4{box-shadow:inset 4px 0 0 var(--g4)}
+.wt-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;text-align:center}
+.wt-col{justify-content:center;font-size:12px}
+.wt-item{display:flex;flex-direction:column;align-items:center;gap:3px}
+.mx-prose .wt-item img{width:48px;height:48px;border-radius:8px;border:1px solid var(--line);background:#1b1d22}
+.wt-item em{font-style:normal;font-size:11.5px;word-break:keep-all}
+.wt-item.g5 em{color:var(--g5)} .wt-item.g4 em{color:var(--g4)}
+.wt-item.noimg i{width:48px;height:48px;border-radius:8px;border:1px dashed var(--line);display:grid;place-items:center;font-style:normal;color:var(--muted);font-size:18px}
+.wt-item.noimg em{color:var(--muted)}
+.wt-credit{font-size:13px;color:var(--muted)}
