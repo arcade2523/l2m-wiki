@@ -1,0 +1,2312 @@
+{
+ "source": {
+  "title": "[안내] 프리 클래스 체인지 (전체) 상품 안내 (전체 월드)",
+  "date": "2026-12-09",
+  "url": "https://lineage2m.plaync.com/board/notice/view?articleId=6b185ab8784f350278104ff6"
+ },
+ "api": "Powered by PLAYNC Developers",
+ "groups": {
+  "신화": {
+   "1": [
+    {
+     "card": "마이티 쇼크:정복",
+     "skill": "마이티 쇼크",
+     "cls": "한손검",
+     "item_id": 503510001,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "크랙다운:정복",
+     "skill": "크랙다운",
+     "cls": "이도류",
+     "item_id": 503510004,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "비트레이얼:정복",
+     "skill": "비트레이얼",
+     "cls": "단검",
+     "item_id": 503510006,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "이레이저:정복",
+     "skill": "이레이저",
+     "cls": "활",
+     "item_id": 503510007,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "어비스:정복",
+     "skill": "어비스",
+     "cls": "지팡이",
+     "item_id": 503510010,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "세크리드니스:정복",
+     "skill": "세크리드니스",
+     "cls": "오브",
+     "item_id": 503510009,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "다이브 스톰:정복",
+     "skill": "다이브 스톰",
+     "cls": "창",
+     "item_id": 503510005,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "기간틱 배쉬:정복",
+     "skill": "기간틱 배쉬",
+     "cls": "대검",
+     "item_id": 503510002,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "퀘이사:정복",
+     "skill": "퀘이사",
+     "cls": "석궁",
+     "item_id": 503510008,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "소울 스틸:정복",
+     "skill": "소울 스틸",
+     "cls": "체인소드",
+     "item_id": 503510003,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "컴패니언:정복",
+     "skill": "컴패니언",
+     "cls": "레이피어",
+     "item_id": 503510011,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "크로노 서클:정복",
+     "skill": "크로노 서클",
+     "cls": "매직캐논",
+     "item_id": 503510012,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "앤세스트럴 체인:정복",
+     "skill": "앤세스트럴 체인",
+     "cls": "쌍도끼",
+     "item_id": 503510013,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "익스트림 오버웰밍:정복",
+     "skill": "익스트림 오버웰밍",
+     "cls": "소울 브레이커",
+     "item_id": 503510014,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    },
+    {
+     "card": "레이지 로어:정복",
+     "skill": "레이지 로어",
+     "cls": "디스트로이어",
+     "item_id": 503510015,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_06.png",
+     "listed": true
+    }
+   ]
+  },
+  "전설": {
+   "1": [
+    {
+     "card": "체인 스트라이크:결의",
+     "skill": "체인 스트라이크",
+     "cls": "한손검",
+     "item_id": 503520040,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "가디언 실드:결의",
+     "skill": "가디언 실드",
+     "cls": "대검",
+     "item_id": 503520041,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "레너베이션:결의",
+     "skill": "레너베이션",
+     "cls": "체인소드",
+     "item_id": 503520042,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "더블 스트라이크:혼란",
+     "skill": "더블 스트라이크",
+     "cls": "이도류",
+     "item_id": 503520043,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "자이언트 스톰프:결의",
+     "skill": "자이언트 스톰프",
+     "cls": "창",
+     "item_id": 503520045,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "하이드:집중",
+     "skill": "하이드",
+     "cls": "단검",
+     "item_id": 503520046,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "에너지 실드:결의",
+     "skill": "에너지 실드",
+     "cls": "활",
+     "item_id": 503520048,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "포커싱:집중",
+     "skill": "포커싱",
+     "cls": "석궁",
+     "item_id": 503520049,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "페인 오브 카르마:집중",
+     "skill": "페인 오브 카르마",
+     "cls": "오브",
+     "item_id": 503520050,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "캔슬:집중",
+     "skill": "캔슬",
+     "cls": "지팡이",
+     "item_id": 503520051,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "블링크:집중",
+     "skill": "블링크",
+     "cls": "레이피어",
+     "item_id": 503520047,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "리차지 샷:집중",
+     "skill": "리차지 샷",
+     "cls": "매직캐논",
+     "item_id": 503520052,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "울프 체인:집중",
+     "skill": "울프 체인",
+     "cls": "쌍도끼",
+     "item_id": 503520044,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "소울 웨이브:파쇄",
+     "skill": "소울 웨이브",
+     "cls": "소울 브레이커",
+     "item_id": 503520070,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "퓨리 버스트:결의",
+     "skill": "퓨리 버스트",
+     "cls": "디스트로이어",
+     "item_id": 503520075,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    }
+   ],
+   "2": [
+    {
+     "card": "실드 스턴:집중",
+     "skill": "실드 스턴",
+     "cls": "한손검",
+     "item_id": 503520002,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "벤전스:맹공Ⅱ",
+     "skill": "벤전스",
+     "cls": "한손검",
+     "item_id": 503520053,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "크레센도 바이탈리티:맹공Ⅲ",
+     "skill": "크레센도 바이탈리티",
+     "cls": "대검",
+     "item_id": 503520054,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "제노사이드:집중",
+     "skill": "제노사이드",
+     "cls": "대검",
+     "item_id": 503520006,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "체인 스타:맹공Ⅱ",
+     "skill": "체인 스타",
+     "cls": "체인소드",
+     "item_id": 503520055,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "바인딩:집중",
+     "skill": "바인딩",
+     "cls": "체인소드",
+     "item_id": 503520009,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "페일 슬래셔:맹공Ⅱ",
+     "skill": "페일 슬래셔",
+     "cls": "이도류",
+     "item_id": 503520056,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "소닉 러시:집중",
+     "skill": "소닉 러시",
+     "cls": "이도류",
+     "item_id": 503520012,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "파워 크러쉬:맹공Ⅳ",
+     "skill": "파워 크러쉬",
+     "cls": "창",
+     "item_id": 503520058,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "라이트닝 바인드:파쇄",
+     "skill": "라이트닝 바인드",
+     "cls": "창",
+     "item_id": 503520015,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "쉐도우 스텝:맹공Ⅱ",
+     "skill": "쉐도우 스텝",
+     "cls": "단검",
+     "item_id": 503520059,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "스위프트:집중",
+     "skill": "스위프트",
+     "cls": "단검",
+     "item_id": 503520018,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "리썰 샷:집중",
+     "skill": "리썰 샷",
+     "cls": "활",
+     "item_id": 503520019,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "스탠스 오브 스나이퍼:맹공Ⅲ",
+     "skill": "스탠스 오브 스나이퍼",
+     "cls": "활",
+     "item_id": 503520061,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "페럴라이즈:맹공Ⅱ",
+     "skill": "페럴라이즈",
+     "cls": "석궁",
+     "item_id": 503520062,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "프록시마:파쇄",
+     "skill": "프록시마",
+     "cls": "석궁",
+     "item_id": 503520024,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "그룹 힐:치유Ⅲ",
+     "skill": "그룹 힐",
+     "cls": "오브",
+     "item_id": 503520063,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "임프로브드 오브:결의",
+     "skill": "임프로브드 오브",
+     "cls": "오브",
+     "item_id": 503520027,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "미티어:맹공Ⅱ",
+     "skill": "미티어",
+     "cls": "지팡이",
+     "item_id": 503520064,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "카오스:집중",
+     "skill": "카오스",
+     "cls": "지팡이",
+     "item_id": 503520030,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "페네트레이트:맹공",
+     "skill": "페네트레이트",
+     "cls": "레이피어",
+     "item_id": 503520060,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "블랙 페더:집중",
+     "skill": "블랙 페더",
+     "cls": "레이피어",
+     "item_id": 503520033,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "배리어 샷:보호Ⅲ",
+     "skill": "배리어 샷",
+     "cls": "매직캐논",
+     "item_id": 503520065,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "차지 배리어:결의",
+     "skill": "차지 배리어",
+     "cls": "매직캐논",
+     "item_id": 503520036,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "스로잉 액스:집중",
+     "skill": "스로잉 액스",
+     "cls": "쌍도끼",
+     "item_id": 503520038,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "스윙:맹공Ⅲ",
+     "skill": "스윙",
+     "cls": "쌍도끼",
+     "item_id": 503520057,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "에누마 엘리쉬 Ⅰ:맹공Ⅲ",
+     "skill": "에누마 엘리쉬 Ⅰ",
+     "cls": "소울 브레이커",
+     "item_id": 503520068,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "브레이크 다운:집중",
+     "skill": "브레이크 다운",
+     "cls": "소울 브레이커",
+     "item_id": 503520069,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "파워 피스트:맹공Ⅲ",
+     "skill": "파워 피스트",
+     "cls": "디스트로이어",
+     "item_id": 503520071,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "타운트:집중",
+     "skill": "타운트",
+     "cls": "디스트로이어",
+     "item_id": 503520072,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    }
+   ],
+   "3": [
+    {
+     "card": "파워 스트라이크:맹공Ⅱ",
+     "skill": "파워 스트라이크",
+     "cls": "한손검",
+     "item_id": 503520001,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "레트리뷰션:맹공Ⅱ",
+     "skill": "레트리뷰션",
+     "cls": "한손검",
+     "item_id": 503520003,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "소닉 블래스터:맹공Ⅱ",
+     "skill": "소닉 블래스터",
+     "cls": "이도류",
+     "item_id": 503520010,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "게일 커터:맹공Ⅲ",
+     "skill": "게일 커터",
+     "cls": "이도류",
+     "item_id": 503520011,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "포이즈닝 봄:맹공Ⅱ",
+     "skill": "포이즈닝 봄",
+     "cls": "단검",
+     "item_id": 503520017,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "모탈 블로우:맹공Ⅱ",
+     "skill": "모탈 블로우",
+     "cls": "단검",
+     "item_id": 503520016,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "파워 샷:맹공Ⅱ",
+     "skill": "파워 샷",
+     "cls": "활",
+     "item_id": 503520020,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "멀티 샷:맹공Ⅱ",
+     "skill": "멀티 샷",
+     "cls": "활",
+     "item_id": 503520021,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "윈드 스트라이크:맹공Ⅱ",
+     "skill": "윈드 스트라이크",
+     "cls": "지팡이",
+     "item_id": 503520028,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "블리자드 스톰:맹공Ⅲ",
+     "skill": "블리자드 스톰",
+     "cls": "지팡이",
+     "item_id": 503520029,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "홀리 포커스:맹공Ⅲ",
+     "skill": "홀리 포커스",
+     "cls": "오브",
+     "item_id": 503520025,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "디바인 볼트:맹공Ⅱ",
+     "skill": "디바인 볼트",
+     "cls": "오브",
+     "item_id": null,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": false
+    },
+    {
+     "card": "인피니티 스트라이크:맹공Ⅲ",
+     "skill": "인피니티 스트라이크",
+     "cls": "창",
+     "item_id": 503520013,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "언터쳐블 포스:맹공Ⅱ",
+     "skill": "언터쳐블 포스",
+     "cls": "창",
+     "item_id": 503520014,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "헬 파이어:맹공Ⅱ",
+     "skill": "헬 파이어",
+     "cls": "대검",
+     "item_id": 503520004,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "매드니스:맹공",
+     "skill": "매드니스",
+     "cls": "대검",
+     "item_id": 503520005,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "볼트 샷:맹공Ⅲ",
+     "skill": "볼트 샷",
+     "cls": "석궁",
+     "item_id": 503520022,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "인비저블 헌터:맹공Ⅲ",
+     "skill": "인비저블 헌터",
+     "cls": "석궁",
+     "item_id": 503520023,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "블러디 슬래시 Ⅰ:맹공Ⅲ",
+     "skill": "블러디 슬래시 Ⅰ",
+     "cls": "체인소드",
+     "item_id": 503520007,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "체인 체이싱:맹공Ⅱ",
+     "skill": "체인 체이싱",
+     "cls": "체인소드",
+     "item_id": 503520008,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "스팅 Ⅰ:맹공Ⅳ",
+     "skill": "스팅 Ⅰ",
+     "cls": "레이피어",
+     "item_id": 503520031,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "슈팅 스타 Ⅰ:맹공Ⅱ",
+     "skill": "슈팅 스타 Ⅰ",
+     "cls": "레이피어",
+     "item_id": 503520032,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "캐논 볼:맹공Ⅳ",
+     "skill": "캐논 볼",
+     "cls": "매직캐논",
+     "item_id": 503520034,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "블래스트 밤 Ⅰ:맹공Ⅲ",
+     "skill": "블래스트 밤 Ⅰ",
+     "cls": "매직캐논",
+     "item_id": 503520035,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "훨 윈드:맹공Ⅲ",
+     "skill": "훨 윈드",
+     "cls": "쌍도끼",
+     "item_id": 503520037,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "울프 테이머:맹공Ⅲ",
+     "skill": "울프 테이머",
+     "cls": "쌍도끼",
+     "item_id": 503520039,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "소울 위스퍼:맹공Ⅲ",
+     "skill": "소울 위스퍼",
+     "cls": "소울 브레이커",
+     "item_id": 503520067,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "오버웰밍:맹공Ⅱ",
+     "skill": "오버웰밍",
+     "cls": "소울 브레이커",
+     "item_id": 503520066,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "그라운드 스매시:맹공Ⅲ",
+     "skill": "그라운드 스매시",
+     "cls": "디스트로이어",
+     "item_id": 503520073,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    },
+    {
+     "card": "버닝 임팩트:맹공Ⅲ",
+     "skill": "버닝 임팩트",
+     "cls": "디스트로이어",
+     "item_id": 503520074,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_05.png",
+     "listed": true
+    }
+   ]
+  },
+  "영웅": {
+   "1": [
+    {
+     "card": "디펜스 오라:결의",
+     "skill": "디펜스 오라",
+     "cls": "한손검",
+     "item_id": 503530092,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "아이언 마인드:결의",
+     "skill": "아이언 마인드",
+     "cls": "대검",
+     "item_id": 503530093,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "뱀파이어릭 존:파쇄",
+     "skill": "뱀파이어릭 존",
+     "cls": "체인소드",
+     "item_id": 503530094,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "페일 슬래셔:파쇄",
+     "skill": "페일 슬래셔",
+     "cls": "이도류",
+     "item_id": 503530095,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "파워 크러쉬:파쇄",
+     "skill": "파워 크러쉬",
+     "cls": "창",
+     "item_id": 503530097,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "쉐도우 블레이드:결의",
+     "skill": "쉐도우 블레이드",
+     "cls": "단검",
+     "item_id": 503530098,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "리코일:집중",
+     "skill": "리코일",
+     "cls": "활",
+     "item_id": 503530100,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "앱솔루트 미러:결의",
+     "skill": "앱솔루트 미러",
+     "cls": "석궁",
+     "item_id": 503530101,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "프레이:결의",
+     "skill": "프레이",
+     "cls": "오브",
+     "item_id": 503530102,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "그라비티:결의",
+     "skill": "그라비티",
+     "cls": "지팡이",
+     "item_id": 503530103,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "서몬 소드:결의",
+     "skill": "서몬 소드",
+     "cls": "레이피어",
+     "item_id": 503530099,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "리파인 마인드:집중",
+     "skill": "리파인 마인드",
+     "cls": "매직캐논",
+     "item_id": 503530104,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "훨 윈드:결의",
+     "skill": "훨 윈드",
+     "cls": "쌍도끼",
+     "item_id": 503530096,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스타일리쉬:결의",
+     "skill": "스타일리쉬",
+     "cls": "소울 브레이커",
+     "item_id": 503530177,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "퓨리 버스트:파쇄",
+     "skill": "퓨리 버스트",
+     "cls": "디스트로이어",
+     "item_id": 503530194,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    }
+   ],
+   "2": [
+    {
+     "card": "파워 스트라이크:맹공",
+     "skill": "파워 스트라이크",
+     "cls": "한손검",
+     "item_id": 503530002,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "실드 스턴:맹공",
+     "skill": "실드 스턴",
+     "cls": "한손검",
+     "item_id": 503530105,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "레트리뷰션:맹공",
+     "skill": "레트리뷰션",
+     "cls": "한손검",
+     "item_id": 503530004,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스핀 소드:맹공Ⅲ",
+     "skill": "스핀 소드",
+     "cls": "대검",
+     "item_id": 503530009,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "헬 파이어:맹공",
+     "skill": "헬 파이어",
+     "cls": "대검",
+     "item_id": 503530011,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "드레인:맹공",
+     "skill": "드레인",
+     "cls": "대검",
+     "item_id": 503530106,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "블러디 슬래시 Ⅰ:맹공Ⅱ",
+     "skill": "블러디 슬래시 Ⅰ",
+     "cls": "체인소드",
+     "item_id": 503530016,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "체인 체이싱:맹공",
+     "skill": "체인 체이싱",
+     "cls": "체인소드",
+     "item_id": 503530020,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "바인딩:맹공",
+     "skill": "바인딩",
+     "cls": "체인소드",
+     "item_id": 503530107,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "게일 커터:맹공Ⅱ",
+     "skill": "게일 커터",
+     "cls": "이도류",
+     "item_id": 503530023,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "브레이킹 아머:돌파",
+     "skill": "브레이킹 아머",
+     "cls": "이도류",
+     "item_id": 503530108,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소닉 러시:맹공",
+     "skill": "소닉 러시",
+     "cls": "이도류",
+     "item_id": 503530027,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "파워 크러쉬:맹공Ⅲ",
+     "skill": "파워 크러쉬",
+     "cls": "창",
+     "item_id": 503530030,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "자이언트 스톰프:맹공",
+     "skill": "자이언트 스톰프",
+     "cls": "창",
+     "item_id": 503530110,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "인피니티 스트라이크:맹공Ⅱ",
+     "skill": "인피니티 스트라이크",
+     "cls": "창",
+     "item_id": 503530033,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "모탈 블로우:맹공",
+     "skill": "모탈 블로우",
+     "cls": "단검",
+     "item_id": 503530036,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "포커스 데스:맹공Ⅲ",
+     "skill": "포커스 데스",
+     "cls": "단검",
+     "item_id": 503530111,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "하이드:보호",
+     "skill": "하이드",
+     "cls": "단검",
+     "item_id": 503530039,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "리썰 샷:맹공Ⅱ",
+     "skill": "리썰 샷",
+     "cls": "활",
+     "item_id": 503530043,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "멀티 샷:맹공",
+     "skill": "멀티 샷",
+     "cls": "활",
+     "item_id": 503530048,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "엘리미네이션:맹공",
+     "skill": "엘리미네이션",
+     "cls": "활",
+     "item_id": 503530113,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "볼트 샷:맹공Ⅱ",
+     "skill": "볼트 샷",
+     "cls": "석궁",
+     "item_id": 503530050,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "인비저블 헌터:맹공Ⅱ",
+     "skill": "인비저블 헌터",
+     "cls": "석궁",
+     "item_id": 503530053,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "페럴라이즈:맹공",
+     "skill": "페럴라이즈",
+     "cls": "석궁",
+     "item_id": 503530114,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "홀리 포커스:맹공Ⅱ",
+     "skill": "홀리 포커스",
+     "cls": "오브",
+     "item_id": 503530059,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "디바인 볼트:맹공",
+     "skill": "디바인 볼트",
+     "cls": "오브",
+     "item_id": null,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": false
+    },
+    {
+     "card": "페인 오브 카르마:맹공",
+     "skill": "페인 오브 카르마",
+     "cls": "오브",
+     "item_id": 503530115,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "블리자드 스톰:맹공Ⅱ",
+     "skill": "블리자드 스톰",
+     "cls": "지팡이",
+     "item_id": 503530067,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "세이지 실드:맹공",
+     "skill": "세이지 실드",
+     "cls": "지팡이",
+     "item_id": 503530116,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "카오스:맹공",
+     "skill": "카오스",
+     "cls": "지팡이",
+     "item_id": 503530069,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소드 플러리:맹공Ⅱ",
+     "skill": "소드 플러리",
+     "cls": "레이피어",
+     "item_id": 503530112,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "슈팅 스타 Ⅰ:맹공",
+     "skill": "슈팅 스타 Ⅰ",
+     "cls": "레이피어",
+     "item_id": 503530074,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "페더 폴:맹공Ⅱ",
+     "skill": "페더 폴",
+     "cls": "레이피어",
+     "item_id": 503530075,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "캐논 볼:맹공Ⅲ",
+     "skill": "캐논 볼",
+     "cls": "매직캐논",
+     "item_id": 503530078,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "블래스트 밤 Ⅰ:맹공Ⅱ",
+     "skill": "블래스트 밤 Ⅰ",
+     "cls": "매직캐논",
+     "item_id": 503530080,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "바이퍼:맹공",
+     "skill": "바이퍼",
+     "cls": "매직캐논",
+     "item_id": 503530117,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "훨 윈드:맹공Ⅱ",
+     "skill": "훨 윈드",
+     "cls": "쌍도끼",
+     "item_id": 503530087,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "울프 테이머:맹공Ⅱ",
+     "skill": "울프 테이머",
+     "cls": "쌍도끼",
+     "item_id": 503530089,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "리프:맹공",
+     "skill": "리프",
+     "cls": "쌍도끼",
+     "item_id": 503530109,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "에누마 엘리쉬 Ⅰ:맹공Ⅱ",
+     "skill": "에누마 엘리쉬 Ⅰ",
+     "cls": "소울 브레이커",
+     "item_id": 503530173,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소울 위스퍼:맹공Ⅱ",
+     "skill": "소울 위스퍼",
+     "cls": "소울 브레이커",
+     "item_id": 503530175,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "오버웰밍:맹공",
+     "skill": "오버웰밍",
+     "cls": "소울 브레이커",
+     "item_id": 503530178,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "그라운드 스매시:맹공Ⅱ",
+     "skill": "그라운드 스매시",
+     "cls": "디스트로이어",
+     "item_id": 503530187,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "바디 오브 스틸:맹공",
+     "skill": "바디 오브 스틸",
+     "cls": "디스트로이어",
+     "item_id": 503530190,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "버닝 임팩트:맹공Ⅱ",
+     "skill": "버닝 임팩트",
+     "cls": "디스트로이어",
+     "item_id": 503530191,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    }
+   ],
+   "3": [
+    {
+     "card": "어택 오라:맹공Ⅲ",
+     "skill": "어택 오라",
+     "cls": "한손검",
+     "item_id": 503530118,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "헤이트:맹공Ⅱ",
+     "skill": "헤이트",
+     "cls": "한손검",
+     "item_id": 503530003,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "터치 오브 라이프:맹공Ⅱ",
+     "skill": "터치 오브 라이프",
+     "cls": "한손검",
+     "item_id": 503530131,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "벤전스:맹공",
+     "skill": "벤전스",
+     "cls": "한손검",
+     "item_id": 503530005,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스핀 소드:보호Ⅱ",
+     "skill": "스핀 소드",
+     "cls": "대검",
+     "item_id": 503530119,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "가디언 실드:맹공Ⅱ",
+     "skill": "가디언 실드",
+     "cls": "대검",
+     "item_id": 503530010,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "가디언 실드:보호",
+     "skill": "가디언 실드",
+     "cls": "대검",
+     "item_id": 503530132,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "크레센도 바이탈리티:맹공Ⅱ",
+     "skill": "크레센도 바이탈리티",
+     "cls": "대검",
+     "item_id": 503530012,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "체인 스타:맹공",
+     "skill": "체인 스타",
+     "cls": "체인소드",
+     "item_id": 503530017,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "릴리즈:맹공Ⅱ",
+     "skill": "릴리즈",
+     "cls": "체인소드",
+     "item_id": 503530120,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "레너베이션:맹공",
+     "skill": "레너베이션",
+     "cls": "체인소드",
+     "item_id": 503530019,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "뱀파이어릭 실드:보호",
+     "skill": "뱀파이어릭 실드",
+     "cls": "체인소드",
+     "item_id": 503530133,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "댄스 오브 워리어:맹공",
+     "skill": "댄스 오브 워리어",
+     "cls": "이도류",
+     "item_id": 503530121,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소닉 블래스터:맹공",
+     "skill": "소닉 블래스터",
+     "cls": "이도류",
+     "item_id": 503530025,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "페일 슬래셔:맹공Ⅱ",
+     "skill": "페일 슬래셔",
+     "cls": "이도류",
+     "item_id": 503520056,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "피닉스:보호",
+     "skill": "피닉스",
+     "cls": "이도류",
+     "item_id": 503530134,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "브레이브 하트:맹공Ⅱ",
+     "skill": "브레이브 하트",
+     "cls": "창",
+     "item_id": 503530031,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "패리 스탠스:맹공Ⅱ",
+     "skill": "패리 스탠스",
+     "cls": "창",
+     "item_id": 503530123,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "언터쳐블 포스:맹공",
+     "skill": "언터쳐블 포스",
+     "cls": "창",
+     "item_id": 503530034,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "언터쳐블 포스:보호",
+     "skill": "언터쳐블 포스",
+     "cls": "창",
+     "item_id": 503530136,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "모탈 블로우:돌파",
+     "skill": "모탈 블로우",
+     "cls": "단검",
+     "item_id": 503530137,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "비전 오브 어쌔신:맹공Ⅱ",
+     "skill": "비전 오브 어쌔신",
+     "cls": "단검",
+     "item_id": 503530124,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "포이즈닝 봄:맹공",
+     "skill": "포이즈닝 봄",
+     "cls": "단검",
+     "item_id": 503530040,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "쉐도우 스텝:맹공",
+     "skill": "쉐도우 스텝",
+     "cls": "단검",
+     "item_id": 503530041,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "파워 샷:맹공",
+     "skill": "파워 샷",
+     "cls": "활",
+     "item_id": 503530044,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스탠스 오브 스나이퍼:맹공Ⅱ",
+     "skill": "스탠스 오브 스나이퍼",
+     "cls": "활",
+     "item_id": 503530046,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "엘리미네이션:돌파",
+     "skill": "엘리미네이션",
+     "cls": "활",
+     "item_id": 503530126,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "에너지 실드:보호",
+     "skill": "에너지 실드",
+     "cls": "활",
+     "item_id": 503530139,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "볼트 샷:약화",
+     "skill": "볼트 샷",
+     "cls": "석궁",
+     "item_id": 503530127,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페일 샷:약화Ⅱ",
+     "skill": "임페일 샷",
+     "cls": "석궁",
+     "item_id": 503530052,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "뱀피릭 마인드:맹공",
+     "skill": "뱀피릭 마인드",
+     "cls": "석궁",
+     "item_id": 503530140,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "헤로익 체인지:맹공Ⅱ",
+     "skill": "헤로익 체인지",
+     "cls": "석궁",
+     "item_id": 503530055,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "마이트 오브 헤븐:맹공",
+     "skill": "마이트 오브 헤븐",
+     "cls": "오브",
+     "item_id": 503530141,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "그룹 힐:치유Ⅱ",
+     "skill": "그룹 힐",
+     "cls": "오브",
+     "item_id": 503530128,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "아케인 실드:치유",
+     "skill": "아케인 실드",
+     "cls": "오브",
+     "item_id": 503530060,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임프로브드 오브:맹공Ⅱ",
+     "skill": "임프로브드 오브",
+     "cls": "오브",
+     "item_id": 503530062,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "윈드 스트라이크:맹공",
+     "skill": "윈드 스트라이크",
+     "cls": "지팡이",
+     "item_id": 503530065,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "캔슬:돌파",
+     "skill": "캔슬",
+     "cls": "지팡이",
+     "item_id": 503530142,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "리스토어 캐스팅 Ⅰ:맹공",
+     "skill": "리스토어 캐스팅 Ⅰ",
+     "cls": "지팡이",
+     "item_id": 503530129,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "미티어:맹공",
+     "skill": "미티어",
+     "cls": "지팡이",
+     "item_id": 503530068,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스팅 Ⅰ:맹공Ⅲ",
+     "skill": "스팅 Ⅰ",
+     "cls": "레이피어",
+     "item_id": 503530071,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "페네트레이트:돌파Ⅱ",
+     "skill": "페네트레이트",
+     "cls": "레이피어",
+     "item_id": 503530073,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "레이피어니즘:맹공",
+     "skill": "레이피어니즘",
+     "cls": "레이피어",
+     "item_id": 503530125,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "레이피어니즘:보호",
+     "skill": "레이피어니즘",
+     "cls": "레이피어",
+     "item_id": 503530138,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "바이퍼:약화Ⅱ",
+     "skill": "바이퍼",
+     "cls": "매직캐논",
+     "item_id": 503530143,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "캐논 익스펜션:맹공",
+     "skill": "캐논 익스펜션",
+     "cls": "매직캐논",
+     "item_id": 503530081,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "배리어 샷:맹공",
+     "skill": "배리어 샷",
+     "cls": "매직캐논",
+     "item_id": 503530130,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "차지 배리어:맹공",
+     "skill": "차지 배리어",
+     "cls": "매직캐논",
+     "item_id": 503530083,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스윙:맹공Ⅱ",
+     "skill": "스윙",
+     "cls": "쌍도끼",
+     "item_id": 503530085,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스로잉 액스:맹공Ⅱ",
+     "skill": "스로잉 액스",
+     "cls": "쌍도끼",
+     "item_id": 503530088,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "바이거:맹공",
+     "skill": "바이거",
+     "cls": "쌍도끼",
+     "item_id": 503530122,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "아이시 쉘:보호",
+     "skill": "아이시 쉘",
+     "cls": "쌍도끼",
+     "item_id": 503530135,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소울 스윕:맹공Ⅱ",
+     "skill": "소울 스윕",
+     "cls": "소울 브레이커",
+     "item_id": 503530174,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "오버웰밍:치유Ⅱ",
+     "skill": "오버웰밍",
+     "cls": "소울 브레이커",
+     "item_id": 503530180,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "브레이크 다운:돌파",
+     "skill": "브레이크 다운",
+     "cls": "소울 브레이커",
+     "item_id": 503530171,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소울 웨이브:맹공",
+     "skill": "소울 웨이브",
+     "cls": "소울 브레이커",
+     "item_id": 503530179,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "파워 피스트:맹공Ⅱ",
+     "skill": "파워 피스트",
+     "cls": "디스트로이어",
+     "item_id": 503530183,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "브레이브 코트:보호Ⅲ",
+     "skill": "브레이브 코트",
+     "cls": "디스트로이어",
+     "item_id": 503530188,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "바디 오브 스틸:보호",
+     "skill": "바디 오브 스틸",
+     "cls": "디스트로이어",
+     "item_id": 503530189,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "퓨리 버스트:맹공",
+     "skill": "퓨리 버스트",
+     "cls": "디스트로이어",
+     "item_id": 503530193,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    }
+   ],
+   "4": [
+    {
+     "card": "뱅가드:보호Ⅱ",
+     "skill": "뱅가드",
+     "cls": "한손검",
+     "item_id": 503530001,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "윌 오브 아이언:보호Ⅱ",
+     "skill": "윌 오브 아이언",
+     "cls": "한손검",
+     "item_id": 503530157,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "헤이트:약화",
+     "skill": "헤이트",
+     "cls": "한손검",
+     "item_id": 503530144,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "라스트 스탠드:보호",
+     "skill": "라스트 스탠드",
+     "cls": "한손검",
+     "item_id": 503530006,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 소드 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 소드 마스터리 Ⅰ",
+     "cls": "한손검",
+     "item_id": 503530007,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "부스트 무브먼트:보호Ⅱ",
+     "skill": "부스트 무브먼트",
+     "cls": "대검",
+     "item_id": 503530008,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "헬 파이어:약화",
+     "skill": "헬 파이어",
+     "cls": "대검",
+     "item_id": 503530145,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "드레인:치유",
+     "skill": "드레인",
+     "cls": "대검",
+     "item_id": 503530013,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "제노사이드:보호",
+     "skill": "제노사이드",
+     "cls": "대검",
+     "item_id": 503530158,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 그레이트소드 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 그레이트소드 마스터리 Ⅰ",
+     "cls": "대검",
+     "item_id": 503530014,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "체인 부스트:보호Ⅱ",
+     "skill": "체인 부스트",
+     "cls": "체인소드",
+     "item_id": 503530015,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "체인 스타:약화Ⅱ",
+     "skill": "체인 스타",
+     "cls": "체인소드",
+     "item_id": 503530146,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "릴리즈:치유Ⅱ",
+     "skill": "릴리즈",
+     "cls": "체인소드",
+     "item_id": 503530018,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "체인 체이싱:보호",
+     "skill": "체인 체이싱",
+     "cls": "체인소드",
+     "item_id": 503530159,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 체인소드 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 체인소드 마스터리 Ⅰ",
+     "cls": "체인소드",
+     "item_id": 503530021,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소닉 무브:보호Ⅱ",
+     "skill": "소닉 무브",
+     "cls": "이도류",
+     "item_id": 503530022,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "더블 스트라이크:약화Ⅱ",
+     "skill": "더블 스트라이크",
+     "cls": "이도류",
+     "item_id": 503530024,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "댄스 오브 워리어:보호",
+     "skill": "댄스 오브 워리어",
+     "cls": "이도류",
+     "item_id": 503530147,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "송 오브 헌터:맹공Ⅲ",
+     "skill": "송 오브 헌터",
+     "cls": "이도류",
+     "item_id": 503530160,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 듀얼 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 듀얼 마스터리 Ⅰ",
+     "cls": "이도류",
+     "item_id": 503530028,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스릴 파이트:보호Ⅱ",
+     "skill": "스릴 파이트",
+     "cls": "창",
+     "item_id": 503530029,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "브레이브 하트:보호Ⅲ",
+     "skill": "브레이브 하트",
+     "cls": "창",
+     "item_id": 503530149,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "패리 스탠스:보호Ⅱ",
+     "skill": "패리 스탠스",
+     "cls": "창",
+     "item_id": 503530162,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "자이언트 스톰프:보호Ⅱ",
+     "skill": "자이언트 스톰프",
+     "cls": "창",
+     "item_id": 503530032,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 폴암 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 폴암 마스터리 Ⅰ",
+     "cls": "창",
+     "item_id": 503530035,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "퀵 스텝:보호Ⅱ",
+     "skill": "퀵 스텝",
+     "cls": "단검",
+     "item_id": 503530037,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "윈드 워크:보호Ⅲ",
+     "skill": "윈드 워크",
+     "cls": "단검",
+     "item_id": 503530150,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "쉐도우 블레이드:맹공Ⅱ",
+     "skill": "쉐도우 블레이드",
+     "cls": "단검",
+     "item_id": 503530038,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "쉐도우 스텝:보호",
+     "skill": "쉐도우 스텝",
+     "cls": "단검",
+     "item_id": 503530163,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 대거 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 대거 마스터리 Ⅰ",
+     "cls": "단검",
+     "item_id": 503530042,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "래피드 파이어:보호Ⅱ",
+     "skill": "래피드 파이어",
+     "cls": "활",
+     "item_id": 503530045,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스탠스 오브 스카우터:맹공",
+     "skill": "스탠스 오브 스카우터",
+     "cls": "활",
+     "item_id": 503530152,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "마나 리게인:치유Ⅱ",
+     "skill": "마나 리게인",
+     "cls": "활",
+     "item_id": 503530047,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "멀티 샷:치유Ⅱ",
+     "skill": "멀티 샷",
+     "cls": "활",
+     "item_id": 503530165,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 보우 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 보우 마스터리 Ⅰ",
+     "cls": "활",
+     "item_id": 503530049,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "퀵 파이어:보호Ⅱ",
+     "skill": "퀵 파이어",
+     "cls": "석궁",
+     "item_id": 503530051,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "인비저블 헌터:보호Ⅱ",
+     "skill": "인비저블 헌터",
+     "cls": "석궁",
+     "item_id": 503530153,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "뱀피릭 마인드:치유Ⅱ",
+     "skill": "뱀피릭 마인드",
+     "cls": "석궁",
+     "item_id": 503530054,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "프록시마:맹공",
+     "skill": "프록시마",
+     "cls": "석궁",
+     "item_id": 503530166,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 크로스보우 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 크로스보우 마스터리 Ⅰ",
+     "cls": "석궁",
+     "item_id": 503530056,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "힐:치유Ⅱ",
+     "skill": "힐",
+     "cls": "오브",
+     "item_id": 503530057,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "패스트 무브:보호Ⅱ",
+     "skill": "패스트 무브",
+     "cls": "오브",
+     "item_id": 503530058,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "홀리 포커스:치유",
+     "skill": "홀리 포커스",
+     "cls": "오브",
+     "item_id": 503530167,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "아케인 실드:맹공",
+     "skill": "아케인 실드",
+     "cls": "오브",
+     "item_id": 503530154,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 오브 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 오브 마스터리 Ⅰ",
+     "cls": "오브",
+     "item_id": 503530063,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "매지션즈 무브먼트:보호Ⅱ",
+     "skill": "매지션즈 무브먼트",
+     "cls": "지팡이",
+     "item_id": 503530064,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "다크니스:약화Ⅱ",
+     "skill": "다크니스",
+     "cls": "지팡이",
+     "item_id": 503530066,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "프로즌 크리스탈:맹공",
+     "skill": "프로즌 크리스탈",
+     "cls": "지팡이",
+     "item_id": 503530155,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "세이지 실드:보호Ⅱ",
+     "skill": "세이지 실드",
+     "cls": "지팡이",
+     "item_id": 503530168,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 스태프 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 스태프 마스터리 Ⅰ",
+     "cls": "지팡이",
+     "item_id": 503530070,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "스팅 Ⅰ:약화",
+     "skill": "스팅 Ⅰ",
+     "cls": "레이피어",
+     "item_id": 503530164,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "로어 바디 트레이닝:보호Ⅱ",
+     "skill": "로어 바디 트레이닝",
+     "cls": "레이피어",
+     "item_id": 503530072,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "라이트 스텝:보호Ⅲ",
+     "skill": "라이트 스텝",
+     "cls": "레이피어",
+     "item_id": 503530151,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "블링크:보호",
+     "skill": "블링크",
+     "cls": "레이피어",
+     "item_id": 503530076,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 레이피어 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 레이피어 마스터리 Ⅰ",
+     "cls": "레이피어",
+     "item_id": 503530077,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "인플레임 캐논:보호Ⅱ",
+     "skill": "인플레임 캐논",
+     "cls": "매직캐논",
+     "item_id": 503530079,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "캐논 익스펜션:보호",
+     "skill": "캐논 익스펜션",
+     "cls": "매직캐논",
+     "item_id": 503530169,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "배리어 샷:보호Ⅱ",
+     "skill": "배리어 샷",
+     "cls": "매직캐논",
+     "item_id": 503530082,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "리차지 샷:보호",
+     "skill": "리차지 샷",
+     "cls": "매직캐논",
+     "item_id": 503530156,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 캐논 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 캐논 마스터리 Ⅰ",
+     "cls": "매직캐논",
+     "item_id": 503530084,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "애니멀 인스팅트:보호Ⅱ",
+     "skill": "애니멀 인스팅트",
+     "cls": "쌍도끼",
+     "item_id": 503530086,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "래쓰:치유Ⅱ",
+     "skill": "래쓰",
+     "cls": "쌍도끼",
+     "item_id": 503530090,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 액스 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 액스 마스터리 Ⅰ",
+     "cls": "쌍도끼",
+     "item_id": 503530091,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "렉클리스 에너지:보호",
+     "skill": "렉클리스 에너지",
+     "cls": "쌍도끼",
+     "item_id": 503530148,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "리프:보호",
+     "skill": "리프",
+     "cls": "쌍도끼",
+     "item_id": 503530161,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "윙 부츠:보호Ⅱ",
+     "skill": "윙 부츠",
+     "cls": "소울 브레이커",
+     "item_id": 503530172,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소울 위스퍼:보호Ⅱ",
+     "skill": "소울 위스퍼",
+     "cls": "소울 브레이커",
+     "item_id": 503530181,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "소울 메모리:맹공Ⅲ",
+     "skill": "소울 메모리",
+     "cls": "소울 브레이커",
+     "item_id": null,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": false
+    },
+    {
+     "card": "소울 임팩트:약화",
+     "skill": "소울 임팩트",
+     "cls": "소울 브레이커",
+     "item_id": 503530170,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 소울 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 소울 마스터리 Ⅰ",
+     "cls": "소울 브레이커",
+     "item_id": 503530176,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "와일드 리듬:보호Ⅱ",
+     "skill": "와일드 리듬",
+     "cls": "디스트로이어",
+     "item_id": 503530184,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "포커스 마인드:보호",
+     "skill": "포커스 마인드",
+     "cls": "디스트로이어",
+     "item_id": 503530185,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "타운트:약화",
+     "skill": "타운트",
+     "cls": "디스트로이어",
+     "item_id": 503530186,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "오키쉬 스피릿:보호Ⅱ",
+     "skill": "오키쉬 스피릿",
+     "cls": "디스트로이어",
+     "item_id": 503530192,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    },
+    {
+     "card": "임페리얼 피스트 마스터리 Ⅰ:맹공",
+     "skill": "임페리얼 피스트 마스터리 Ⅰ",
+     "cls": "디스트로이어",
+     "item_id": 503530195,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ArtifactCard_04.png",
+     "listed": true
+    }
+   ]
+  }
+ }
+}
