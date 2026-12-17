@@ -4,6 +4,7 @@
 // - 신화 그룹 5~7(어쏘리티·디그니티·올마이티)은 공통 스킬이라 뺀다. 줄 아래 '공지 그룹 N' 표시는 하지 않는다.
 // 실행: node tools/render-skill-tier-post.js (API 키 필요 없음)
 const fs = require("fs");
+const pick = require("./tier-picker");
 const path = require("path");
 
 const data = require("../data/skill-tiers.json");
@@ -33,8 +34,8 @@ function table(grade) {
     const head = `<div class="wt-tier ${g}"><b>${label}</b>${note ? `<small>${note}</small>` : ""}</div>`;
     const tds = cells
       .map(
-        (list) =>
-          `<div class="wt-cell">${list
+        (list, ci) =>
+          `<div class="wt-cell ac${ci}">${list
             .map(
               (s) =>
                 `<span class="wt-item ${g}" title="${esc(s.book || s.name)}"><img src="${esc(s.image)}" alt="${esc(s.book || s.name)}" loading="lazy" width="40" height="40"><em>${esc(short(s.name))}</em></span>`
@@ -44,7 +45,7 @@ function table(grade) {
       .join("");
     return `<div class="wt-row">${head}${tds}</div>`;
   });
-  const headRow = `<div class="wt-row wt-headrow"><div class="wt-tier"></div>${COLS.map((c) => `<div class="wt-cell wt-col">${c}</div>`).join("")}</div>`;
+  const headRow = `<div class="wt-row wt-headrow"><div class="wt-tier"></div>${COLS.map((c, ci) => `<div class="wt-cell wt-col ac${ci}">${c}</div>`).join("")}</div>`;
   return `<div class="wt-scroll"><div class="wt wt-skill">${headRow}${rows.join("")}</div></div>`;
 }
 
@@ -64,20 +65,10 @@ summary: 리니지2M 공식 공지(프리 클래스 체인지 교체 가능 스�
 > **보는 법**
 > - 등급마다 **맨 위 줄이 가장 좋은 스킬**입니다.
 > - 신화는 4차 신화부터 1차 신화까지, 전설은 10전설부터 1~3전설까지 게임에서 부르는 이름으로 적었습니다. 영웅은 1티어부터 6티어까지입니다.
-> - 가로 줄 하나가 같은 급이고, 세로 칸은 무기 계열입니다. 표가 넓으니 옆으로 밀어서 보세요.
+> - 아래 **내 직업 스킬 보기**에서 계열을 고르면 그 계열 스킬만 크게 보입니다. '전체 표'는 15계열을 한 표에 펼칩니다(가로 줄 하나가 같은 급).
 > - 아이콘은 스킬북 그림이라 같은 계열·등급이면 모양이 같습니다. 스킬은 아래 이름으로 구분하세요.
 
-## 신화 스킬
-
-${tMyth}
-
-## 전설 스킬
-
-${tLeg}
-
-## 영웅 스킬
-
-${tHero}
+<div class="ap">${pick("내 직업 스킬 보기", COLS, "스킬")}<div class="ap-body"><h2>신화 스킬</h2>${tMyth}<h2>전설 스킬</h2>${tLeg}<h2>영웅 스킬</h2>${tHero}</div></div>
 
 ## 티어 구분 기준
 

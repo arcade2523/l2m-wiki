@@ -542,3 +542,4 @@ body.nt-lock{overflow:hidden}
 .mx-prose .ap:has(.ap-one:checked) .wt-art .wt-item em i{font-size:12.5px}
 @media (max-width:640px){.ap:has(.ap-one:checked) .wt-row{grid-template-columns:84px 1fr}.ap:has(.ap-one:checked) .wt-item{width:92px}.ap:has(.ap-one:checked) .wt-cell{gap:10px;padding:10px}}
 @media (max-width:640px){.ap:has(.ap-one:checked) .wt-tier b{font-size:13px;white-space:nowrap}.ap:has(.ap-one:checked) .wt-tier{padding:8px}}
+.mx-prose .ap:has(.ap-one:checked) .wt-item img{width:56px;height:56px}

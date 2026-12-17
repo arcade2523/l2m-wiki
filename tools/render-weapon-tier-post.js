@@ -2,6 +2,7 @@
 // 표는 맨 위가 가장 높은 티어, 맨 아래가 가장 낮은 티어(아래에서 위로 올라가며 읽는다).
 // 실행: node tools/render-weapon-tier-post.js (API 키 필요 없음)
 const fs = require("fs");
+const pick = require("./tier-picker");
 const path = require("path");
 
 const data = require("../data/weapon-tiers.json");
@@ -30,8 +31,8 @@ const rows = data.tiers.map((items, i) => {
   const label = items[0].name.split(" ")[0] === "다이너스티" ? "다이너스티" : "";
   const head = `<div class="wt-tier ${gcls}"><b>${grade} ${tierNo}티어</b>${label ? `<small>${label}</small>` : ""}</div>`;
   const tds = cells
-    .map((list) =>
-      `<div class="wt-cell">${list
+    .map((list, ci) =>
+      `<div class="wt-cell ac${ci}">${list
         .map((it) =>
           it.image
             ? `<span class="wt-item ${gcls}" title="${esc(it.name)}"><img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy" width="48" height="48"><em>${esc(it.name)}</em></span>`
@@ -43,8 +44,8 @@ const rows = data.tiers.map((items, i) => {
   return `<div class="wt-row">${head}${tds}</div>`;
 });
 
-const headRow = `<div class="wt-row wt-headrow"><div class="wt-tier"></div>${COLS.map((c) => `<div class="wt-cell wt-col">${c}</div>`).join("")}</div>`;
-const table = `<div class="wt-scroll"><div class="wt">${headRow}${rows.join("")}</div></div>`;
+const headRow = `<div class="wt-row wt-headrow"><div class="wt-tier"></div>${COLS.map((c, ci) => `<div class="wt-cell wt-col ac${ci}">${c}</div>`).join("")}</div>`;
+const table = `<div class="ap">${pick("내 직업 무기 보기", COLS, "무기")}<div class="ap-body"><div class="wt-scroll"><div class="wt">${headRow}${rows.join("")}</div></div></div></div>`;
 
 const md = `---
 title: 리니지2M 무기 티어표 — 전설·영웅 15계열 무기, 공식 클래스 체인지 기준
@@ -58,7 +59,7 @@ summary: 리니지2M 공식 공지(프리 클래스 체인지 상호 교체 장�
 > **보는 법**
 > - 티어는 등급마다 따로 셉니다. **1티어가 그 등급에서 가장 좋은 무기**입니다. 전설은 1~${counts["전설"]}티어, 영웅은 1~${counts["영웅"]}티어입니다.
 > - 표는 위쪽일수록 좋은 무기입니다. 맨 위가 전설 1티어, 맨 아래가 영웅 ${counts["영웅"]}티어입니다.
-> - 가로 줄 하나가 한 티어이고, 세로 칸은 무기 계열입니다. 표가 넓으니 옆으로 밀어서 보세요.
+> - 아래 **내 직업 무기 보기**에서 계열을 고르면 그 계열 무기만 티어별로 크게 보입니다. '전체 표'는 15계열을 한 표에 펼칩니다(가로 줄 하나가 한 티어).
 > - 한 칸에 무기가 두 개면 그 계열은 같은 티어 무기가 두 종류라는 뜻입니다.
 > - 이름 색은 등급입니다. 보라색은 전설, 빨간색은 영웅입니다.
 
