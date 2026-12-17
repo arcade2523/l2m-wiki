@@ -17,20 +17,20 @@ const short = (n) => n.replace(/\s*\((한손검|이도류|단검|활|지팡이|�
 const ROWS = {
   신화: [[1, "4차 신화"], [2, "3차 신화"], [3, "2차 신화"], [4, "1차 신화"]],
   전설: [[1, "10전설"], [2, "9전설"], [3, "8전설"], [4, "6~7전설"], [5, "5전설"], [6, "4전설"], [7, "1~3전설"]],
-  영웅: [[1, "영웅 1티어"], [2, "영웅 2티어"], [3, "영웅 3티어"], [4, "영웅 4티어"], [5, "영웅 5티어"], [6, "영웅 6티어"]],
+  영웅: [[1, "영웅 1티어", "9영스"], [2, "영웅 2티어"], [3, "영웅 3티어"], [4, "영웅 4티어"], [5, "영웅 5티어"], [6, "영웅 6티어"]],
 };
 const counts = {};
 function table(grade) {
   const groups = data.groups[grade];
   counts[grade] = ROWS[grade].length;
   const g = GCLS[grade];
-  const rows = ROWS[grade].map(([num, label]) => {
+  const rows = ROWS[grade].map(([num, label, note]) => {
     const cells = COLS.map(() => []);
     for (const s of groups[num]) {
       const c = COLS.indexOf(s.cls);
       if (c >= 0) cells[c].push(s);
     }
-    const head = `<div class="wt-tier ${g}"><b>${label}</b></div>`;
+    const head = `<div class="wt-tier ${g}"><b>${label}</b>${note ? `<small>${note}</small>` : ""}</div>`;
     const tds = cells
       .map(
         (list) =>
