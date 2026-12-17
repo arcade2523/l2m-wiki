@@ -1,0 +1,28 @@
+{
+  "_설명": "주간 시세를 기록할 아이템 목록. keyword는 거래소 아이템 이름(정확히), enchant는 기록할 강화 수치 목록(비우면 검색에 나온 수치 전부 — 장비는 꼭 지정). group은 페이지에서 묶어 보여줄 분류. 후보 확인: node tools/fetch-prices.js --probe \"검색어\"",
+  "items": [
+    { "group": "강화 주문서", "keyword": "축복받은 무기 강화 주문서", "enchant": [] },
+    { "group": "강화 주문서", "keyword": "축복받은 방어구 강화 주문서", "enchant": [] },
+    { "group": "강화 주문서", "keyword": "축복받은 장신구 강화 주문서", "enchant": [] },
+    { "group": "강화 주문서", "keyword": "유물 강화 주문서", "enchant": [] },
+    { "group": "강화 주문서", "keyword": "축복받은 유물 강화 주문서", "enchant": [] },
+    { "group": "강화 주문서", "keyword": "무기 강화 주문서", "enchant": [] },
+    { "group": "강화 주문서", "keyword": "방어구 강화 주문서", "enchant": [] },
+    { "group": "강화 주문서", "keyword": "장신구 강화 주문서", "enchant": [] },
+
+    { "group": "제작 아크스톤", "keyword": "제작 아크스톤 (영웅)", "enchant": [] },
+    { "group": "제작 아크스톤", "keyword": "장비 제작 아크스톤 (영웅)", "enchant": [] },
+    { "group": "제작 아크스톤", "keyword": "스킬북 제작 아크스톤 (영웅)", "enchant": [] },
+    { "group": "제작 아크스톤", "keyword": "제작 아크스톤 (전설)", "enchant": [] },
+    { "group": "제작 아크스톤", "keyword": "장비 제작 아크스톤 (전설)", "enchant": [] },
+    { "group": "제작 아크스톤", "keyword": "제작 아크스톤 (신화)", "enchant": [] },
+
+    { "group": "신성 부여 주문서", "keyword": "상의 신성 부여 주문서 (에바의 수호)", "enchant": [] },
+    { "group": "신성 부여 주문서", "keyword": "상의 신성 부여 주문서 (그랑카인의 돌풍)", "enchant": [] },
+    { "group": "신성 부여 주문서", "keyword": "상의 신성 부여 주문서 (사이하의 은총)", "enchant": [] },
+    { "group": "신성 부여 주문서", "keyword": "하의 신성 부여 주문서 (마프르의 제왕)", "enchant": [] },
+    { "group": "신성 부여 주문서", "keyword": "상의 신성 부여 주문서 (에바의 가호)", "enchant": [] },
+
+    { "group": "장비", "keyword": "핸드 오브 카브리오", "enchant": [0] }
+  ]
+}

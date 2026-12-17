@@ -1,0 +1,313 @@
+{
+ "items": {
+  "500200002+0": {
+   "item_id": 500200002,
+   "name": "축복받은 무기 강화 주문서",
+   "enchant": 0,
+   "grade": 1,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_WP_BL_Enchant_Scroll_01.png",
+   "group": "강화 주문서"
+  },
+  "500200004+0": {
+   "item_id": 500200004,
+   "name": "축복받은 방어구 강화 주문서",
+   "enchant": 0,
+   "grade": 1,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_AR_BL_Enchant_Scroll_01.png",
+   "group": "강화 주문서"
+  },
+  "500200016+0": {
+   "item_id": 500200016,
+   "name": "축복받은 장신구 강화 주문서",
+   "enchant": 0,
+   "grade": 1,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ACC_BL_Enchant_Scroll_01.png",
+   "group": "강화 주문서"
+  },
+  "500200036+0": {
+   "item_id": 500200036,
+   "name": "유물 강화 주문서",
+   "enchant": 0,
+   "grade": 1,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_enchant_scroll_artifact.png",
+   "group": "강화 주문서"
+  },
+  "500200037+0": {
+   "item_id": 500200037,
+   "name": "축복받은 유물 강화 주문서",
+   "enchant": 0,
+   "grade": 1,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_enchant_scroll_artifact_bless.png",
+   "group": "강화 주문서"
+  },
+  "500200001+0": {
+   "item_id": 500200001,
+   "name": "무기 강화 주문서",
+   "enchant": 0,
+   "grade": 1,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_WP_Enchant_Scroll_01.png",
+   "group": "강화 주문서"
+  },
+  "500200003+0": {
+   "item_id": 500200003,
+   "name": "방어구 강화 주문서",
+   "enchant": 0,
+   "grade": 1,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_AR_Enchant_Scroll_01.png",
+   "group": "강화 주문서"
+  },
+  "500200015+0": {
+   "item_id": 500200015,
+   "name": "장신구 강화 주문서",
+   "enchant": 0,
+   "grade": 1,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_ACC_Enchant_Scroll_01.png",
+   "group": "강화 주문서"
+  },
+  "600713007+0": {
+   "item_id": 600713007,
+   "name": "제작 아크스톤 (영웅)",
+   "enchant": 0,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_misc_craft_prob_add_epic_01.png",
+   "group": "제작 아크스톤"
+  },
+  "600713008+0": {
+   "item_id": 600713008,
+   "name": "장비 제작 아크스톤 (영웅)",
+   "enchant": 0,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_misc_craft_prob_add_epic_02.png",
+   "group": "제작 아크스톤"
+  },
+  "600713009+0": {
+   "item_id": 600713009,
+   "name": "스킬북 제작 아크스톤 (영웅)",
+   "enchant": 0,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_misc_craft_prob_add_epic_03.png",
+   "group": "제작 아크스톤"
+  },
+  "600712007+0": {
+   "item_id": 600712007,
+   "name": "제작 아크스톤 (전설)",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_misc_craft_prob_add_legendary_01.png",
+   "group": "제작 아크스톤"
+  },
+  "600712008+0": {
+   "item_id": 600712008,
+   "name": "장비 제작 아크스톤 (전설)",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_misc_craft_prob_add_legendary_02.png",
+   "group": "제작 아크스톤"
+  },
+  "600711007+0": {
+   "item_id": 600711007,
+   "name": "제작 아크스톤 (신화)",
+   "enchant": 0,
+   "grade": 6,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_misc_craft_prob_add_mythic_01.png",
+   "group": "제작 아크스톤"
+  },
+  "503020009+0": {
+   "item_id": 503020009,
+   "name": "상의 신성 부여 주문서 (에바의 수호)",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Eva_Blessing_Scroll_05_ArmorType.png",
+   "group": "신성 부여 주문서"
+  },
+  "503020007+0": {
+   "item_id": 503020007,
+   "name": "상의 신성 부여 주문서 (그랑카인의 돌풍)",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_GranKain_Blessing_Scroll_05_type2.png",
+   "group": "신성 부여 주문서"
+  },
+  "503020010+0": {
+   "item_id": 503020010,
+   "name": "상의 신성 부여 주문서 (사이하의 은총)",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Sayha_Blessing_Scroll_05_ArmorType3.png",
+   "group": "신성 부여 주문서"
+  },
+  "503020011+0": {
+   "item_id": 503020011,
+   "name": "하의 신성 부여 주문서 (마프르의 제왕)",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Maphr_Blessing_Scroll_05_ArmorType2.png",
+   "group": "신성 부여 주문서"
+  },
+  "503030012+0": {
+   "item_id": 503030012,
+   "name": "상의 신성 부여 주문서 (에바의 가호)",
+   "enchant": 0,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Eva_Blessing_Scroll_04_ArmorType.png",
+   "group": "신성 부여 주문서"
+  },
+  "100630002+0": {
+   "item_id": 100630002,
+   "name": "핸드 오브 카브리오",
+   "enchant": 0,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_003.png",
+   "group": "장비"
+  }
+ },
+ "snapshots": [
+  {
+   "date": "2026-12-17",
+   "prices": {
+    "500200002+0": {
+     "now": 15,
+     "avg": 56.6227,
+     "min": 14,
+     "max": 250,
+     "listed": 22
+    },
+    "500200004+0": {
+     "now": 2,
+     "avg": 22.98,
+     "min": 1.9736,
+     "max": 68,
+     "listed": 22
+    },
+    "500200016+0": {
+     "now": 23,
+     "avg": 90.9545,
+     "min": 20,
+     "max": 395,
+     "listed": 22
+    },
+    "500200036+0": {
+     "now": 0.6756,
+     "avg": 0.8522,
+     "min": 0.4166,
+     "max": 2.5,
+     "listed": 22
+    },
+    "500200037+0": {
+     "now": 385,
+     "avg": 491.1363,
+     "min": 350,
+     "max": 900,
+     "listed": 22
+    },
+    "500200001+0": {
+     "now": 0.02,
+     "avg": 0.0538,
+     "min": 0.003,
+     "max": 0.2415,
+     "listed": 22
+    },
+    "500200003+0": {
+     "now": 0.0018,
+     "avg": 0.0035,
+     "min": 0.0013,
+     "max": 0.01,
+     "listed": 22
+    },
+    "500200015+0": {
+     "now": 0.0257,
+     "avg": 0.0586,
+     "min": 0.013,
+     "max": 0.22,
+     "listed": 22
+    },
+    "600713007+0": {
+     "now": 77.5,
+     "avg": 192.7232,
+     "min": 33.3333,
+     "max": 1424,
+     "listed": 18
+    },
+    "600713008+0": {
+     "now": 8.3333,
+     "avg": 249.6349,
+     "min": 9.5238,
+     "max": 3500,
+     "listed": 19
+    },
+    "600713009+0": {
+     "now": 25,
+     "avg": 78.6176,
+     "min": 6.6666,
+     "max": 433,
+     "listed": 19
+    },
+    "600712007+0": {
+     "now": 4400,
+     "avg": 5313.9117,
+     "min": 4000,
+     "max": 9000,
+     "listed": 15
+    },
+    "600712008+0": {
+     "now": 249,
+     "avg": 1131.5,
+     "min": 240,
+     "max": 5000,
+     "listed": 18
+    },
+    "600711007+0": {
+     "now": 9000,
+     "avg": 10013,
+     "min": 7500,
+     "max": 15001,
+     "listed": 18
+    },
+    "503020009+0": {
+     "now": 215,
+     "avg": 497.3461,
+     "min": 160,
+     "max": 2500,
+     "listed": 13
+    },
+    "503020007+0": {
+     "now": 499,
+     "avg": 765.8333,
+     "min": 555,
+     "max": 990,
+     "listed": 11
+    },
+    "503020010+0": {
+     "now": 650,
+     "avg": 672.6,
+     "min": 400,
+     "max": 1385,
+     "listed": 11
+    },
+    "503020011+0": {
+     "now": 940,
+     "avg": 772.25,
+     "min": 100,
+     "max": 1000,
+     "listed": 9
+    },
+    "503030012+0": {
+     "now": 20,
+     "avg": 213.4473,
+     "min": 16.6666,
+     "max": 3100,
+     "listed": 19
+    },
+    "100630002+0": {
+     "now": 100,
+     "avg": 202.0789,
+     "min": 100,
+     "max": 890,
+     "listed": 14
+    }
+   }
+  }
+ ],
+ "updated": "2026-12-17T02:43:35.083Z",
+ "source": "Powered by PLAYNC Developers"
+}
