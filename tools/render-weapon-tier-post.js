@@ -16,14 +16,14 @@ const rows = data.tiers.map((items, i) => {
   const tierNo = n - i; // 위가 높은 티어
   const cells = COLS.map(() => []);
   items.forEach((it, j) => {
-    // API 정보가 없는 무기(신탁의 아크엔젤)는 공지 순서 = 계열 순서로 배치
+    // API 정보가 없는 무기는 공지 순서 = 계열 순서로 배치
     const col = it.category ? COLS.indexOf(it.category) : j;
     cells[col >= 0 ? col : j].push(it);
   });
   const grades = [...new Set(items.map((x) => x.grade).filter(Boolean))];
   const grade = grades[0] || "";
   const gcls = grade === "전설" ? "g5" : grade === "영웅" ? "g4" : "g0";
-  const label = items[0].name.startsWith("신탁의") ? "신탁의 아크엔젤" : items[0].name.split(" ")[0] === "다이너스티" ? "다이너스티" : "";
+  const label = items[0].name.split(" ")[0] === "다이너스티" ? "다이너스티" : "";
   const head = `<div class="wt-tier ${gcls}"><b>${tierNo}티어</b><span>${grade || "등급 정보 없음"}</span>${label ? `<small>${label}</small>` : ""}</div>`;
   const tds = cells
     .map((list) =>
@@ -65,7 +65,7 @@ ${table}
 
 - 공지 원문: <${data.source.url}>
 - 공지에는 계열별 무기가 같은 줄에 묶여 있을 뿐, 줄마다 이름은 붙어 있지 않습니다. 1~${n}티어 번호는 보기 쉽게 이 글에서 붙였습니다.
-- **신탁의 아크엔젤** 무기는 거래소에 올라오지 않는 아이템이라 공식 API에 정보가 없습니다. 그래서 아이콘 없이 이름만 표시했습니다.
+- 공지의 **신탁의 아크엔젤** 무기 줄은 거래소에 올라오지 않는 아이템이라 공식 정보(아이콘·등급)를 받을 수 없어 이 표에서 뺐습니다.
 
 ## 같은 티어라도 옵션은 다릅니다
 
