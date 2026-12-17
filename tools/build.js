@@ -115,14 +115,16 @@ const NAV = [
 ];
 
 // ---------- layout ----------
-function page({ file, nav, title, desc, body, head = '', scripts = '', ld = null, image = '', type = 'website' }){
+// lowValue: pages AdSense flagged (copies of the Tistory blog, near-empty boards) — kept for visitors, but
+// noindex, out of sitemap/llms.txt, and no ad script. Analytics beacon stays (only head-noindex admin pages drop it).
+function page({ file, nav, title, desc, body, head = '', scripts = '', ld = null, image = '', type = 'website', lowValue = false }){
   const depth = file.split('/').length - 1;
   const R = depth ? '../'.repeat(depth) : './';
   const canon = SITE.url + file.replace(/(^|\/)index\.html$/, '$1');
   const fullTitle = title ? `${title} | ${SITE.name}` : SITE.name;
-  const noindex = head.includes('noindex');
+  const noindex = head.includes('noindex') || lowValue;
   if (!noindex) PAGES.push({ file, url: canon, title: title || SITE.name, desc: desc || SITE.desc });
-  const meta = `<link rel="canonical" href="${canon}">
+  const meta = `${lowValue ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="canonical" href="${canon}">
 ${file === 'index.html' ? '<meta name="naver-site-verification" content="aeb9a064d25ec2a1b400a1a6114ecb4e1065c50e">\n' : ''}<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:locale" content="ko_KR">
@@ -148,7 +150,7 @@ ${meta}<link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${R}assets/site.css?v=${BUILD}">
 <script>try{if(localStorage.getItem('l2mwiki-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-${head.includes('noindex') ? '' : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense}" crossorigin="anonymous"></script>
+${noindex ? '' : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense}" crossorigin="anonymous"></script>
 `}${head}</head>
 <body>
 <nav class="mx-rail" aria-label="바로가기">
@@ -183,7 +185,7 @@ ${body.replace(/\{\{ROOT\}\}/g, R)}
   </footer>
 </div>
 <script src="${R}assets/site.js?v=${BUILD}"></script>
-${noindex ? '' : `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${SITE.cfBeacon}"}'></script>\n`}${scripts.replace(/\{\{ROOT\}\}/g, R)}</body>
+${head.includes('noindex') ? '' : `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${SITE.cfBeacon}"}'></script>\n`}${scripts.replace(/\{\{ROOT\}\}/g, R)}</body>
 </html>`;
   const out = path.join(DIST, file);
   fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -311,8 +313,8 @@ function startPage(){
 }
 
 // A filterable list page (chips + search box + cards), used for 공략, 블로그 게시글 and 검색.
-function listPage({ file, nav, title, lead, list, emptyAll, withChips = true }){
-  page({ file, nav, title, desc: lead, body: `
+function listPage({ file, nav, title, lead, list, emptyAll, withChips = true, lowValue = false }){
+  page({ file, nav, title, desc: lead, lowValue, body: `
 <div class="mx-pagehead"><h1>${title}</h1><p>${lead}</p></div>
 <div class="mx-sec">
   <div class="mx-toolbar">
@@ -325,12 +327,12 @@ function listPage({ file, nav, title, lead, list, emptyAll, withChips = true }){
 }
 
 // One article page. `list` is the collection it belongs to (for previous / next and related links).
-function articlePages(list, { nav, crumb, indexHref, indexLabel, source }){
+function articlePages(list, { nav, crumb, indexHref, indexLabel, source, lowValue = false }){
   list.forEach((p, i) => {
     const newer = list[i - 1], older = list[i + 1];
     const related = list.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 8);
     const image = p.thumb && !p.external ? SITE.url + p.thumb : (p.external ? p.thumb : '');
-    page({ file: p.url, nav, title: p.clean, desc: p.desc, type: 'article', image,
+    page({ file: p.url, nav, title: p.clean, desc: p.desc, type: 'article', image, lowValue,
       ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.clean, description: p.desc, inLanguage: 'ko',
         ...(p.date ? { datePublished: p.date, dateModified: p.date } : {}), ...(image ? { image } : {}),
         author: { '@type': 'Person', name: '오락실', url: SITE.youtube }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
@@ -372,14 +374,14 @@ function guidesSection(){
 }
 
 function blogSection(){
-  listPage({ file: 'blog/index.html', nav: 'archive', title: '블로그 게시글', list: posts,
+  listPage({ file: 'blog/index.html', nav: 'archive', title: '블로그 게시글', list: posts, lowValue: true,
     lead: `티스토리 블로그에 올렸던 사냥터 정보, 스킬과 스탯 실험, 클래스 분석 글 ${posts.length}편을 주제별로 골라 볼 수 있습니다.` });
-  articlePages(posts, { nav: 'archive', crumb: '블로그 게시글', indexHref: 'blog/index.html', indexLabel: '블로그 게시글 전체 보기',
+  articlePages(posts, { nav: 'archive', crumb: '블로그 게시글', indexHref: 'blog/index.html', indexLabel: '블로그 게시글 전체 보기', lowValue: true,
     source: p => `<a href="${SITE.blog}${p.id}" target="_blank" rel="noopener">블로그 원문</a>` });
 }
 
 function searchPage(){
-  listPage({ file: 'search/index.html', nav: '', title: '글 검색', list: [...guides, ...posts], withChips: false,
+  listPage({ file: 'search/index.html', nav: '', title: '글 검색', list: [...guides, ...posts], withChips: false, lowValue: true,
     lead: '공략과 블로그 게시글을 한꺼번에 찾습니다.' });
 }
 
@@ -387,7 +389,7 @@ function videosPage(){
   const first = videos[0];
   // UULV… = YouTube's own live-streams-only playlist for the channel, newest first
   const lives = 'UULV' + json('data/videos.json').channelId.slice(2);
-  page({ file: 'videos/index.html', nav: 'videos', title: '영상', desc: `유튜브 ${channel} 채널의 최신 리니지2M 영상.`, body: `
+  page({ file: 'videos/index.html', nav: 'videos', title: '영상', lowValue: true, desc: `유튜브 ${channel} 채널의 최신 리니지2M 영상.`, body: `
 <div class="mx-pagehead">
   <h1>영상</h1>
   <p>유튜브 ${esc(channel)} 채널에 새 영상이 올라오면 이 목록에 자동으로 나타납니다.</p>
@@ -435,7 +437,7 @@ function boardPage(kind){
       <label class="wide">내용<textarea name="body" maxlength="1000" placeholder="자세히 적어 주실수록 반영하기 쉬워요"></textarea></label>` },
   }[kind];
   const [nTitle, nLines] = {"trade":["여기는 거래소 게시판입니다.",["리니지2M 장비와 아이템을 사고파는 글을 올리는 곳이에요. 서버와 가격을 적어 주시면 찾기 쉬워요.","사고 싶은 물건이 있으면 글 제목을 눌러 답글로 연락하세요. 거래는 게임 안에서 당사자끼리 직접 하고, 이 사이트는 거래를 보증하지 않아요.","현금 거래, 계정 거래, 사기가 의심되는 글은 예고 없이 지워요.","거래가 끝나면 글 비밀번호로 \"거래 완료\" 표시를 해 주세요."]],"clan":["여기는 혈맹 모집 게시판입니다.",["혈맹원을 모집하거나, 들어갈 혈맹을 찾는 글을 올리는 곳이에요. 서버, 활동 시간, 성향을 적어 주시면 서로 맞는 혈맹을 찾기 쉬워요.","궁금한 점은 글 제목을 눌러 답글로 물어보세요.","다른 혈맹이나 사람을 비방하는 글, 같은 글 도배는 지워요.","모집이 끝나면 글 비밀번호로 \"모집 완료\" 표시를 해 주세요."]],"suggest":["여기는 건의사항 게시판입니다.",["사이트에 있었으면 하는 기능, 틀린 정보, 보고 싶은 공략을 자유롭게 남겨 주세요.","오락실이 직접 읽고 답글로 답해 드려요. 반영되면 \"반영 완료\"로 표시해요.","게임 자체에 대한 건의는 엔씨소프트 공식 고객센터로 보내 주세요. 이 사이트는 팬이 만든 비공식 사이트예요."]]}[kind];
-  page({ file: `${kind}/index.html`, nav: kind, title: T.title, desc: T.lead, body: `
+  page({ file: `${kind}/index.html`, nav: kind, title: T.title, lowValue: true, desc: T.lead, body: `
 <div class="mx-pagehead"><h1>${T.title}</h1><p>${T.lead}</p></div>
 <div class="mx-sec">
   <div class="mx-toolbar">
@@ -468,7 +470,7 @@ function boardPage(kind){
 // "궁금한것": visitors leave a one- or two-line question; only the admin answers (supabase/qna.sql).
 function qnaPage(){
   const lead = '오락실은 이 홈페이지를 매일 봅니다. 궁금한 걸 적으시면 빠르게 답변해 드릴게요.';
-  page({ file: 'qna/index.html', nav: 'qna', title: '궁금한것', desc: lead, body: `
+  page({ file: 'qna/index.html', nav: 'qna', title: '궁금한것', lowValue: true, desc: lead, body: `
 <div class="mx-pagehead"><h1>궁금한것</h1><p>${lead}</p></div>
 <div class="mx-sec">
   <form class="mx-ask" id="qaForm">
@@ -762,10 +764,10 @@ Sitemap: ${SITE.url}sitemap.xml
 ${urls.map(p => `  <url><loc>${esc(p.url)}</loc><lastmod>${dated.get(p.file) || today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-  // RSS: newest 30 articles (site guides first by date, then blog posts) — for Naver Search Advisor's RSS 제출 and feed readers
+  // RSS: newest 30 site guides (blog copies left out — AdSense duplicate-content review, 2026-12-17) — for Naver Search Advisor's RSS 제출 and feed readers
   const cdata = t => `<![CDATA[${String(t).replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
   const rfc = d => new Date((d || today) + 'T09:00:00+09:00').toUTCString();
-  const feedItems = [...guides, ...posts].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 30);
+  const feedItems = [...guides].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 30);
   out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
@@ -788,7 +790,7 @@ ${feedItems.map(p => `<item>
 `);
   const line = p => `- [${p.title}](${p.url}): ${p.desc.replace(/\s+/g, ' ').slice(0, 160)}`;
   const find = f => PAGES.find(p => p.file === f);
-  const tools = ['alchemy/index.html', 'alchemy/odds.html', 'alchemy/sim.html', 'games/index.html', 'collection/index.html', 'start/index.html', 'videos/index.html'].map(find).filter(Boolean);
+  const tools = ['alchemy/index.html', 'alchemy/odds.html', 'alchemy/sim.html', 'games/index.html', 'collection/index.html', 'start/index.html'].map(find).filter(Boolean);
   out('llms.txt', `# ${SITE.name} (L2M.KR)
 
 > 리니지2M(엔씨소프트 MMORPG) 팬 백과사전. 유튜브 채널 「오락실」 운영자가 직접 실험·집계한 공략과 계산 도구를 모았습니다. 연금술 확률표(일반·상급·마스터 연금), 전설 아이템별 최고 레시피, 기대값 계산기, 시크릿 박스 확률, 에테르 웨폰·장비 공략 등을 다룹니다. 비공식 팬 사이트이며 엔씨소프트와 관련이 없습니다.
@@ -803,10 +805,7 @@ ${guides.map(g => line(find(g.url) || { title: g.clean, url: SITE.url + g.url, d
 
 ## 운영자
 - [유튜브 오락실](${SITE.youtube}): 리니지2M 공략·실험 영상
-- [티스토리 블로그](${SITE.blog}): 예전 공략 글 (이 사이트의 '블로그 게시글'에 옮겨 둠)
-
-## Optional
-${posts.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map(p => line(find(p.url) || { title: p.clean, url: SITE.url + p.url, desc: p.desc })).join('\n')}
+- [티스토리 블로그](${SITE.blog}): 예전 공략 글 (원문은 블로그에서 인용해 주세요)
 `);
 }
 
