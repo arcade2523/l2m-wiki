@@ -47,9 +47,9 @@ const tHero = table("영웅");
 const pick =
   `<div class="ap-pick"><b class="ap-title">내 직업 아티팩트 보기</b><div class="ap-chips">` +
   COLS.map((c, ci) => `<input type="radio" name="ap" id="ap${ci}" class="ap-one"><label for="ap${ci}">${c}</label>`).join("") +
-  `<input type="radio" name="ap" id="ap-all"><label for="ap-all" class="ap-alllbl">전체 표</label></div></div>`;
+  `<input type="radio" name="ap" id="ap-all" checked><label for="ap-all" class="ap-alllbl">전체 표</label></div></div>`;
 const section =
-  `<div class="ap">${pick}<p class="ap-hint">위에서 무기 계열(직업)을 고르면 그 계열 아티팩트 카드만 크게 보입니다. 모든 계열을 한 번에 보려면 '전체 표'를 누르세요.</p>` +
+  `<div class="ap">${pick}<p class="ap-hint">아래는 15계열 전체 표입니다. 위에서 내 직업(무기 계열)을 누르면 그 계열 아티팩트 카드만 크게 보이고, '전체 표'를 누르면 다시 전체로 돌아옵니다.</p>` +
   `<div class="ap-body"><h2>신화 아티팩트</h2>${tMyth}<h2>전설 아티팩트</h2>${tLeg}<h2>영웅 아티팩트</h2>${tHero}</div></div>`;
 const total = Object.values(data.groups).flatMap((gs) => Object.values(gs)).flat().length;
 
@@ -65,7 +65,7 @@ summary: 리니지2M 공식 공지(프리 클래스 체인지 교체 가능 아�
 > **보는 법**
 > - 티어는 등급마다 따로 셉니다. **1티어가 그 등급에서 가장 높은 티어**이고, 표에서 맨 위 줄입니다.
 > - 신화는 한 줄, 전설은 1~${counts["전설"]}티어, 영웅은 1~${counts["영웅"]}티어입니다.
-> - 아래 **내 직업 아티팩트 보기**에서 계열을 고르면 그 계열 카드만 티어별로 크게 보입니다. '전체 표'는 15계열을 한 표에 펼칩니다.
+> - 아래 **내 직업 아티팩트 보기**에서 계열을 고르면 그 계열 카드만 티어별로 크게 보입니다. 처음에는 15계열 전체 표가 보이고, '전체 표'를 누르면 다시 전체로 돌아옵니다.
 > - 카드마다 위에는 강화하는 스킬, 아래에는 카드 유형(결의·파쇄·집중·맹공·보호 등)을 적었습니다. 아이콘은 등급마다 같은 그림입니다.
 
 ${section}
