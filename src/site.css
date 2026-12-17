@@ -484,7 +484,8 @@ body.nt-lock{overflow:hidden}
 .wt-headrow{background:var(--sunken);font-weight:700;color:var(--muted);position:sticky;top:0}
 .wt-tier{position:sticky;left:0;z-index:1;background:var(--surface);display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 10px;border-right:1px solid var(--line)}
 .wt-headrow .wt-tier{background:var(--sunken)}
-.wt-tier b{font-size:16px;color:var(--ink)}
+.wt-tier b{font-size:15px}
+.wt-tier.g5 b{color:var(--g5)} .wt-tier.g4 b{color:var(--g4)}
 .wt-tier span{font-weight:700}
 .wt-tier small{color:var(--muted);font-size:11px}
 .wt-tier.g5 span{color:var(--g5)} .wt-tier.g4 span{color:var(--g4)} .wt-tier.g0 span{color:var(--g0)}
