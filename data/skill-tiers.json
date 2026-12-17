@@ -2688,6 +2688,488 @@
      "grade": 4,
      "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Gauntlet_04.png"
     }
+   ],
+   "6": [
+    {
+     "name": "헤이트",
+     "book": "전투 기술서 (헤이트)",
+     "cls": "한손검",
+     "item_id": 500313001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Sword_04.png"
+    },
+    {
+     "name": "더블 쇼크",
+     "book": "전투 기술서 (더블 쇼크)",
+     "cls": "한손검",
+     "item_id": 500313002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Sword_04.png"
+    },
+    {
+     "name": "윌 오브 아이언",
+     "book": "전투 기술서 (윌 오브 아이언)",
+     "cls": "한손검",
+     "item_id": 500313003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Sword_04.png"
+    },
+    {
+     "name": "터치 오브 라이프",
+     "book": "전투 기술서 (터치 오브 라이프)",
+     "cls": "한손검",
+     "item_id": 500313004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Sword_04.png"
+    },
+    {
+     "name": "레이저 슬래시",
+     "book": "이도류 비전서 (레이저 슬래시)",
+     "cls": "이도류",
+     "item_id": 500323001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Dual_04.png"
+    },
+    {
+     "name": "소닉 블래스터",
+     "book": "이도류 비전서 (소닉 블래스터)",
+     "cls": "이도류",
+     "item_id": 500323002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Dual_04.png"
+    },
+    {
+     "name": "센트리 소드",
+     "book": "이도류 비전서 (센트리 소드)",
+     "cls": "이도류",
+     "item_id": 500323003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Dual_04.png"
+    },
+    {
+     "name": "댄스 오브 퓨리",
+     "book": "이도류 비전서 (댄스 오브 퓨리)",
+     "cls": "이도류",
+     "item_id": 500323004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Dual_04.png"
+    },
+    {
+     "name": "하이드",
+     "book": "암살 비급 (하이드)",
+     "cls": "단검",
+     "item_id": 500333001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Dagger_04.png"
+    },
+    {
+     "name": "비전 오브 어쌔신",
+     "book": "암살 비급 (비전 오브 어쌔신)",
+     "cls": "단검",
+     "item_id": 500333002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Dagger_04.png"
+    },
+    {
+     "name": "쉐도우 블레이드",
+     "book": "암살 비급 (쉐도우 블레이드)",
+     "cls": "단검",
+     "item_id": 500333003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Dagger_04.png"
+    },
+    {
+     "name": "베놈",
+     "book": "암살 비급 (베놈)",
+     "cls": "단검",
+     "item_id": 500333004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Dagger_04.png"
+    },
+    {
+     "name": "리얼 타겟",
+     "book": "궁술 교본 (리얼 타겟)",
+     "cls": "활",
+     "item_id": 500343001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Bow_04.png"
+    },
+    {
+     "name": "데스 스팅어",
+     "book": "궁술 교본 (데스 스팅어)",
+     "cls": "활",
+     "item_id": 500343002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Bow_04.png"
+    },
+    {
+     "name": "인탱글",
+     "book": "궁술 교본 (인탱글)",
+     "cls": "활",
+     "item_id": 500343003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Bow_04.png"
+    },
+    {
+     "name": "마나 리게인",
+     "book": "궁술 교본 (마나 리게인)",
+     "cls": "활",
+     "item_id": 500343004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Bow_04.png"
+    },
+    {
+     "name": "블리자드 스톰",
+     "book": "마도서 (블리자드 스톰)",
+     "cls": "지팡이",
+     "item_id": 500353001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Staff_04.png"
+    },
+    {
+     "name": "캔슬",
+     "book": "마도서 (캔슬)",
+     "cls": "지팡이",
+     "item_id": 500353002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Staff_04.png"
+    },
+    {
+     "name": "리스토어 캐스팅 Ⅰ",
+     "book": "마도서 (리스토어 캐스팅 Ⅰ)",
+     "cls": "지팡이",
+     "item_id": 500353004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Staff_04.png"
+    },
+    {
+     "name": "컨퓨즈",
+     "book": "마도서 (컨퓨즈)",
+     "cls": "지팡이",
+     "item_id": 500353005,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Staff_04.png"
+    },
+    {
+     "name": "디바인 스파크",
+     "book": "사제의 기록 (디바인 스파크)",
+     "cls": "오브",
+     "item_id": 500363003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Orb_04.png"
+    },
+    {
+     "name": "임프로브드 오브",
+     "book": "사제의 기록 (임프로브드 오브)",
+     "cls": "오브",
+     "item_id": 500363004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Orb_04.png"
+    },
+    {
+     "name": "저지먼트",
+     "book": "사제의 기록 (저지먼트)",
+     "cls": "오브",
+     "item_id": 500363006,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Orb_04.png"
+    },
+    {
+     "name": "아케인 실드",
+     "book": "사제의 기록 (아케인 실드)",
+     "cls": "오브",
+     "item_id": 500363007,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Orb_04.png"
+    },
+    {
+     "name": "인피니티 스트라이크",
+     "book": "창술서 (인피니티 스트라이크)",
+     "cls": "창",
+     "item_id": 500373002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Spear_04.png"
+    },
+    {
+     "name": "라이트닝 대시",
+     "book": "창술서 (라이트닝 대시)",
+     "cls": "창",
+     "item_id": 500373003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Spear_04.png"
+    },
+    {
+     "name": "바이탈 디스트럭션",
+     "book": "창술서 (바이탈 디스트럭션)",
+     "cls": "창",
+     "item_id": 500373004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Spear_04.png"
+    },
+    {
+     "name": "디스암",
+     "book": "창술서 (디스암)",
+     "cls": "창",
+     "item_id": 500373006,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Spear_04.png"
+    },
+    {
+     "name": "배쉬 Ⅲ",
+     "book": "대검 전술서 (배쉬 Ⅲ)",
+     "cls": "대검",
+     "item_id": 500383001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_GreatSword_04.png"
+    },
+    {
+     "name": "가디언 실드",
+     "book": "대검 전술서 (가디언 실드)",
+     "cls": "대검",
+     "item_id": 500383004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_GreatSword_04.png"
+    },
+    {
+     "name": "웨이브 소드",
+     "book": "대검 전술서 (웨이브 소드)",
+     "cls": "대검",
+     "item_id": 500383006,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_GreatSword_04.png"
+    },
+    {
+     "name": "워 레이지",
+     "book": "대검 전술서 (워 레이지)",
+     "cls": "대검",
+     "item_id": 500383007,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_GreatSword_04.png"
+    },
+    {
+     "name": "디서플린",
+     "book": "석궁 훈련서 (디서플린)",
+     "cls": "석궁",
+     "item_id": 500393002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_CrossBow_04.png"
+    },
+    {
+     "name": "뱀피릭 마인드",
+     "book": "석궁 훈련서 (뱀피릭 마인드)",
+     "cls": "석궁",
+     "item_id": 500393003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_CrossBow_04.png"
+    },
+    {
+     "name": "이스케이프",
+     "book": "석궁 훈련서 (이스케이프)",
+     "cls": "석궁",
+     "item_id": 500393007,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_CrossBow_04.png"
+    },
+    {
+     "name": "백 텀블링",
+     "book": "석궁 훈련서 (백 텀블링)",
+     "cls": "석궁",
+     "item_id": 500393010,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_CrossBow_04.png"
+    },
+    {
+     "name": "스팅 Ⅲ",
+     "book": "세검 지도서 (스팅 Ⅲ)",
+     "cls": "레이피어",
+     "item_id": 503203001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Rapier_04.png"
+    },
+    {
+     "name": "패링 애로우",
+     "book": "세검 지도서 (패링 애로우)",
+     "cls": "레이피어",
+     "item_id": 503203003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Rapier_04.png"
+    },
+    {
+     "name": "서몬 소드",
+     "book": "세검 지도서 (서몬 소드)",
+     "cls": "레이피어",
+     "item_id": 503203004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Rapier_04.png"
+    },
+    {
+     "name": "트레이스리스",
+     "book": "세검 지도서 (트레이스리스)",
+     "cls": "레이피어",
+     "item_id": 503203007,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Rapier_04.png"
+    },
+    {
+     "name": "매직 트레이스",
+     "book": "마법 공학서 (매직 트레이스)",
+     "cls": "매직캐논",
+     "item_id": 503213002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_MagicCannon_04.png"
+    },
+    {
+     "name": "인챈트 에이밍",
+     "book": "마법 공학서 (인챈트 에이밍)",
+     "cls": "매직캐논",
+     "item_id": 503213003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_MagicCannon_04.png"
+    },
+    {
+     "name": "배리어 샷",
+     "book": "마법 공학서 (배리어 샷)",
+     "cls": "매직캐논",
+     "item_id": 503213007,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_MagicCannon_04.png"
+    },
+    {
+     "name": "블래스트 밤 Ⅱ",
+     "book": "마법 공학서 (블래스트 밤 Ⅱ)",
+     "cls": "매직캐논",
+     "item_id": 503213010,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_MagicCannon_04.png"
+    },
+    {
+     "name": "토네이도 스핀",
+     "book": "쌍도끼 전승서 (토네이도 스핀)",
+     "cls": "쌍도끼",
+     "item_id": 503223003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Axe_04.png"
+    },
+    {
+     "name": "액스 패스",
+     "book": "쌍도끼 전승서 (액스 패스)",
+     "cls": "쌍도끼",
+     "item_id": 503223004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Axe_04.png"
+    },
+    {
+     "name": "익스퍼트 테이머",
+     "book": "쌍도끼 전승서 (익스퍼트 테이머)",
+     "cls": "쌍도끼",
+     "item_id": 503223005,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Axe_04.png"
+    },
+    {
+     "name": "리프",
+     "book": "쌍도끼 전승서 (리프)",
+     "cls": "쌍도끼",
+     "item_id": 503223007,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Axe_04.png"
+    },
+    {
+     "name": "오버웰밍",
+     "book": "고대 영혼서 (오버웰밍)",
+     "cls": "소울 브레이커",
+     "item_id": 503233001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Ancientsword_04.png"
+    },
+    {
+     "name": "에누마 엘리쉬 Ⅱ",
+     "book": "고대 영혼서 (에누마 엘리쉬 Ⅱ)",
+     "cls": "소울 브레이커",
+     "item_id": 503233002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Ancientsword_04.png"
+    },
+    {
+     "name": "스피릿 위스퍼",
+     "book": "고대 영혼서 (스피릿 위스퍼)",
+     "cls": "소울 브레이커",
+     "item_id": 503233004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Ancientsword_04.png"
+    },
+    {
+     "name": "브레이크 다운",
+     "book": "고대 영혼서 (브레이크 다운)",
+     "cls": "소울 브레이커",
+     "item_id": 503233005,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Ancientsword_04.png"
+    },
+    {
+     "name": "버닝 블래스트",
+     "book": "투사의 수기 (버닝 블래스트)",
+     "cls": "디스트로이어",
+     "item_id": 503243001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Gauntlet_04.png"
+    },
+    {
+     "name": "헤비 피스트",
+     "book": "투사의 수기 (헤비 피스트)",
+     "cls": "디스트로이어",
+     "item_id": 503243002,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Gauntlet_04.png"
+    },
+    {
+     "name": "러시",
+     "book": "투사의 수기 (러시)",
+     "cls": "디스트로이어",
+     "item_id": 503243003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Gauntlet_04.png"
+    },
+    {
+     "name": "오키쉬 스피릿",
+     "book": "투사의 수기 (오키쉬 스피릿)",
+     "cls": "디스트로이어",
+     "item_id": 503243004,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_Gauntlet_04.png"
+    },
+    {
+     "name": "블러디 슬래시 Ⅱ",
+     "book": "마검 비술서 (블러디 슬래시 Ⅱ)",
+     "cls": "체인소드",
+     "item_id": 503293001,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_ChainSword_04.png"
+    },
+    {
+     "name": "체인 체이싱",
+     "book": "마검 비술서 (체인 체이싱)",
+     "cls": "체인소드",
+     "item_id": 503293003,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_ChainSword_04.png"
+    },
+    {
+     "name": "더블 휩",
+     "book": "마검 비술서 (더블 휩)",
+     "cls": "체인소드",
+     "item_id": 503293005,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_ChainSword_04.png"
+    },
+    {
+     "name": "러스트",
+     "book": "마검 비술서 (러스트)",
+     "cls": "체인소드",
+     "item_id": 503293006,
+     "grade": 4,
+     "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_SkillBook_ChainSword_04.png"
+    }
    ]
   }
  }
