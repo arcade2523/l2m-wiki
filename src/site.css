@@ -503,3 +503,42 @@ body.nt-lock{overflow:hidden}
 .mx-prose .wt-skill .wt-item img{width:40px;height:40px}
 .mx-prose .wt-art .wt-item img{width:32px;height:32px}
 .mx-prose .wt-art .wt-item em i{font-style:normal;color:var(--muted);font-size:10px}
+
+/* 아티팩트 티어표: 내 직업 보기 */
+.ap-pick{margin:1.2em 0 .6em;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+.ap-title{display:block;font-size:16px;margin-bottom:10px}
+.ap-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ap-chips input{position:absolute;opacity:0;pointer-events:none}
+.ap-chips label{cursor:pointer;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;line-height:1.2}
+.ap-chips label:hover{border-color:var(--accent)}
+.ap-chips input:checked+label{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.ap-chips input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.ap-chips .ap-alllbl{color:var(--muted)}
+.ap-hint{color:var(--muted);font-size:15px}
+.ap:not(:has(input:checked)) .ap-body{display:none}
+.ap:has(input:checked) .ap-hint{display:none}
+.ap:has(#ap0:checked) .wt-cell:not(.ac0),
+.ap:has(#ap1:checked) .wt-cell:not(.ac1),
+.ap:has(#ap2:checked) .wt-cell:not(.ac2),
+.ap:has(#ap3:checked) .wt-cell:not(.ac3),
+.ap:has(#ap4:checked) .wt-cell:not(.ac4),
+.ap:has(#ap5:checked) .wt-cell:not(.ac5),
+.ap:has(#ap6:checked) .wt-cell:not(.ac6),
+.ap:has(#ap7:checked) .wt-cell:not(.ac7),
+.ap:has(#ap8:checked) .wt-cell:not(.ac8),
+.ap:has(#ap9:checked) .wt-cell:not(.ac9),
+.ap:has(#ap10:checked) .wt-cell:not(.ac10),
+.ap:has(#ap11:checked) .wt-cell:not(.ac11),
+.ap:has(#ap12:checked) .wt-cell:not(.ac12),
+.ap:has(#ap13:checked) .wt-cell:not(.ac13),
+.ap:has(#ap14:checked) .wt-cell:not(.ac14){display:none}
+.ap:has(.ap-one:checked) .wt{min-width:0}
+.ap:has(.ap-one:checked) .wt-row{grid-template-columns:120px 1fr}
+.ap:has(.ap-one:checked) .wt-cell{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:14px;padding:14px}
+.ap:has(.ap-one:checked) .wt-col{font-size:15px;padding:10px 14px}
+.ap:has(.ap-one:checked) .wt-item{width:112px}
+.mx-prose .ap:has(.ap-one:checked) .wt-art .wt-item img{width:56px;height:56px}
+.ap:has(.ap-one:checked) .wt-item em{font-size:14px}
+.mx-prose .ap:has(.ap-one:checked) .wt-art .wt-item em i{font-size:12.5px}
+@media (max-width:640px){.ap:has(.ap-one:checked) .wt-row{grid-template-columns:84px 1fr}.ap:has(.ap-one:checked) .wt-item{width:92px}.ap:has(.ap-one:checked) .wt-cell{gap:10px;padding:10px}}
+@media (max-width:640px){.ap:has(.ap-one:checked) .wt-tier b{font-size:13px;white-space:nowrap}.ap:has(.ap-one:checked) .wt-tier{padding:8px}}

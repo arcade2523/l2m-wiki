@@ -26,8 +26,8 @@ function table(grade) {
     const head = `<div class="wt-tier ${g}"><b>${label}</b></div>`;
     const tds = cells
       .map(
-        (list) =>
-          `<div class="wt-cell">${list
+        (list, ci) =>
+          `<div class="wt-cell ac${ci}">${list
             .map((s) => {
               const [skill, kind] = s.card.split(":");
               return `<span class="wt-item ${g}" title="${esc(s.card)}"><img src="${esc(s.image)}" alt="${esc(s.card)}" loading="lazy" width="32" height="32"><em>${esc(skill)}<br><i>${esc(kind)}</i></em></span>`;
@@ -37,13 +37,20 @@ function table(grade) {
       .join("");
     return `<div class="wt-row">${head}${tds}</div>`;
   });
-  const headRow = `<div class="wt-row wt-headrow"><div class="wt-tier"></div>${COLS.map((c) => `<div class="wt-cell wt-col">${c}</div>`).join("")}</div>`;
+  const headRow = `<div class="wt-row wt-headrow"><div class="wt-tier"></div>${COLS.map((c, ci) => `<div class="wt-cell wt-col ac${ci}">${c}</div>`).join("")}</div>`;
   return `<div class="wt-scroll"><div class="wt wt-art">${headRow}${rows.join("")}</div></div>`;
 }
 
 const tMyth = table("신화");
 const tLeg = table("전설");
 const tHero = table("영웅");
+const pick =
+  `<div class="ap-pick"><b class="ap-title">내 직업 아티팩트 보기</b><div class="ap-chips">` +
+  COLS.map((c, ci) => `<input type="radio" name="ap" id="ap${ci}" class="ap-one"><label for="ap${ci}">${c}</label>`).join("") +
+  `<input type="radio" name="ap" id="ap-all"><label for="ap-all" class="ap-alllbl">전체 표</label></div></div>`;
+const section =
+  `<div class="ap">${pick}<p class="ap-hint">위에서 무기 계열(직업)을 고르면 그 계열 아티팩트 카드만 크게 보입니다. 모든 계열을 한 번에 보려면 '전체 표'를 누르세요.</p>` +
+  `<div class="ap-body"><h2>신화 아티팩트</h2>${tMyth}<h2>전설 아티팩트</h2>${tLeg}<h2>영웅 아티팩트</h2>${tHero}</div></div>`;
 const total = Object.values(data.groups).flatMap((gs) => Object.values(gs)).flat().length;
 
 const md = `---
@@ -58,20 +65,10 @@ summary: 리니지2M 공식 공지(프리 클래스 체인지 교체 가능 아�
 > **보는 법**
 > - 티어는 등급마다 따로 셉니다. **1티어가 그 등급에서 가장 높은 티어**이고, 표에서 맨 위 줄입니다.
 > - 신화는 한 줄, 전설은 1~${counts["전설"]}티어, 영웅은 1~${counts["영웅"]}티어입니다.
-> - 가로 줄 하나가 한 티어이고, 세로 칸은 무기 계열입니다. 표가 넓으니 옆으로 밀어서 보세요.
+> - 아래 **내 직업 아티팩트 보기**에서 계열을 고르면 그 계열 카드만 티어별로 크게 보입니다. '전체 표'는 15계열을 한 표에 펼칩니다.
 > - 카드마다 위에는 강화하는 스킬, 아래에는 카드 유형(결의·파쇄·집중·맹공·보호 등)을 적었습니다. 아이콘은 등급마다 같은 그림입니다.
 
-## 신화 아티팩트
-
-${tMyth}
-
-## 전설 아티팩트
-
-${tLeg}
-
-## 영웅 아티팩트
-
-${tHero}
+${section}
 
 ## 티어 구분 기준
 
