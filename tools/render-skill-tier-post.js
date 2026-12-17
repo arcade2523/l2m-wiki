@@ -1,5 +1,7 @@
 // data/skill-tiers.json → 공략 글 content/guides/20261217-skill-tier.md
-// 티어는 공지 그룹 번호를 거꾸로: 가장 큰 그룹 번호가 1티어(사용자 결정 2026-12-17). 표는 1티어가 맨 위.
+// 티어(사용자 결정 2026-12-17, 표는 1티어가 맨 위):
+// - 전설·영웅: 공지 그룹 번호를 거꾸로(가장 큰 그룹 번호가 1티어)
+// - 신화: 공통 스킬 그룹 5~7(어쏘리티·디그니티·올마이티)은 빼고, 그룹 1이 1티어 ~ 그룹 4가 4티어
 // 실행: node tools/render-skill-tier-post.js (API 키 필요 없음)
 const fs = require("fs");
 const path = require("path");
@@ -11,10 +13,15 @@ const GCLS = { 신화: "g6", 전설: "g5", 영웅: "g4" };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const short = (n) => n.replace(/\s*\((한손검|이도류|단검|활|지팡이|오브|창|대검|석궁|체인소드|레이피어|매직캐논|쌍도끼|소울 브레이커|디스트로이어)\)$/, "");
 
+const EXCLUDE = { 신화: [5, 6, 7] }; // 모든 계열 공통 스킬
+const ASCENDING = { 신화: true }; // 그룹 번호 그대로 = 티어 번호
 const counts = {};
 function table(grade) {
   const groups = data.groups[grade];
-  const nums = Object.keys(groups).map(Number).sort((a, b) => b - a); // 큰 그룹 번호부터 = 1티어부터
+  const nums = Object.keys(groups)
+    .map(Number)
+    .filter((n) => !(EXCLUDE[grade] || []).includes(n))
+    .sort((a, b) => (ASCENDING[grade] ? a - b : b - a));
   counts[grade] = nums.length;
   const g = GCLS[grade];
   const rows = nums.map((num, i) => {
@@ -77,7 +84,10 @@ ${tHero}
 티어는 리니지2M 공지 「${data.source.title}」(${data.source.date})의 **교체 가능 스킬 목록(오리진 월드)** 그룹을 옮겼습니다.
 
 - 공지 원문: <${data.source.url}>
-- 공지는 그룹 번호만 매겨 두었고, 어느 그룹이 더 좋은지는 적혀 있지 않습니다. 이 글은 **그룹 번호가 클수록 높은 티어**로 보고 거꾸로 매겼습니다. 표마다 원래 공지의 그룹 번호도 함께 적었습니다.
+- 공지는 그룹 번호만 매겨 두었고, 어느 그룹이 더 좋은지는 적혀 있지 않습니다. 이 글의 순서는 다음과 같이 정했습니다. 줄마다 원래 공지의 그룹 번호도 함께 적었습니다.
+  - 전설·영웅: **그룹 번호가 클수록 높은 티어**로 보고 거꾸로 매겼습니다.
+  - 신화: 그룹 1이 1티어, 그룹 4가 4티어입니다.
+- 신화 그룹 5~7(어쏘리티·디그니티·올마이티)은 모든 계열에 같은 이름으로 있는 공통 스킬이라 표에서 뺐습니다.
 - "그룹 1~6을 제외한 모든 전설 스킬", "그룹 1~5를 제외한 모든 영웅 스킬"처럼 나머지를 묶은 그룹과, 마스터리 스킬(임페리얼·로얄·레전더리·그랜드 등)을 묶은 '기타' 그룹은 표에서 뺐습니다.
 - 전설 3티어(공지 그룹 4)는 계열마다 스킬이 두 개씩이라 한 칸에 두 개가 들어갑니다.
 
