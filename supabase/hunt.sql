@@ -31,6 +31,7 @@ create index if not exists hunt_logs_created on public.hunt_logs (created_at des
 alter table public.hunt_logs enable row level security;
 drop policy if exists "read hunt logs" on public.hunt_logs;
 create policy "read hunt logs" on public.hunt_logs for select to anon, authenticated using (true);
+grant select on public.hunt_logs to anon, authenticated;
 revoke insert, update, delete on public.hunt_logs from anon, authenticated;
 
 -- 기록 올리기
