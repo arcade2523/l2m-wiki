@@ -26,6 +26,10 @@
 .pr-ench td{padding:4px 2px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .pr-ench td:first-child{text-align:left;font-weight:800}
 .pr-ench td.n{color:var(--muted)}
+.pr-ench tr.off td,.pr-tbl tr.off td{color:var(--muted);opacity:.55}
+.pr-ench tr.off td b,.pr-tbl tr.off td b{font-weight:600}
+.pr-card.off{opacity:.5;filter:grayscale(1)}
+.pr-card.off:hover{opacity:.8}
 .pr-fold{cursor:pointer;border-style:dashed;position:relative}
 .pr-fold:hover{border-color:#ff6a3d}
 .pr-fold .more{font-size:12.5px;font-weight:800;color:#ff6a3d}
@@ -113,11 +117,12 @@
     const main = rows.find(r => r.s[last] && r.s[last].now != null) || rows[0];
     const cur = main && main.s[last], c = main ? change(main.s) : { cls: 'flat', txt: '매물 없음' };
     const equip = isEquip(b);
-    return `<div class="pr-card"><div class="pr-top"><img src="${it.image}" alt="" loading="lazy"><div class="pr-name">${name}<small>${it.group}</small></div></div>
+    const live = rows.some(r => r.s[last] && r.s[last].now != null);
+    return `<div class="pr-card${live ? '' : ' off'}"><div class="pr-top"><img src="${it.image}" alt="" loading="lazy"><div class="pr-name">${name}<small>${it.group}</small></div></div>
       <div class="pr-price">${equip && main ? `<span class="pr-chg flat">+${main.e}</span>` : ''}<span class="v">${fmt(cur && cur.now)}</span><span class="u">다이아</span><span class="pr-chg ${c.cls}">${c.txt}</span></div>
       ${main ? spark(main.s) : ''}
       ${equip && rows.length ? `<table class="pr-ench">${rows.map(r => { const x = r.s[last], cc = change(r.s);
-          return `<tr><td>+${r.e}</td><td>${fmt(x && x.now)}</td><td class="${cc.cls}">${cc.txt}</td><td class="n">거래 ${fmt(x && x.avg)}</td><td class="n">${x ? x.listed : 0}월드</td></tr>`; }).join('')}</table>`
+          return `<tr class="${x && x.now != null ? '' : 'off'}"><td>+${r.e}</td><td>${fmt(x && x.now)}</td><td class="${cc.cls}">${cc.txt}</td><td class="n">거래 ${fmt(x && x.avg)}</td><td class="n">${x ? x.listed : 0}월드</td></tr>`; }).join('')}</table>`
         : `<div class="pr-sub"><span>거래가 ${fmt(cur && cur.avg)}</span><span>매물 ${cur ? cur.listed : 0}월드</span></div>`}
       ${!rows.length ? '<div class="pr-empty">고른 서버에 기록된 매물이 없습니다.</div>' : ''}</div>`;
   }
@@ -151,7 +156,7 @@
     document.getElementById('prAll').innerHTML = Object.entries(groups).map(([g, names]) => `<details class="pr-g"${FOLD.includes(g) ? '' : ' open'}><summary>${g} <small style="color:var(--muted);font-weight:600">${names.length}종</small></summary><div style="overflow:auto"><table class="pr-tbl"><thead><tr><th>아이템</th><th>최저가</th><th>등락</th><th>거래가</th><th>매물</th></tr></thead><tbody>${
       names.flatMap(n => byName[n].keys.map(k => { const s = series(k), x = s[last], c = change(s), it = H.items[k];
         if (!s.some(Boolean)) return '';
-        return `<tr><td><img src="${it.image}" alt="" loading="lazy">${n}${it.enchant || isEquip(byName[n]) ? ' +' + it.enchant : ''}${FEAT.some(f => f.keyword === n) ? ' ★' : ''}</td><td><b>${fmt(x && x.now)}</b></td><td class="${c.cls}">${c.txt}</td><td>${fmt(x && x.avg)}</td><td>${x ? x.listed : 0}월드</td></tr>`; })).join('')
+        return `<tr class="${x && x.now != null ? '' : 'off'}"><td><img src="${it.image}" alt="" loading="lazy">${n}${it.enchant || isEquip(byName[n]) ? ' +' + it.enchant : ''}${FEAT.some(f => f.keyword === n) ? ' ★' : ''}</td><td><b>${fmt(x && x.now)}</b></td><td class="${c.cls}">${c.txt}</td><td>${fmt(x && x.avg)}</td><td>${x ? x.listed : 0}월드</td></tr>`; })).join('')
     }</tbody></table></div></details>`).join('');
   }
 
