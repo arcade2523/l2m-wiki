@@ -28,6 +28,7 @@
 .hr-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hr-f label{display:block;font-size:14px;font-weight:800}
 .hr-f label b{color:#ff6a3d}
+.hr-f input::placeholder{color:#9aa3ad;font-weight:600;opacity:1}
 .hr-f input{width:100%;box-sizing:border-box;margin-top:5px;font:inherit;font-size:20px;font-weight:800;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:inherit}
 .hr-f input:focus{outline:none;border-color:#ff6a3d}
 .hr-f input.err{border-color:#ff6a3d}
@@ -80,7 +81,6 @@
   const REGIONS = [...new Set([...SPOTS].sort((a, b) => b.rank - a.rank).map(x => x.region))];
   const st = { region: null, spot: null, map: null, feel: null, cls: '' };
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('hm-rec') || 'null') || JSON.parse(localStorage.getItem('hm-spec') || '{}'); } catch (e){}
-  if (saved.cls) st.cls = saved.cls;
 
   function steps(n){
     document.querySelectorAll('.hr-steps span').forEach(s => { const k = +s.dataset.s; s.className = k === n ? 'on' : k < n ? 'done' : ''; });
@@ -106,24 +106,23 @@
   }
   function step3(){
     steps(3);
-    const v = k => esc(saved[k] ?? '');
     card.innerHTML = `<div class="hr-pick">📍 <span>${esc(st.region)} ›</span> <b>${esc(st.spot)}</b><button type="button" id="hrChange">바꾸기</button></div>
       <div class="hr-lbl">클래스 <b>*</b></div>
       <div class="hr-grid cls">${CLASSES.map(c => `<button type="button" data-c="${esc(c)}" class="${c === st.cls ? 'on' : ''}">${esc(c)}</button>`).join('')}</div>
       <div class="hr-f" style="margin-top:16px">
-        <label>레벨 <b>*</b><input id="fLvl" inputmode="numeric" placeholder="87" value="${v('lvl')}"></label>
-        <label>대미지 <b>*</b><input id="fDmg" inputmode="numeric" placeholder="531" value="${v('dmg')}"></label>
-        <label>스턴 내성(%) <b>*</b><input id="fStun" inputmode="decimal" placeholder="236" value="${v('stun')}"></label>
+        <label>레벨 <b>*</b><input id="fLvl" inputmode="numeric" placeholder="예: 87"></label>
+        <label>대미지 <b>*</b><input id="fDmg" inputmode="numeric" placeholder="예: 531"></label>
+        <label>스턴 내성(%) <b>*</b><input id="fStun" inputmode="decimal" placeholder="예: 236"></label>
       </div>
       <div class="hr-lbl">사냥해 보니 <b>*</b></div>
       <div class="hr-feel"><button type="button" data-v="쾌적">쾌적</button><button type="button" data-v="할 만함">할 만함</button><button type="button" data-v="힘듦">힘듦</button></div>
       <details><summary>더 넣기 (명중·스증폭·방어·세부 구역·닉네임) — 넣을수록 정확해져요</summary>
         <div class="hr-f">
-          <label>명중<input id="fHit" inputmode="numeric" value="${v('hit')}"></label>
-          <label>스킬 대미지 증폭(%)<input id="fAmp" inputmode="decimal" value="${v('amp')}"></label>
-          <label>방어력<input id="fDef" inputmode="numeric" value="${v('def')}"></label>
+          <label>명중<input id="fHit" inputmode="numeric" placeholder="예: 582"></label>
+          <label>스킬 대미지 증폭(%)<input id="fAmp" inputmode="decimal" placeholder="예: 536"></label>
+          <label>방어력<input id="fDef" inputmode="numeric" placeholder="예: 538"></label>
           <label>세부 구역<input id="fZone" maxlength="30" placeholder="예: 중앙"></label>
-          <label>닉네임<input id="fNick" maxlength="16" placeholder="익명" value="${v('nick')}"></label>
+          <label>닉네임<input id="fNick" maxlength="16" placeholder="익명"></label>
         </div>
       </details>
       <button type="button" class="hr-go" id="hrSend">기록 올리기</button>
