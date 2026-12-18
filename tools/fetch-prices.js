@@ -70,6 +70,17 @@ function price(v) {
 }
 
 async function probe(keyword) {
+  if (keyword === "__raw") {
+    // API 구조 확인용: 검색 한 줄 원본, 서버 목록 후보 주소
+    const r = await call("/market/items/search", { search_keyword: "다이너스티 소드", page: 1, size: 3 });
+    console.log("SEARCH", JSON.stringify(r).slice(0, 2500));
+    for (const p of ["/servers", "/server", "/worlds", "/market/servers", "/game/servers"]) {
+      try { console.log("TRY", p, JSON.stringify(await call(p)).slice(0, 4000)); } catch (e) { console.log("TRY", p, "x", e.message.slice(0, 120)); }
+    }
+    const st = await call("/market/items/100120003/price", { enchant_level: 7 }).catch(e => e.message);
+    console.log("PRICE", JSON.stringify(st).slice(0, 3000));
+    return;
+  }
   const rows = await searchAll(keyword);
   // 이름·강화별로 묶어 매물 있는 서버 수만 요약
   const g = new Map();
