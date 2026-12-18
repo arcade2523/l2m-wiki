@@ -1,28 +1,296 @@
 {
-  "_설명": "주간 시세를 기록할 아이템 목록. keyword는 거래소 아이템 이름(정확히), enchant는 기록할 강화 수치 목록(비우면 검색에 나온 수치 전부 — 장비는 꼭 지정). group은 페이지에서 묶어 보여줄 분류. 후보 확인: node tools/fetch-prices.js --probe \"검색어\"",
-  "items": [
-    { "group": "강화 주문서", "keyword": "축복받은 무기 강화 주문서", "enchant": [] },
-    { "group": "강화 주문서", "keyword": "축복받은 방어구 강화 주문서", "enchant": [] },
-    { "group": "강화 주문서", "keyword": "축복받은 장신구 강화 주문서", "enchant": [] },
-    { "group": "강화 주문서", "keyword": "유물 강화 주문서", "enchant": [] },
-    { "group": "강화 주문서", "keyword": "축복받은 유물 강화 주문서", "enchant": [] },
-    { "group": "강화 주문서", "keyword": "무기 강화 주문서", "enchant": [] },
-    { "group": "강화 주문서", "keyword": "방어구 강화 주문서", "enchant": [] },
-    { "group": "강화 주문서", "keyword": "장신구 강화 주문서", "enchant": [] },
-
-    { "group": "제작 아크스톤", "keyword": "제작 아크스톤 (영웅)", "enchant": [] },
-    { "group": "제작 아크스톤", "keyword": "장비 제작 아크스톤 (영웅)", "enchant": [] },
-    { "group": "제작 아크스톤", "keyword": "스킬북 제작 아크스톤 (영웅)", "enchant": [] },
-    { "group": "제작 아크스톤", "keyword": "제작 아크스톤 (전설)", "enchant": [] },
-    { "group": "제작 아크스톤", "keyword": "장비 제작 아크스톤 (전설)", "enchant": [] },
-    { "group": "제작 아크스톤", "keyword": "제작 아크스톤 (신화)", "enchant": [] },
-
-    { "group": "신성 부여 주문서", "keyword": "상의 신성 부여 주문서 (에바의 수호)", "enchant": [] },
-    { "group": "신성 부여 주문서", "keyword": "상의 신성 부여 주문서 (그랑카인의 돌풍)", "enchant": [] },
-    { "group": "신성 부여 주문서", "keyword": "상의 신성 부여 주문서 (사이하의 은총)", "enchant": [] },
-    { "group": "신성 부여 주문서", "keyword": "하의 신성 부여 주문서 (마프르의 제왕)", "enchant": [] },
-    { "group": "신성 부여 주문서", "keyword": "상의 신성 부여 주문서 (에바의 가호)", "enchant": [] },
-
-    { "group": "장비", "keyword": "핸드 오브 카브리오", "enchant": [0] }
-  ]
+ "_설명": "주간 시세를 기록할 아이템 목록. keyword는 거래소 아이템 이름(정확히), enchant는 기록할 강화 수치 목록(비우면 검색에 나온 수치 전부 — 장비는 꼭 지정). group은 페이지에서 묶어 보여줄 분류. 후보 확인: node tools/fetch-prices.js --probe \"검색어\" featured:true = 시세 페이지에 먼저 노출(12/18 사용자 선택). 장비 강화 수치는 실제 매물이 많은 단계(무기 +7, 방어구 +5).",
+ "items": [
+  {
+   "group": "강화 주문서",
+   "keyword": "축복받은 무기 강화 주문서",
+   "enchant": []
+  },
+  {
+   "group": "강화 주문서",
+   "keyword": "축복받은 방어구 강화 주문서",
+   "enchant": []
+  },
+  {
+   "group": "강화 주문서",
+   "keyword": "축복받은 장신구 강화 주문서",
+   "enchant": []
+  },
+  {
+   "group": "강화 주문서",
+   "keyword": "유물 강화 주문서",
+   "enchant": []
+  },
+  {
+   "group": "강화 주문서",
+   "keyword": "축복받은 유물 강화 주문서",
+   "enchant": [],
+   "featured": true
+  },
+  {
+   "group": "강화 주문서",
+   "keyword": "무기 강화 주문서",
+   "enchant": []
+  },
+  {
+   "group": "강화 주문서",
+   "keyword": "방어구 강화 주문서",
+   "enchant": []
+  },
+  {
+   "group": "강화 주문서",
+   "keyword": "장신구 강화 주문서",
+   "enchant": []
+  },
+  {
+   "group": "제작 아크스톤",
+   "keyword": "제작 아크스톤 (영웅)",
+   "enchant": []
+  },
+  {
+   "group": "제작 아크스톤",
+   "keyword": "장비 제작 아크스톤 (영웅)",
+   "enchant": []
+  },
+  {
+   "group": "제작 아크스톤",
+   "keyword": "스킬북 제작 아크스톤 (영웅)",
+   "enchant": []
+  },
+  {
+   "group": "제작 아크스톤",
+   "keyword": "제작 아크스톤 (전설)",
+   "enchant": [],
+   "featured": true
+  },
+  {
+   "group": "제작 아크스톤",
+   "keyword": "장비 제작 아크스톤 (전설)",
+   "enchant": []
+  },
+  {
+   "group": "제작 아크스톤",
+   "keyword": "제작 아크스톤 (신화)",
+   "enchant": [],
+   "featured": true
+  },
+  {
+   "group": "신성 부여 주문서",
+   "keyword": "상의 신성 부여 주문서 (에바의 수호)",
+   "enchant": []
+  },
+  {
+   "group": "신성 부여 주문서",
+   "keyword": "상의 신성 부여 주문서 (그랑카인의 돌풍)",
+   "enchant": []
+  },
+  {
+   "group": "신성 부여 주문서",
+   "keyword": "상의 신성 부여 주문서 (사이하의 은총)",
+   "enchant": []
+  },
+  {
+   "group": "신성 부여 주문서",
+   "keyword": "하의 신성 부여 주문서 (마프르의 제왕)",
+   "enchant": []
+  },
+  {
+   "group": "신성 부여 주문서",
+   "keyword": "상의 신성 부여 주문서 (에바의 가호)",
+   "enchant": []
+  },
+  {
+   "group": "장비",
+   "keyword": "핸드 오브 카브리오",
+   "enchant": [
+    0
+   ]
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 소드",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 듀얼 소드",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 보우",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 크로스보우",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 오브",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 스태프",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 슬레이어",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 버스터",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 캐논",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 체인소드",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 레이피어",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 핼버드",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 트윈 액스",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 소울 브레이커",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 무기",
+   "keyword": "다이너스티 디스트로이어",
+   "enchant": [
+    7
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 방어구",
+   "keyword": "다이너스티 블래스트",
+   "enchant": [
+    5
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 방어구",
+   "keyword": "다이너스티 투구",
+   "enchant": [
+    5
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 방어구",
+   "keyword": "다이너스티 가이터",
+   "enchant": [
+    5
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 방어구",
+   "keyword": "다이너스티 건틀렛",
+   "enchant": [
+    5
+   ],
+   "featured": true
+  },
+  {
+   "group": "다이너스티 방어구",
+   "keyword": "다이너스티 부츠",
+   "enchant": [
+    5
+   ],
+   "featured": true
+  },
+  {
+   "group": "장신구",
+   "keyword": "크란벨 네크리스",
+   "enchant": [
+    0,
+    5
+   ],
+   "featured": true
+  },
+  {
+   "group": "장신구",
+   "keyword": "크란벨 링",
+   "enchant": [
+    0,
+    5
+   ],
+   "featured": true
+  },
+  {
+   "group": "장신구",
+   "keyword": "여왕의 하프",
+   "enchant": [
+    5
+   ],
+   "featured": true
+  }
+ ]
 }
