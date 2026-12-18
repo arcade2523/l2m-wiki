@@ -359,6 +359,1342 @@
    "grade": 5,
    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
    "group": "장신구"
+  },
+  "100120003+8": {
+   "item_id": 100120003,
+   "name": "다이너스티 소드",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100120003+9": {
+   "item_id": 100120003,
+   "name": "다이너스티 소드",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100120003+10": {
+   "item_id": 100120003,
+   "name": "다이너스티 소드",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100120003+11": {
+   "item_id": 100120003,
+   "name": "다이너스티 소드",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100120003+12": {
+   "item_id": 100120003,
+   "name": "다이너스티 소드",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100120003+13": {
+   "item_id": 100120003,
+   "name": "다이너스티 소드",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100220002+8": {
+   "item_id": 100220002,
+   "name": "다이너스티 듀얼 소드",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100220002+9": {
+   "item_id": 100220002,
+   "name": "다이너스티 듀얼 소드",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100220002+10": {
+   "item_id": 100220002,
+   "name": "다이너스티 듀얼 소드",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100220002+11": {
+   "item_id": 100220002,
+   "name": "다이너스티 듀얼 소드",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100220002+12": {
+   "item_id": 100220002,
+   "name": "다이너스티 듀얼 소드",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100220002+13": {
+   "item_id": 100220002,
+   "name": "다이너스티 듀얼 소드",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100420003+8": {
+   "item_id": 100420003,
+   "name": "다이너스티 보우",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100420003+9": {
+   "item_id": 100420003,
+   "name": "다이너스티 보우",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100420003+10": {
+   "item_id": 100420003,
+   "name": "다이너스티 보우",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100420003+11": {
+   "item_id": 100420003,
+   "name": "다이너스티 보우",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100420003+12": {
+   "item_id": 100420003,
+   "name": "다이너스티 보우",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100420003+13": {
+   "item_id": 100420003,
+   "name": "다이너스티 보우",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100820003+8": {
+   "item_id": 100820003,
+   "name": "다이너스티 크로스보우",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100820003+9": {
+   "item_id": 100820003,
+   "name": "다이너스티 크로스보우",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100820003+10": {
+   "item_id": 100820003,
+   "name": "다이너스티 크로스보우",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100820003+11": {
+   "item_id": 100820003,
+   "name": "다이너스티 크로스보우",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100820003+12": {
+   "item_id": 100820003,
+   "name": "다이너스티 크로스보우",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100820003+13": {
+   "item_id": 100820003,
+   "name": "다이너스티 크로스보우",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100620002+8": {
+   "item_id": 100620002,
+   "name": "다이너스티 오브",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100620002+9": {
+   "item_id": 100620002,
+   "name": "다이너스티 오브",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100620002+10": {
+   "item_id": 100620002,
+   "name": "다이너스티 오브",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100620002+11": {
+   "item_id": 100620002,
+   "name": "다이너스티 오브",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100620002+12": {
+   "item_id": 100620002,
+   "name": "다이너스티 오브",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100620002+13": {
+   "item_id": 100620002,
+   "name": "다이너스티 오브",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100520002+8": {
+   "item_id": 100520002,
+   "name": "다이너스티 스태프",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100520002+9": {
+   "item_id": 100520002,
+   "name": "다이너스티 스태프",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100520002+10": {
+   "item_id": 100520002,
+   "name": "다이너스티 스태프",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100520002+11": {
+   "item_id": 100520002,
+   "name": "다이너스티 스태프",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100520002+12": {
+   "item_id": 100520002,
+   "name": "다이너스티 스태프",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100520002+13": {
+   "item_id": 100520002,
+   "name": "다이너스티 스태프",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100320002+8": {
+   "item_id": 100320002,
+   "name": "다이너스티 슬레이어",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100320002+9": {
+   "item_id": 100320002,
+   "name": "다이너스티 슬레이어",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100320002+10": {
+   "item_id": 100320002,
+   "name": "다이너스티 슬레이어",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100320002+11": {
+   "item_id": 100320002,
+   "name": "다이너스티 슬레이어",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100320002+12": {
+   "item_id": 100320002,
+   "name": "다이너스티 슬레이어",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100320002+13": {
+   "item_id": 100320002,
+   "name": "다이너스티 슬레이어",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100920003+8": {
+   "item_id": 100920003,
+   "name": "다이너스티 버스터",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100920003+9": {
+   "item_id": 100920003,
+   "name": "다이너스티 버스터",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100920003+10": {
+   "item_id": 100920003,
+   "name": "다이너스티 버스터",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100920003+11": {
+   "item_id": 100920003,
+   "name": "다이너스티 버스터",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100920003+12": {
+   "item_id": 100920003,
+   "name": "다이너스티 버스터",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100920003+13": {
+   "item_id": 100920003,
+   "name": "다이너스티 버스터",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101220003+8": {
+   "item_id": 101220003,
+   "name": "다이너스티 캐논",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101220003+9": {
+   "item_id": 101220003,
+   "name": "다이너스티 캐논",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101220003+10": {
+   "item_id": 101220003,
+   "name": "다이너스티 캐논",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101220003+11": {
+   "item_id": 101220003,
+   "name": "다이너스티 캐논",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101220003+12": {
+   "item_id": 101220003,
+   "name": "다이너스티 캐논",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101220003+13": {
+   "item_id": 101220003,
+   "name": "다이너스티 캐논",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101020003+8": {
+   "item_id": 101020003,
+   "name": "다이너스티 체인소드",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101020003+9": {
+   "item_id": 101020003,
+   "name": "다이너스티 체인소드",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101020003+10": {
+   "item_id": 101020003,
+   "name": "다이너스티 체인소드",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101020003+11": {
+   "item_id": 101020003,
+   "name": "다이너스티 체인소드",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101020003+12": {
+   "item_id": 101020003,
+   "name": "다이너스티 체인소드",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101020003+13": {
+   "item_id": 101020003,
+   "name": "다이너스티 체인소드",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101120003+8": {
+   "item_id": 101120003,
+   "name": "다이너스티 레이피어",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101120003+9": {
+   "item_id": 101120003,
+   "name": "다이너스티 레이피어",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101120003+10": {
+   "item_id": 101120003,
+   "name": "다이너스티 레이피어",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101120003+11": {
+   "item_id": 101120003,
+   "name": "다이너스티 레이피어",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101120003+12": {
+   "item_id": 101120003,
+   "name": "다이너스티 레이피어",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101120003+13": {
+   "item_id": 101120003,
+   "name": "다이너스티 레이피어",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100720003+8": {
+   "item_id": 100720003,
+   "name": "다이너스티 핼버드",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100720003+9": {
+   "item_id": 100720003,
+   "name": "다이너스티 핼버드",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100720003+10": {
+   "item_id": 100720003,
+   "name": "다이너스티 핼버드",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100720003+11": {
+   "item_id": 100720003,
+   "name": "다이너스티 핼버드",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100720003+12": {
+   "item_id": 100720003,
+   "name": "다이너스티 핼버드",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100720003+13": {
+   "item_id": 100720003,
+   "name": "다이너스티 핼버드",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101320003+8": {
+   "item_id": 101320003,
+   "name": "다이너스티 트윈 액스",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101320003+9": {
+   "item_id": 101320003,
+   "name": "다이너스티 트윈 액스",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101320003+10": {
+   "item_id": 101320003,
+   "name": "다이너스티 트윈 액스",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101320003+11": {
+   "item_id": 101320003,
+   "name": "다이너스티 트윈 액스",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101320003+12": {
+   "item_id": 101320003,
+   "name": "다이너스티 트윈 액스",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101320003+13": {
+   "item_id": 101320003,
+   "name": "다이너스티 트윈 액스",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101420003+8": {
+   "item_id": 101420003,
+   "name": "다이너스티 소울 브레이커",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101420003+9": {
+   "item_id": 101420003,
+   "name": "다이너스티 소울 브레이커",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101420003+10": {
+   "item_id": 101420003,
+   "name": "다이너스티 소울 브레이커",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101420003+11": {
+   "item_id": 101420003,
+   "name": "다이너스티 소울 브레이커",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101420003+12": {
+   "item_id": 101420003,
+   "name": "다이너스티 소울 브레이커",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101420003+13": {
+   "item_id": 101420003,
+   "name": "다이너스티 소울 브레이커",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101520003+8": {
+   "item_id": 101520003,
+   "name": "다이너스티 디스트로이어",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101520003+9": {
+   "item_id": 101520003,
+   "name": "다이너스티 디스트로이어",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101520003+10": {
+   "item_id": 101520003,
+   "name": "다이너스티 디스트로이어",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101520003+11": {
+   "item_id": 101520003,
+   "name": "다이너스티 디스트로이어",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101520003+12": {
+   "item_id": 101520003,
+   "name": "다이너스티 디스트로이어",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101520003+13": {
+   "item_id": 101520003,
+   "name": "다이너스티 디스트로이어",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "200120005+6": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200120005+7": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200120005+8": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200120005+9": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200120005+10": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200120005+11": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200120005+12": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200120005+13": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+6": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+7": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+8": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+9": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+10": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+11": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+12": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+13": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+6": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+7": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+8": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+9": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+10": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+11": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+12": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+13": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+6": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+7": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+8": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+9": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+10": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+11": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+12": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+13": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+6": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+7": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+8": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+9": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+10": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+11": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+12": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+13": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "300120006+1": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 1,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+2": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 2,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+3": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 3,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+4": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 4,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+6": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+7": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+8": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+9": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+10": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+11": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+12": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+13": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300320005+1": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 1,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+2": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 2,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+3": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 3,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+4": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 4,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+6": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+7": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+8": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+9": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+10": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+11": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+12": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+13": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "301120001+0": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+1": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 1,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+2": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 2,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+3": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 3,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+4": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 4,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+6": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+7": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+8": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+9": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+10": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+11": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+12": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
+  },
+  "301120001+13": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
   }
  },
  "snapshots": [
@@ -511,323 +1847,2194 @@
    "date": "2026-12-18",
    "prices": {
     "500200002+0": {
-     "now": 15,
-     "avg": 56.8409,
-     "min": 14,
-     "max": 250,
-     "listed": 22
+     "w": {
+      "1001": [
+       38,
+       44
+      ],
+      "1011": [
+       33,
+       42
+      ],
+      "1021": [
+       42,
+       43
+      ],
+      "1031": [
+       46,
+       47
+      ],
+      "1041": [
+       46,
+       43
+      ],
+      "1051": [
+       44,
+       45
+      ],
+      "1061": [
+       43,
+       48
+      ],
+      "1071": [
+       45,
+       49
+      ],
+      "1081": [
+       48,
+       45
+      ],
+      "1091": [
+       43,
+       50
+      ],
+      "1101": [
+       59,
+       65
+      ],
+      "1111": [
+       43,
+       45
+      ],
+      "1121": [
+       40,
+       42
+      ],
+      "1131": [
+       50,
+       50
+      ],
+      "1141": [
+       47,
+       49
+      ],
+      "1151": [
+       50,
+       60
+      ],
+      "1161": [
+       65,
+       74
+      ],
+      "1171": [
+       16.6666,
+       19
+      ],
+      "1181": [
+       18,
+       19.5
+      ],
+      "1191": [
+       22,
+       21
+      ],
+      "1201": [
+       177,
+       160
+      ],
+      "1211": [
+       177,
+       190
+      ]
+     }
     },
     "500200004+0": {
-     "now": 2,
-     "avg": 23.0149,
-     "min": 1.9736,
-     "max": 68,
-     "listed": 22
+     "w": {
+      "1001": [
+       18,
+       22
+      ],
+      "1011": [
+       18,
+       20.5
+      ],
+      "1021": [
+       21,
+       22
+      ],
+      "1031": [
+       21,
+       26
+      ],
+      "1041": [
+       19,
+       22
+      ],
+      "1051": [
+       20,
+       24
+      ],
+      "1061": [
+       22,
+       24.875
+      ],
+      "1071": [
+       22,
+       23
+      ],
+      "1081": [
+       24,
+       24
+      ],
+      "1091": [
+       23,
+       24
+      ],
+      "1101": [
+       24,
+       25.9
+      ],
+      "1111": [
+       20,
+       24
+      ],
+      "1121": [
+       19,
+       22
+      ],
+      "1131": [
+       22,
+       23
+      ],
+      "1141": [
+       20,
+       23
+      ],
+      "1151": [
+       24,
+       30
+      ],
+      "1161": [
+       30,
+       34
+      ],
+      "1171": [
+       3,
+       3.2432
+      ],
+      "1181": [
+       2,
+       2.5
+      ],
+      "1191": [
+       3,
+       3.31
+      ],
+      "1201": [
+       49,
+       50
+      ],
+      "1211": [
+       27,
+       33
+      ]
+     }
     },
     "500200016+0": {
-     "now": 23,
-     "avg": 91.5909,
-     "min": 20,
-     "max": 395,
-     "listed": 22
+     "w": {
+      "1001": [
+       61,
+       75
+      ],
+      "1011": [
+       85,
+       74
+      ],
+      "1021": [
+       79,
+       75
+      ],
+      "1031": [
+       87,
+       88
+      ],
+      "1041": [
+       73,
+       84.5
+      ],
+      "1051": [
+       80,
+       84
+      ],
+      "1061": [
+       80,
+       79.5
+      ],
+      "1071": [
+       91.5,
+       85
+      ],
+      "1081": [
+       80,
+       74
+      ],
+      "1091": [
+       90,
+       100
+      ],
+      "1101": [
+       115,
+       100
+      ],
+      "1111": [
+       87.5,
+       78
+      ],
+      "1121": [
+       68,
+       75
+      ],
+      "1131": [
+       95,
+       83
+      ],
+      "1141": [
+       87,
+       92.5
+      ],
+      "1151": [
+       103,
+       95
+      ],
+      "1161": [
+       108,
+       120
+      ],
+      "1171": [
+       25,
+       26
+      ],
+      "1181": [
+       23,
+       24
+      ],
+      "1191": [
+       24,
+       25
+      ],
+      "1201": [
+       278,
+       229
+      ],
+      "1211": [
+       360,
+       248.5
+      ]
+     }
     },
     "500200036+0": {
-     "now": 0.647,
-     "avg": 0.857,
-     "min": 0.4545,
-     "max": 2.5,
-     "listed": 22
+     "w": {
+      "1001": [
+       0.7131,
+       0.7692
+      ],
+      "1011": [
+       0.7692,
+       0.7
+      ],
+      "1021": [
+       0.8928,
+       0.8
+      ],
+      "1031": [
+       0.7692,
+       0.75
+      ],
+      "1041": [
+       0.8333,
+       0.8
+      ],
+      "1051": [
+       0.6666,
+       0.8205
+      ],
+      "1061": [
+       0.9803,
+       0.9833
+      ],
+      "1071": [
+       0.8,
+       0.8474
+      ],
+      "1081": [
+       0.8474,
+       0.886
+      ],
+      "1091": [
+       0.8333,
+       0.8333
+      ],
+      "1101": [
+       0.909,
+       0.88
+      ],
+      "1111": [
+       0.7049,
+       0.8585
+      ],
+      "1121": [
+       0.647,
+       0.75
+      ],
+      "1131": [
+       0.7142,
+       0.7692
+      ],
+      "1141": [
+       0.75,
+       0.7768
+      ],
+      "1151": [
+       0.6511,
+       0.7846
+      ],
+      "1161": [
+       0.8333,
+       1
+      ],
+      "1171": [
+       0.9,
+       0.829
+      ],
+      "1181": [
+       0.9615,
+       0.8
+      ],
+      "1191": [
+       0.85,
+       0.8269
+      ],
+      "1201": [
+       1.8,
+       1.25
+      ],
+      "1211": [
+       1.5555,
+       1.1403
+      ]
+     }
     },
     "500200037+0": {
-     "now": 390,
-     "avg": 492.5606,
-     "min": 350,
-     "max": 900,
-     "listed": 22
+     "w": {
+      "1001": [
+       405,
+       483.3333
+      ],
+      "1011": [
+       439,
+       422
+      ],
+      "1021": [
+       416,
+       420
+      ],
+      "1031": [
+       389,
+       409.5
+      ],
+      "1041": [
+       488,
+       449.5
+      ],
+      "1051": [
+       450,
+       414
+      ],
+      "1061": [
+       579,
+       599.5
+      ],
+      "1071": [
+       437,
+       500
+      ],
+      "1081": [
+       499,
+       595
+      ],
+      "1091": [
+       450,
+       464.5
+      ],
+      "1101": [
+       558,
+       539
+      ],
+      "1111": [
+       590,
+       650
+      ],
+      "1121": [
+       420,
+       425
+      ],
+      "1131": [
+       418,
+       450
+      ],
+      "1141": [
+       440,
+       494.5
+      ],
+      "1151": [
+       398,
+       479
+      ],
+      "1161": [
+       490,
+       550
+      ],
+      "1171": [
+       488,
+       446
+      ],
+      "1181": [
+       699,
+       539
+      ],
+      "1191": [
+       799,
+       524
+      ],
+      "1201": [
+       600,
+       449.5
+      ],
+      "1211": [
+       690,
+       533
+      ]
+     }
     },
     "500200001+0": {
-     "now": 0.0245,
-     "avg": 0.0537,
-     "min": 0.003,
-     "max": 0.238,
-     "listed": 22
+     "w": {
+      "1001": [
+       0.0369,
+       0.037
+      ],
+      "1011": [
+       0.042,
+       0.041
+      ],
+      "1021": [
+       0.0428,
+       0.056
+      ],
+      "1031": [
+       0.0468,
+       0.0398
+      ],
+      "1041": [
+       0.042,
+       0.0446
+      ],
+      "1051": [
+       0.055,
+       0.048
+      ],
+      "1061": [
+       0.045,
+       0.045
+      ],
+      "1071": [
+       0.0695,
+       0.049
+      ],
+      "1081": [
+       0.0574,
+       0.0401
+      ],
+      "1091": [
+       0.03,
+       0.03
+      ],
+      "1101": [
+       0.035,
+       0.03
+      ],
+      "1111": [
+       0.023,
+       0.037
+      ],
+      "1121": [
+       0.0362,
+       0.036
+      ],
+      "1131": [
+       0.0359,
+       0.0441
+      ],
+      "1141": [
+       0.0285,
+       0.029
+      ],
+      "1151": [
+       0.0667,
+       0.066
+      ],
+      "1161": [
+       0.059,
+       0.0574
+      ],
+      "1171": [
+       0.1232,
+       0.11
+      ],
+      "1181": [
+       0.1041,
+       0.13
+      ],
+      "1191": [
+       0.1135,
+       0.129
+      ],
+      "1201": [
+       0.05,
+       0.0505
+      ],
+      "1211": [
+       0.0396,
+       0.0337
+      ]
+     }
     },
     "500200003+0": {
-     "now": 0.0021,
-     "avg": 0.0036,
-     "min": 0.0013,
-     "max": 0.01,
-     "listed": 22
+     "w": {
+      "1001": [
+       0.0036,
+       0.0033
+      ],
+      "1011": [
+       0.0015,
+       0.0028
+      ],
+      "1021": [
+       0.0021,
+       0.0026
+      ],
+      "1031": [
+       0.0038,
+       0.0035
+      ],
+      "1041": [
+       0.005,
+       0.0039
+      ],
+      "1051": [
+       0.0048,
+       0.004
+      ],
+      "1061": [
+       0.0036,
+       0.0033
+      ],
+      "1071": [
+       0.004,
+       0.0038
+      ],
+      "1081": [
+       0.0025,
+       0.0028
+      ],
+      "1091": [
+       0.0029,
+       0.0028
+      ],
+      "1101": [
+       0.0024,
+       0.0021
+      ],
+      "1111": [
+       0.0028,
+       0.0026
+      ],
+      "1121": [
+       0.0029,
+       0.0035
+      ],
+      "1131": [
+       0.0025,
+       0.0026
+      ],
+      "1141": [
+       0.0022,
+       0.002
+      ],
+      "1151": [
+       0.0054,
+       0.005
+      ],
+      "1161": [
+       0.0033,
+       0.0043
+      ],
+      "1171": [
+       0.0039,
+       0.0046
+      ],
+      "1181": [
+       0.0052,
+       0.0059
+      ],
+      "1191": [
+       0.0037,
+       0.0043
+      ],
+      "1201": [
+       0.0041,
+       0.0041
+      ],
+      "1211": [
+       0.0055,
+       0.0055
+      ]
+     }
     },
     "500200015+0": {
-     "now": 0.0235,
-     "avg": 0.0584,
-     "min": 0.013,
-     "max": 0.22,
-     "listed": 22
+     "w": {
+      "1001": [
+       0.035,
+       0.034
+      ],
+      "1011": [
+       0.0444,
+       0.0355
+      ],
+      "1021": [
+       0.04,
+       0.0466
+      ],
+      "1031": [
+       0.0536,
+       0.0488
+      ],
+      "1041": [
+       0.04,
+       0.0458
+      ],
+      "1051": [
+       0.0415,
+       0.044
+      ],
+      "1061": [
+       0.0358,
+       0.0398
+      ],
+      "1071": [
+       0.0973,
+       0.0558
+      ],
+      "1081": [
+       0.075,
+       0.0615
+      ],
+      "1091": [
+       0.045,
+       0.0417
+      ],
+      "1101": [
+       0.05,
+       0.0397
+      ],
+      "1111": [
+       0.03,
+       0.03
+      ],
+      "1121": [
+       0.05,
+       0.05
+      ],
+      "1131": [
+       0.025,
+       0.0377
+      ],
+      "1141": [
+       0.0235,
+       0.0261
+      ],
+      "1151": [
+       0.0573,
+       0.0662
+      ],
+      "1161": [
+       0.0632,
+       0.0632
+      ],
+      "1171": [
+       0.125,
+       0.11
+      ],
+      "1181": [
+       0.1145,
+       0.1266
+      ],
+      "1191": [
+       0.11,
+       0.1333
+      ],
+      "1201": [
+       0.0709,
+       0.0798
+      ],
+      "1211": [
+       0.0675,
+       0.07
+      ]
+     }
     },
     "600713007+0": {
-     "now": 77.5,
-     "avg": 193.1294,
-     "min": 33.3333,
-     "max": 1424,
-     "listed": 19
+     "w": {
+      "1001": [
+       100,
+       null
+      ],
+      "1011": [
+       77.5,
+       100
+      ],
+      "1021": [
+       99.8,
+       100
+      ],
+      "1031": [
+       99.3333,
+       34.9999
+      ],
+      "1041": [
+       99.5,
+       89
+      ],
+      "1051": [
+       160,
+       94
+      ],
+      "1061": [
+       95,
+       50
+      ],
+      "1071": [
+       100,
+       50
+      ],
+      "1081": [
+       98.3333,
+       99.5
+      ],
+      "1091": [
+       140,
+       145
+      ],
+      "1101": [
+       100,
+       100
+      ],
+      "1111": [
+       100,
+       98.5714
+      ],
+      "1121": [
+       100,
+       120
+      ],
+      "1131": [
+       120,
+       150
+      ],
+      "1141": [
+       100,
+       1424
+      ],
+      "1151": [
+       100,
+       null
+      ],
+      "1161": [
+       100,
+       null
+      ],
+      "1201": [
+       320,
+       155
+      ],
+      "1211": [
+       220,
+       280
+      ]
+     }
     },
     "600713008+0": {
-     "now": 8.3157,
-     "avg": 257.9682,
-     "min": 9.5238,
-     "max": 3923,
-     "listed": 19
+     "w": {
+      "1001": [
+       20,
+       1100
+      ],
+      "1011": [
+       25,
+       10
+      ],
+      "1021": [
+       25,
+       33.3333
+      ],
+      "1031": [
+       15.3,
+       322
+      ],
+      "1041": [
+       14.2857,
+       433
+      ],
+      "1051": [
+       16.129,
+       100
+      ],
+      "1061": [
+       14.2857,
+       9.5238
+      ],
+      "1071": [
+       28.5714,
+       10
+      ],
+      "1081": [
+       13.6363,
+       210
+      ],
+      "1091": [
+       14.375,
+       33.3333
+      ],
+      "1101": [
+       8.3157,
+       null
+      ],
+      "1111": [
+       20,
+       33.3333
+      ],
+      "1121": [
+       8.923,
+       null
+      ],
+      "1131": [
+       13.0434,
+       null
+      ],
+      "1141": [
+       16.6666,
+       100
+      ],
+      "1151": [
+       14.2857,
+       100
+      ],
+      "1161": [
+       24,
+       null
+      ],
+      "1201": [
+       33.3333,
+       375
+      ],
+      "1211": [
+       75,
+       1000
+      ]
+     }
     },
     "600713009+0": {
-     "now": 25,
-     "avg": 56.5729,
-     "min": 6.6666,
-     "max": 300,
-     "listed": 19
+     "w": {
+      "1001": [
+       100,
+       90
+      ],
+      "1011": [
+       33.3333,
+       33.3333
+      ],
+      "1021": [
+       40,
+       50
+      ],
+      "1031": [
+       33.3333,
+       50
+      ],
+      "1041": [
+       43.75,
+       null
+      ],
+      "1051": [
+       33.3333,
+       50
+      ],
+      "1061": [
+       50,
+       35
+      ],
+      "1071": [
+       50,
+       null
+      ],
+      "1081": [
+       100,
+       37
+      ],
+      "1091": [
+       33.3333,
+       34
+      ],
+      "1101": [
+       25,
+       33.3333
+      ],
+      "1111": [
+       30,
+       50
+      ],
+      "1121": [
+       33.25,
+       null
+      ],
+      "1131": [
+       45,
+       32.5
+      ],
+      "1141": [
+       25,
+       25
+      ],
+      "1151": [
+       29.9,
+       6.6666
+      ],
+      "1161": [
+       25,
+       33.3333
+      ],
+      "1201": [
+       175,
+       100
+      ],
+      "1211": [
+       208.3333,
+       245
+      ]
+     }
     },
     "600712007+0": {
-     "now": 4300,
-     "avg": 5307.3823,
-     "min": 4000,
-     "max": 9999,
-     "listed": 16
+     "w": {
+      "1001": [
+       4700,
+       null
+      ],
+      "1011": [
+       4400,
+       5400
+      ],
+      "1021": [
+       4900,
+       4300
+      ],
+      "1031": [
+       5000,
+       null
+      ],
+      "1041": [
+       5800,
+       4500
+      ],
+      "1051": [
+       5500,
+       5500
+      ],
+      "1061": [
+       4880,
+       5000
+      ],
+      "1071": [
+       5300,
+       5300
+      ],
+      "1081": [
+       4300,
+       4175
+      ],
+      "1091": [
+       5200,
+       4740
+      ],
+      "1101": [
+       4900,
+       5150
+      ],
+      "1111": [
+       10000,
+       5000
+      ],
+      "1121": [
+       6000,
+       4600
+      ],
+      "1131": [
+       5400,
+       5300
+      ],
+      "1141": [
+       null,
+       4800
+      ],
+      "1151": [
+       6000,
+       5550
+      ],
+      "1161": [
+       5000,
+       4999.5
+      ],
+      "1201": [
+       null,
+       7800
+      ],
+      "1211": [
+       null,
+       8111
+      ]
+     }
     },
     "600712008+0": {
-     "now": 249,
-     "avg": 1131.5,
-     "min": 240,
-     "max": 5000,
-     "listed": 17
+     "w": {
+      "1001": [
+       500,
+       null
+      ],
+      "1011": [
+       2222,
+       null
+      ],
+      "1021": [
+       500,
+       null
+      ],
+      "1031": [
+       477,
+       null
+      ],
+      "1041": [
+       695,
+       null
+      ],
+      "1051": [
+       750,
+       null
+      ],
+      "1061": [
+       249,
+       null
+      ],
+      "1071": [
+       1000,
+       null
+      ],
+      "1081": [
+       590,
+       505
+      ],
+      "1091": [
+       349,
+       245
+      ],
+      "1101": [
+       490,
+       null
+      ],
+      "1111": [
+       485,
+       539
+      ],
+      "1121": [
+       550,
+       null
+      ],
+      "1131": [
+       490,
+       null
+      ],
+      "1141": [
+       499,
+       null
+      ],
+      "1151": [
+       3250,
+       250
+      ],
+      "1161": [
+       4999.5,
+       250
+      ],
+      "1201": [
+       null,
+       5000
+      ]
+     }
     },
     "600711007+0": {
-     "now": 9000,
-     "avg": 9996.4444,
-     "min": 7500,
-     "max": 15001,
-     "listed": 19
+     "w": {
+      "1001": [
+       10500,
+       9488.5
+      ],
+      "1011": [
+       10500,
+       null
+      ],
+      "1021": [
+       9950,
+       9900
+      ],
+      "1031": [
+       9650,
+       9200
+      ],
+      "1041": [
+       9500,
+       9799.5
+      ],
+      "1051": [
+       9000,
+       9899
+      ],
+      "1061": [
+       10000,
+       10000
+      ],
+      "1071": [
+       10000,
+       10000
+      ],
+      "1081": [
+       99000,
+       10000
+      ],
+      "1091": [
+       10500,
+       10000
+      ],
+      "1101": [
+       9900,
+       9500
+      ],
+      "1111": [
+       9500,
+       10000
+      ],
+      "1121": [
+       10000,
+       9900
+      ],
+      "1131": [
+       9800,
+       7500
+      ],
+      "1141": [
+       9800,
+       9750
+      ],
+      "1151": [
+       9999,
+       9999
+      ],
+      "1161": [
+       9900,
+       9500
+      ],
+      "1201": [
+       9899,
+       10500
+      ],
+      "1211": [
+       14999,
+       15000
+      ]
+     }
     },
     "503020009+0": {
-     "now": 215,
-     "avg": 497.3461,
-     "min": 160,
-     "max": 2500,
-     "listed": 12
+     "w": {
+      "1001": [
+       479,
+       498
+      ],
+      "1011": [
+       688,
+       null
+      ],
+      "1021": [
+       null,
+       250
+      ],
+      "1031": [
+       539,
+       549
+      ],
+      "1041": [
+       505,
+       447.5
+      ],
+      "1051": [
+       380,
+       null
+      ],
+      "1061": [
+       490,
+       300
+      ],
+      "1071": [
+       822,
+       249.5
+      ],
+      "1081": [
+       215,
+       null
+      ],
+      "1091": [
+       null,
+       160
+      ],
+      "1101": [
+       374,
+       350
+      ],
+      "1111": [
+       null,
+       300
+      ],
+      "1121": [
+       null,
+       267.5
+      ],
+      "1131": [
+       499,
+       null
+      ],
+      "1141": [
+       null,
+       650
+      ],
+      "1151": [
+       444,
+       444
+      ],
+      "1211": [
+       1800,
+       2000
+      ]
+     }
     },
     "503020007+0": {
-     "now": 499,
-     "avg": 721,
-     "min": 555,
-     "max": 900,
-     "listed": 11
+     "w": {
+      "1001": [
+       1150,
+       null
+      ],
+      "1011": [
+       999,
+       null
+      ],
+      "1031": [
+       499,
+       null
+      ],
+      "1051": [
+       999,
+       null
+      ],
+      "1061": [
+       null,
+       600
+      ],
+      "1081": [
+       1100,
+       null
+      ],
+      "1091": [
+       999,
+       800
+      ],
+      "1101": [
+       990,
+       null
+      ],
+      "1111": [
+       680,
+       555
+      ],
+      "1131": [
+       1000,
+       800
+      ],
+      "1151": [
+       855,
+       null
+      ],
+      "1201": [
+       null,
+       850
+      ],
+      "1211": [
+       1500,
+       null
+      ]
+     }
     },
     "503020010+0": {
-     "now": 650,
-     "avg": 671.7,
-     "min": 400,
-     "max": 1385,
-     "listed": 10
+     "w": {
+      "1001": [
+       900,
+       847.5
+      ],
+      "1011": [
+       null,
+       499
+      ],
+      "1021": [
+       850,
+       600
+      ],
+      "1031": [
+       650,
+       475
+      ],
+      "1041": [
+       2222,
+       697
+      ],
+      "1051": [
+       null,
+       600
+      ],
+      "1061": [
+       880,
+       819
+      ],
+      "1071": [
+       698,
+       null
+      ],
+      "1081": [
+       null,
+       750
+      ],
+      "1091": [
+       null,
+       713.5
+      ],
+      "1101": [
+       698,
+       556.5
+      ],
+      "1111": [
+       700,
+       620
+      ],
+      "1121": [
+       700,
+       650
+      ],
+      "1131": [
+       null,
+       720
+      ],
+      "1141": [
+       null,
+       740
+      ],
+      "1151": [
+       699,
+       null
+      ],
+      "1161": [
+       750,
+       788
+      ]
+     }
     },
     "503020011+0": {
-     "now": 900,
-     "avg": 772.25,
-     "min": 100,
-     "max": 1000,
-     "listed": 9
+     "w": {
+      "1011": [
+       1200,
+       null
+      ],
+      "1031": [
+       980,
+       989
+      ],
+      "1041": [
+       null,
+       1000
+      ],
+      "1061": [
+       1000,
+       null
+      ],
+      "1071": [
+       1500,
+       null
+      ],
+      "1121": [
+       900,
+       null
+      ],
+      "1131": [
+       933,
+       null
+      ],
+      "1141": [
+       null,
+       1000
+      ],
+      "1151": [
+       1200,
+       100
+      ],
+      "1161": [
+       1100,
+       null
+      ],
+      "1211": [
+       4000,
+       null
+      ]
+     }
     },
     "503030012+0": {
-     "now": 20,
-     "avg": 211.2543,
-     "min": 16.6666,
-     "max": 3100,
-     "listed": 19
+     "w": {
+      "1001": [
+       25,
+       20
+      ],
+      "1011": [
+       33.3333,
+       33.3333
+      ],
+      "1021": [
+       50,
+       175
+      ],
+      "1031": [
+       30,
+       1675.5
+      ],
+      "1041": [
+       33.3333,
+       33.3333
+      ],
+      "1051": [
+       30,
+       33.3333
+      ],
+      "1061": [
+       20,
+       33.3333
+      ],
+      "1071": [
+       46.6666,
+       33.3333
+      ],
+      "1081": [
+       25,
+       66.6666
+      ],
+      "1091": [
+       25,
+       50
+      ],
+      "1101": [
+       33.3333,
+       20
+      ],
+      "1111": [
+       20,
+       20
+      ],
+      "1121": [
+       41.6666,
+       25
+      ],
+      "1131": [
+       37.5,
+       1050
+      ],
+      "1141": [
+       33.3333,
+       33.3333
+      ],
+      "1151": [
+       20,
+       244.6666
+      ],
+      "1161": [
+       33.3333,
+       117
+      ],
+      "1201": [
+       100,
+       100
+      ],
+      "1211": [
+       239,
+       250
+      ]
+     }
     },
     "100630002+0": {
-     "now": 100,
-     "avg": 202.5526,
-     "min": 100,
-     "max": 890,
-     "listed": 16
-    },
-    "100120003+7": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
+     "w": {
+      "1001": [
+       null,
+       100
+      ],
+      "1011": [
+       108,
+       109.5
+      ],
+      "1031": [
+       134,
+       108
+      ],
+      "1041": [
+       199,
+       100
+      ],
+      "1051": [
+       150,
+       102.5
+      ],
+      "1061": [
+       110,
+       100
+      ],
+      "1071": [
+       null,
+       100
+      ],
+      "1081": [
+       150,
+       121.5
+      ],
+      "1091": [
+       155,
+       100
+      ],
+      "1101": [
+       159,
+       100
+      ],
+      "1111": [
+       null,
+       105
+      ],
+      "1121": [
+       124,
+       100
+      ],
+      "1131": [
+       222,
+       110
+      ],
+      "1141": [
+       128,
+       null
+      ],
+      "1151": [
+       100,
+       100
+      ],
+      "1161": [
+       null,
+       111
+      ],
+      "1171": [
+       1500,
+       890
+      ],
+      "1181": [
+       999,
+       null
+      ],
+      "1191": [
+       null,
+       790
+      ],
+      "1201": [
+       250,
+       268
+      ],
+      "1211": [
+       499,
+       333
+      ]
+     }
     },
     "100220002+7": {
-     "now": null,
-     "avg": 37400,
-     "min": 37400,
-     "max": 37400,
-     "listed": 0
+     "w": {
+      "1011": [
+       null,
+       37400
+      ]
+     }
     },
     "100420003+7": {
-     "now": null,
-     "avg": 38000,
-     "min": 38000,
-     "max": 38000,
-     "listed": 0
-    },
-    "100820003+7": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
+     "w": {
+      "1071": [
+       null,
+       38000
+      ]
+     }
     },
     "100620002+7": {
-     "now": 42000,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 1
-    },
-    "100520002+7": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
+     "w": {
+      "1061": [
+       42000,
+       null
+      ]
+     }
     },
     "100320002+7": {
-     "now": 39999,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 2
-    },
-    "100920003+7": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
-    },
-    "101220003+7": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
-    },
-    "101020003+7": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
-    },
-    "101120003+7": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
-    },
-    "100720003+7": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
+     "w": {
+      "1041": [
+       39999,
+       null
+      ],
+      "1081": [
+       41000,
+       null
+      ]
+     }
     },
     "101320003+7": {
-     "now": 36999,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 1
+     "w": {
+      "1161": [
+       36999,
+       null
+      ]
+     }
     },
     "101420003+7": {
-     "now": null,
-     "avg": 39999,
-     "min": 39999,
-     "max": 39999,
-     "listed": 0
+     "w": {
+      "1041": [
+       null,
+       39999
+      ]
+     }
     },
     "101520003+7": {
-     "now": 39000,
-     "avg": 95000,
-     "min": 95000,
-     "max": 95000,
-     "listed": 1
+     "w": {
+      "1141": [
+       39000,
+       null
+      ],
+      "1211": [
+       null,
+       95000
+      ]
+     }
     },
     "200120005+5": {
-     "now": 38000,
-     "avg": 32500,
-     "min": 30000,
-     "max": 35000,
-     "listed": 1
+     "w": {
+      "1031": [
+       null,
+       30000
+      ],
+      "1051": [
+       null,
+       35000
+      ],
+      "1071": [
+       38000,
+       null
+      ]
+     }
     },
     "200520005+5": {
-     "now": 65000,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 1
+     "w": {
+      "1081": [
+       65000,
+       null
+      ]
+     }
     },
     "200220003+5": {
-     "now": 58000,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 1
+     "w": {
+      "1111": [
+       58000,
+       null
+      ]
+     }
     },
     "200320004+5": {
-     "now": 44000,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 2
-    },
-    "200420004+5": {
-     "now": null,
-     "avg": null,
-     "min": null,
-     "max": null,
-     "listed": 0
+     "w": {
+      "1021": [
+       44000,
+       null
+      ],
+      "1131": [
+       55000,
+       null
+      ]
+     }
     },
     "300120006+0": {
-     "now": 12900,
-     "avg": 11499.8333,
-     "min": 10999,
-     "max": 12500,
-     "listed": 3
+     "w": {
+      "1061": [
+       15000,
+       null
+      ],
+      "1071": [
+       13000,
+       null
+      ],
+      "1081": [
+       null,
+       10999.5
+      ],
+      "1101": [
+       12900,
+       null
+      ],
+      "1111": [
+       null,
+       12500
+      ],
+      "1151": [
+       null,
+       11000
+      ]
+     }
+    },
+    "300120006+2": {
+     "w": {
+      "1061": [
+       13500,
+       null
+      ]
+     }
+    },
+    "300120006+3": {
+     "w": {
+      "1021": [
+       null,
+       14300
+      ],
+      "1101": [
+       null,
+       11000
+      ],
+      "1131": [
+       14200,
+       null
+      ]
+     }
+    },
+    "300120006+4": {
+     "w": {
+      "1001": [
+       14900,
+       null
+      ],
+      "1011": [
+       14500,
+       null
+      ],
+      "1101": [
+       null,
+       12000
+      ]
+     }
     },
     "300120006+5": {
-     "now": 13000,
-     "avg": 19546.4333,
-     "min": 11000,
-     "max": 100000,
-     "listed": 7
+     "w": {
+      "1001": [
+       null,
+       13000
+      ],
+      "1011": [
+       null,
+       14699
+      ],
+      "1031": [
+       13900,
+       11999
+      ],
+      "1041": [
+       null,
+       14699
+      ],
+      "1051": [
+       null,
+       14000
+      ],
+      "1061": [
+       13000,
+       14000
+      ],
+      "1071": [
+       14500,
+       null
+      ],
+      "1081": [
+       15000,
+       12450
+      ],
+      "1091": [
+       14900,
+       13000
+      ],
+      "1111": [
+       15000,
+       15000
+      ],
+      "1121": [
+       null,
+       15100
+      ],
+      "1131": [
+       null,
+       12500
+      ],
+      "1141": [
+       null,
+       14349.5
+      ],
+      "1151": [
+       null,
+       13900
+      ],
+      "1161": [
+       15555,
+       14500
+      ],
+      "1211": [
+       null,
+       100000
+      ]
+     }
     },
     "300320005+0": {
-     "now": 15000,
-     "avg": 25000,
-     "min": 13500,
-     "max": 70000,
-     "listed": 2
+     "w": {
+      "1021": [
+       null,
+       14000
+      ],
+      "1061": [
+       null,
+       13500
+      ],
+      "1071": [
+       null,
+       14000
+      ],
+      "1081": [
+       15000,
+       null
+      ],
+      "1131": [
+       16499,
+       null
+      ],
+      "1151": [
+       null,
+       13500
+      ],
+      "1211": [
+       null,
+       70000
+      ]
+     }
+    },
+    "300320005+2": {
+     "w": {
+      "1001": [
+       null,
+       13500
+      ]
+     }
+    },
+    "300320005+3": {
+     "w": {
+      "1021": [
+       15000,
+       null
+      ],
+      "1071": [
+       14200,
+       null
+      ]
+     }
+    },
+    "300320005+4": {
+     "w": {
+      "1001": [
+       15000,
+       null
+      ],
+      "1021": [
+       null,
+       12000
+      ],
+      "1061": [
+       null,
+       12500
+      ],
+      "1071": [
+       null,
+       13000
+      ],
+      "1141": [
+       null,
+       11000
+      ]
+     }
     },
     "300320005+5": {
-     "now": 13950,
-     "avg": 14532.2727,
-     "min": 11000,
-     "max": 18000,
-     "listed": 12
+     "w": {
+      "1001": [
+       18000,
+       null
+      ],
+      "1011": [
+       null,
+       14850
+      ],
+      "1031": [
+       15000,
+       14650
+      ],
+      "1041": [
+       16500,
+       15500
+      ],
+      "1051": [
+       null,
+       15200
+      ],
+      "1061": [
+       15400,
+       null
+      ],
+      "1071": [
+       17500,
+       16750
+      ],
+      "1081": [
+       14900,
+       null
+      ],
+      "1091": [
+       null,
+       14920
+      ],
+      "1101": [
+       15000,
+       14166.5
+      ],
+      "1111": [
+       13950,
+       14500
+      ],
+      "1131": [
+       15500,
+       null
+      ],
+      "1141": [
+       null,
+       14368.5
+      ],
+      "1151": [
+       null,
+       13950
+      ],
+      "1161": [
+       14000,
+       11000
+      ],
+      "1201": [
+       69999,
+       null
+      ],
+      "1211": [
+       90000,
+       null
+      ]
+     }
+    },
+    "301120001+0": {
+     "w": {
+      "1021": [
+       null,
+       20000
+      ],
+      "1061": [
+       null,
+       20000
+      ],
+      "1091": [
+       null,
+       20444
+      ]
+     }
+    },
+    "301120001+3": {
+     "w": {
+      "1021": [
+       null,
+       19999
+      ],
+      "1091": [
+       25000,
+       17500
+      ],
+      "1101": [
+       null,
+       18000
+      ],
+      "1131": [
+       25000,
+       null
+      ]
+     }
+    },
+    "301120001+4": {
+     "w": {
+      "1061": [
+       29500,
+       null
+      ],
+      "1101": [
+       null,
+       25000
+      ],
+      "1121": [
+       null,
+       32000
+      ]
+     }
     },
     "301120001+5": {
-     "now": 42000,
-     "avg": 37333.3333,
-     "min": 35000,
-     "max": 39000,
-     "listed": 2
+     "w": {
+      "1021": [
+       null,
+       35000
+      ],
+      "1031": [
+       45000,
+       null
+      ],
+      "1051": [
+       42000,
+       null
+      ],
+      "1061": [
+       null,
+       38000
+      ],
+      "1101": [
+       null,
+       39000
+      ]
+     }
     }
    }
   }
  ],
- "updated": "2026-12-18T03:53:11.863Z",
- "source": "Powered by PLAYNC Developers"
+ "updated": "2026-12-18T05:07:30.525Z",
+ "source": "Powered by PLAYNC Developers",
+ "worlds": [
+  {
+   "id": 1001,
+   "name": "바츠"
+  },
+  {
+   "id": 1011,
+   "name": "지그하르트"
+  },
+  {
+   "id": 1021,
+   "name": "카인"
+  },
+  {
+   "id": 1031,
+   "name": "리오나"
+  },
+  {
+   "id": 1041,
+   "name": "에리카"
+  },
+  {
+   "id": 1051,
+   "name": "거스틴"
+  },
+  {
+   "id": 1061,
+   "name": "카스티엔"
+  },
+  {
+   "id": 1071,
+   "name": "아리아"
+  },
+  {
+   "id": 1081,
+   "name": "드비안느"
+  },
+  {
+   "id": 1091,
+   "name": "테온"
+  },
+  {
+   "id": 1101,
+   "name": "에르휘나"
+  },
+  {
+   "id": 1111,
+   "name": "아이린"
+  },
+  {
+   "id": 1121,
+   "name": "오필리아"
+  },
+  {
+   "id": 1131,
+   "name": "바이움"
+  },
+  {
+   "id": 1141,
+   "name": "안타라스"
+  },
+  {
+   "id": 1151,
+   "name": "파푸리온"
+  },
+  {
+   "id": 1161,
+   "name": "린드비오르"
+  },
+  {
+   "id": 1171,
+   "name": "에덴"
+  },
+  {
+   "id": 1181,
+   "name": "엘모아덴"
+  },
+  {
+   "id": 1191,
+   "name": "사이하"
+  },
+  {
+   "id": 1201,
+   "name": "라울"
+  },
+  {
+   "id": 1211,
+   "name": "데스나이트"
+  }
+ ]
 }
