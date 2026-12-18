@@ -59,14 +59,14 @@
 <script>
 (() => {
   const H = {{HISTORY}}, FEAT = {{FEATURED}};
-  const NEW = ['에덴', '엘모아덴', '사이하', '리저브', '라울', '데스나이트'];   // 신섭 (나머지는 본서버)
+  const RES = ['에덴', '엘모아덴', '사이하'], NEW = ['라울', '데스나이트'];   // 리저브·신섭 (나머지는 본서버)
   const FOLD = ['다이너스티 무기'];                                            // 주요 아이템에서 아이콘 하나로 묶는 분류
   const worlds = H.worlds || [];
-  const MAIN = worlds.filter(w => !NEW.includes(w.name)), NEWW = worlds.filter(w => NEW.includes(w.name));
+  const MAIN = worlds.filter(w => !NEW.includes(w.name) && !RES.includes(w.name)), RESW = worlds.filter(w => RES.includes(w.name)), NEWW = worlds.filter(w => NEW.includes(w.name));
   const snaps = H.snapshots.filter(s => Object.values(s.prices).some(p => p.w));   // 월드별로 기록된 날부터
   const dates = snaps.map(s => s.date);
   let sel = { kind: 'main' };
-  const ids = () => sel.kind === 'main' ? MAIN.map(w => w.id) : sel.kind === 'new' ? NEWW.map(w => w.id) : [sel.id];
+  const ids = () => sel.kind === 'main' ? MAIN.map(w => w.id) : sel.kind === 'res' ? RESW.map(w => w.id) : sel.kind === 'new' ? NEWW.map(w => w.id) : [sel.id];
 
   // 한 날짜·한 키의 값(고른 월드 묶음)
   function at(snap, key){
@@ -157,10 +157,11 @@
 
   function renderSrv(){
     const opt = (list, label) => `<optgroup label="${label}">${list.map(w => `<option value="${w.id}"${sel.kind === 'one' && sel.id === w.id ? ' selected' : ''}>${w.name}</option>`).join('')}</optgroup>`;
-    document.getElementById('prSrv').innerHTML = `<button data-k="main" class="${sel.kind === 'main' ? 'on' : ''}">본서버 ${MAIN.length}월드</button><button data-k="new" class="${sel.kind === 'new' ? 'on' : ''}">신섭 ${NEWW.length}월드</button>
-      <select class="${sel.kind === 'one' ? 'on' : ''}"><option value="">월드 하나만 보기</option>${opt(MAIN, '본서버')}${opt(NEWW, '신섭')}</select>`;
+    document.getElementById('prSrv').innerHTML = `<button data-k="main" class="${sel.kind === 'main' ? 'on' : ''}">본서버 ${MAIN.length}월드</button><button data-k="res" class="${sel.kind === 'res' ? 'on' : ''}">리저브 ${RESW.length}월드</button><button data-k="new" class="${sel.kind === 'new' ? 'on' : ''}">신섭 ${NEWW.length}월드</button>
+      <select class="${sel.kind === 'one' ? 'on' : ''}"><option value="">월드 하나만 보기</option>${opt(MAIN, '본서버')}${opt(RESW, '리저브')}${opt(NEWW, '신섭')}</select>`;
     document.getElementById('prSrvNote').textContent = sel.kind === 'main' ? '본서버: ' + MAIN.map(w => w.name).join(' · ')
-      : sel.kind === 'new' ? '신섭: ' + NEWW.map(w => w.name).join(' · ') + ' (신섭은 시세가 본서버와 크게 달라 따로 봅니다)'
+      : sel.kind === 'res' ? '리저브: ' + RESW.map(w => w.name).join(' · ')
+      : sel.kind === 'new' ? '신섭: ' + NEWW.map(w => w.name).join(' · ')
       : '월드: ' + (worlds.find(w => w.id === sel.id) || {}).name;
     const box = document.getElementById('prSrv');
     box.querySelectorAll('button').forEach(b => b.onclick = () => { sel = { kind: b.dataset.k }; render(); });
