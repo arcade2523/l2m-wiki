@@ -182,7 +182,7 @@ ${body.replace(/\{\{ROOT\}\}/g, R)}
   </main>
   <footer class="mx-foot">
     ${esc(SITE.name)} · 팬이 만든 비공식 사이트이며 엔씨소프트와 관련이 없습니다. 리니지2M과 관련 명칭의 권리는 엔씨소프트에 있습니다.<br>
-    <a href="${SITE.youtube}" target="_blank" rel="noopener">유튜브 오락실</a> · <a href="${SITE.blog}" target="_blank" rel="noopener">티스토리 블로그</a> · <a href="${R}privacy.html">개인정보처리방침</a> · <a href="${R}admin/index.html">관리자</a>
+    <a href="${SITE.youtube}" target="_blank" rel="noopener">유튜브 오락실</a> · <a href="${SITE.blog}" target="_blank" rel="noopener">티스토리 블로그</a> · <a href="${R}privacy.html">개인정보처리방침</a> · <a href="${R}admin/index.html">글쓰기 관리</a>
   </footer>
 </div>
 <script src="${R}assets/site.js?v=${BUILD}"></script>
