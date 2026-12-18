@@ -68,7 +68,7 @@
 (function(){
   const SPOTS = {{SPOTS}};
   const CONT = { aden: '아덴 대륙', elmore: '엘모어 대륙' };
-  const CLASSES = ['한손검', '이도류', '활', '석궁', '오브', '마도', '머지', '대검', '매직캐논', '체인소드', '레이피어', '창', '쌍도끼', '소울브레이커', '디스트로이어'];  // 12/18 사용자 지정 이름 (공식 계열: 슬레이어=단검, 스태프=지팡이)
+  const CLASSES = ['한손검', '이도류', '활', '석궁', '오브', '마도', '단검', '대검', '매직캐논', '체인소드', '레이피어', '창', '쌍도끼', '소울브레이커', '디스트로이어'];  // 12/18 사용자 지정 이름 (공식 계열: 스태프=지팡이)
   const DB = 'https://emcahtrzhbnyptosmvwd.supabase.co', DBKEY = 'sb_publishable_WceQ_7rzIUU_QQ63DLcm3Q_GR0Ssqdp';
   const dbCall = (fn, args) => fetch(`${DB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: DBKEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
     .then(async r => { const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e){}
