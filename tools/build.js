@@ -105,6 +105,7 @@ const NAV = [
   { id: 'guides', label: '공략', href: 'guides/index.html' },
   { id: 'videos', label: '영상', href: 'videos/index.html' },
   { id: 'alchemy', label: '연금술', href: 'alchemy/index.html' },
+  { id: 'huntmap', label: '사냥터 지도', href: 'huntmap/index.html' },
   ...(collections.collections.length ? [{ id: 'collection', label: '컬렉션', href: 'collection/index.html' }] : []),
   { id: 'games', label: '시크릿박스', href: 'games/index.html' },
   { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
@@ -709,6 +710,16 @@ function gamesPage(){
     head: css + '\n', body: markup + ytBox('시크릿박스 뽑기 확률'), scripts: script + '\n' });
 }
 
+// 사냥터 지도 판: src/huntmap.src.html (style + markup + script), maps in public/images/huntmap/.
+function huntmapPage(){
+  const src = read('src/huntmap.src.html');
+  const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
+  const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
+  const script = src.slice(src.indexOf('<script>'));
+  page({ file: 'huntmap/index.html', nav: 'huntmap', title: '사냥터 지도', desc: '리니지2M 아덴 대륙과 엘모어 대륙의 사냥터를 한 판에 모아 확대·축소해 보는 지도.',
+    head: css + '\n', body: markup, scripts: script + '\n' });
+}
+
 // Privacy policy (needed for Google AdSense review: ads cookies, board data, visitor counter).
 function privacyPage(){
   page({ file: 'privacy.html', nav: '', title: '개인정보처리방침', desc: '오락실의 리니지2M 백과사전이 다루는 정보와 광고 쿠키 안내.', body: `
@@ -816,6 +827,6 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); collectionPage(); gamesPage(); notesPage(); privacyPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); collectionPage(); gamesPage(); huntmapPage(); notesPage(); privacyPage();
 crawlerFiles();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);

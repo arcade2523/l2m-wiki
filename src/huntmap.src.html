@@ -1,0 +1,285 @@
+<!-- 사냥터 지도 판. Built by tools/build.js huntmapPage() into huntmap/index.html.
+     Maps: public/images/huntmap/{aden,elmore}.webp, stitched from in-game map screenshots (work folder: claud/l2m-map, stitch2.py + clean2.py).
+     한 번에 대륙 하나만 보여줌(기본 아덴). 오른쪽 아래 버튼으로 대륙 전환.
+     스펙 입력 → CASES(실제 사례)와 비교해 가장 가까운 사례의 적정 사냥터로 카메라가 날아가 표시.
+     CASES: 실제 캐릭터 스펙 + 그 캐릭터의 게임 지도 적정 표시(box = 이름 글자 위치, 해당 지도 픽셀 좌표). -->
+<style>
+.hm-view{position:relative;height:min(80vh,920px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0c1016;touch-action:none;cursor:grab;user-select:none}
+.hm-view.drag{cursor:grabbing}
+.hm-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:opacity .28s}
+.hm-world.fade{opacity:0}
+.hm-world img{position:absolute;left:0;top:0;display:block;max-width:none;pointer-events:none}
+.hm-world [data-map]{display:none}
+.hm-world.on-aden [data-map="aden"],.hm-world.on-elmore [data-map="elmore"]{display:block}
+.hm-dim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.6));opacity:0;transition:opacity .5s}
+.hm-view.scan .hm-dim{opacity:1}
+.hm-cont{position:absolute;right:14px;top:12px;color:#e9eef5;font-weight:800;font-size:15px;letter-spacing:.5px;padding:5px 12px;border-radius:999px;background:rgba(12,16,22,.7);border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.hm-rec{position:absolute;border:4px solid #ffb547;border-radius:12px;box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 26px 6px rgba(255,181,71,.55);cursor:pointer;animation:hmPop .45s cubic-bezier(.2,1.6,.4,1) both}
+.hm-rec span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#ffb547;color:#1b1206;font-weight:800;font-size:22px;padding:3px 12px;border-radius:999px}
+.hm-rec.best{border-color:#ff6a3d;box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 30px 8px rgba(255,106,61,.65)}
+.hm-rec.best span{background:#ff6a3d;color:#fff}
+.hm-rec.best::after{content:"";position:absolute;inset:-14px;border:3px solid #ff6a3d;border-radius:18px;animation:hmRing 1.6s ease-out infinite}
+@keyframes hmPop{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hmRing{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.hm-ctl{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.hm-ctl .z{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(12,16,22,.8);color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+.hm-swap{margin-top:4px;font:inherit;font-size:14.5px;font-weight:800;color:#fff;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(12,16,22,.85);cursor:pointer;display:flex;align-items:center;gap:8px}
+.hm-swap:hover{border-color:#ffb547}
+.hm-swap small{font-size:11.5px;font-weight:600;color:#9aa6b5}
+/* 스펙 입력 판 */
+.hm-wrap{position:relative}
+.hm-form{position:absolute;z-index:2;left:12px;top:12px;width:300px;max-height:calc(100% - 24px);overflow:auto;background:rgba(12,16,22,.88);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;color:#e9eef5;cursor:auto;backdrop-filter:blur(6px)}
+.hm-form h2{font-size:15px;margin:0 0 4px;color:#fff}
+.hm-form p.s{font-size:12.5px;color:#9aa6b5;margin:0 0 10px;line-height:1.5}
+.hm-form .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm-form label{display:block;font-size:12.5px;font-weight:700;color:#c7d0db}
+.hm-form label b{color:#ff8a5c;font-weight:800}
+.hm-form input{width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:15px;font-weight:700;padding:7px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#151b24;color:#fff}
+.hm-form input:focus{outline:none;border-color:#ffb547}
+.hm-form input.err{border-color:#ff6a3d}
+.hm-form details{margin-top:10px}
+.hm-form summary{font-size:12.5px;color:#9aa6b5;cursor:pointer}
+.hm-form details .row{margin-top:8px}
+.hm-go{width:100%;margin-top:12px;font:inherit;font-size:15px;font-weight:800;padding:10px;border-radius:10px;border:0;background:#ff6a3d;color:#fff;cursor:pointer}
+.hm-go:disabled{opacity:.6;cursor:wait}
+.hm-res{margin-top:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;font-size:13.5px;line-height:1.55}
+.hm-res h3{font-size:14px;margin:0 0 6px;color:#fff}
+.hm-res ol{margin:6px 0;padding-left:0;list-style:none}
+.hm-res li button{width:100%;text-align:left;font:inherit;font-size:13.5px;color:#e9eef5;background:#151b24;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 9px;margin-bottom:5px;cursor:pointer;display:flex;justify-content:space-between;gap:6px}
+.hm-res li button:hover{border-color:#ffb547}
+.hm-res li .t{font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:#ffb547;color:#1b1206;white-space:nowrap}
+.hm-res li .t.best{background:#ff6a3d;color:#fff}
+.hm-res .m{color:#9aa6b5;font-size:12.5px}
+.hm-res .m b{color:#e9eef5}
+.hm-fold{display:none}
+@media (max-width:760px){
+  .hm-form{position:relative;left:auto;top:auto;width:auto;max-height:none;margin-bottom:10px}
+  .hm-form.min .body{display:none}
+  .hm-fold{display:block;position:absolute;right:10px;top:12px;font:inherit;font-size:12px;color:#9aa6b5;background:none;border:0;cursor:pointer}
+  .hm-view{height:min(70vh,640px)}
+}
+.hm-note{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+</style>
+<div class="mx-pagehead">
+  <h1>사냥터 지도</h1>
+  <p>내 스펙을 넣으면 알맞은 사냥터를 지도 위에 짚어 줍니다. 마우스 휠이나 두 손가락으로 확대하고, 끌어서 움직입니다.</p>
+</div>
+<div class="hm-wrap">
+  <form class="hm-form" id="hmForm" autocomplete="off" novalidate>
+    <button type="button" class="hm-fold" id="hmFold">접기</button>
+    <h2>내 스펙으로 사냥터 찾기</h2>
+    <div class="body">
+      <p class="s">대미지와 스턴 내성은 꼭 넣어 주세요. 나머지는 넣을수록 정확해집니다.</p>
+      <div class="row">
+        <label>대미지 <b>*</b><input name="dmg" inputmode="numeric" placeholder="예: 531" required></label>
+        <label>스턴 내성(%) <b>*</b><input name="stun" inputmode="decimal" placeholder="예: 236" required></label>
+      </div>
+      <details>
+        <summary>더 넣기 (레벨·명중·스증폭·방어)</summary>
+        <div class="row">
+          <label>레벨<input name="lvl" inputmode="numeric" placeholder="예: 87"></label>
+          <label>명중<input name="hit" inputmode="numeric" placeholder="예: 582"></label>
+          <label>스킬 대미지 증폭(%)<input name="amp" inputmode="decimal" placeholder="예: 536"></label>
+          <label>방어력<input name="def" inputmode="numeric" placeholder="예: 538"></label>
+        </div>
+      </details>
+      <button type="submit" class="hm-go" id="hmGo">적정 사냥터 찾기</button>
+      <div class="hm-res" id="hmRes" hidden></div>
+    </div>
+  </form>
+<div class="hm-view" id="hmView">
+  <div class="hm-world on-aden" id="hmWorld"></div>
+  <div class="hm-dim"></div>
+  <div class="hm-cont" id="hmCont">아덴 대륙</div>
+  <div class="hm-ctl">
+    <button type="button" class="z" id="hmIn" aria-label="확대">+</button>
+    <button type="button" class="z" id="hmOut" aria-label="축소">−</button>
+    <button type="button" class="hm-swap" id="hmSwap"><span><small>다른 대륙 보기</small><br><b id="hmSwapName">엘모어 대륙</b></span> ⇄</button>
+  </div>
+</div>
+</div>
+<p class="hm-note">게임 안 지도 화면을 이어 붙여 만들었습니다. 대미지는 내 클래스 계열 대미지(마법 클래스는 마법 대미지)를 넣습니다. 추천은 지금까지 모은 실제 캐릭터 사례를 바탕으로 하며, 사례가 늘수록 정확해집니다.</p>
+<script>
+(function(){
+  const MAPS = {
+    aden:   { name: '아덴 대륙',   src: '{{ROOT}}images/huntmap/aden.webp',   w: 3240, h: 2203 },
+    elmore: { name: '엘모어 대륙', src: '{{ROOT}}images/huntmap/elmore.webp', w: 1214, h: 1087 },  // 12/15 새 스샷 6장(28~33)
+  };
+  // 실제 사례: 캐릭터 스펙 + 게임 지도에 표시된 적정 사냥터. 사례가 늘면 여기에 추가.
+  const CASES = [
+    { cls: '소울브레이커', // 12/15 지도 스샷(26·27) + 스탯 스샷(35)
+      st: { lvl: 85, dmg: 358, hit: 439, amp: 412, stun: 169, def: 435 },
+      list: [ { map: 'aden', name: '신탁의 해안', x: 2847, y: 1582, w: 112, h: 33, best: true } ]},
+    { cls: '오브', // 12/15 첫 지도 스샷 + 스탯 스샷(34)
+      st: { lvl: 87, dmg: 531, hit: 582, amp: 536, stun: 236, def: 538 },
+      notes: ['케트라 서부 병기창은 <b>중앙</b>(몬스터가 몰려 나오는 곳)이 알맞고, <b>주술사가 나오는 주변</b>은 이보다 높은 스펙이 필요합니다.'],
+      list: [
+        { map: 'elmore', name: '케트라 서부 병기창', x: 410, y: 492, w: 181, h: 44, best: true },
+        { map: 'aden', name: '부패한 늪', x: 2918, y: 1351, w: 101, h: 50 },
+        { map: 'aden', name: '침식의 숲', x: 2853, y: 1719, w: 101, h: 50 },
+        { map: 'elmore', name: '케트라 동부 병기창', x: 540, y: 467, w: 181, h: 45 },
+        { map: 'elmore', name: '톱니 이빨 고원', x: 591, y: 767, w: 143, h: 44 },
+      ]},
+  ];
+  const LABEL = { dmg: '대미지', stun: '스턴 내성', lvl: '레벨', hit: '명중', amp: '스증폭', def: '방어력' };
+  const PCT = { stun: 1, amp: 1 };
+
+  const view = document.getElementById('hmView'), world = document.getElementById('hmWorld');
+  const PAD = 40, MAXS = 2.5;
+  for (const [k, m] of Object.entries(MAPS)){
+    const img = new Image(); img.src = m.src; img.alt = m.name + ' 지도'; img.decoding = 'async'; img.dataset.map = k;
+    Object.assign(img.style, { width: m.w + 'px', height: m.h + 'px' }); world.appendChild(img);
+  }
+  let cur = 'aden', s = 1, tx = 0, ty = 0, minS = 0.05, anim = 0;
+  const apply = () => { world.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; };
+  // 보이는 영역 = 입력 판을 뺀 오른쪽(넓은 화면일 때)
+  function area(){
+    const vw = view.clientWidth, vh = view.clientHeight, f = document.getElementById('hmForm');
+    const left = getComputedStyle(f).position === 'absolute' ? f.offsetWidth + 24 : 0;
+    return { x: left, w: vw - left, h: vh };
+  }
+  function target(x, y, w, h){
+    const a = area(), ns = Math.min((a.w - PAD) / w, (a.h - PAD) / h, MAXS);
+    return { s: ns, tx: a.x + (a.w - w * ns) / 2 - x * ns, ty: (a.h - h * ns) / 2 - y * ns };
+  }
+  function fit(x, y, w, h){ cancelAnimationFrame(anim); ({ s, tx, ty } = target(x, y, w, h)); apply(); }
+  const fitMap = () => { const m = MAPS[cur]; minS = Math.min(view.clientWidth / m.w, view.clientHeight / m.h) * 0.6; fit(0, 0, m.w, m.h); };
+  // 카메라 이동: 살짝 빠졌다가 목표로 파고드는 곡선
+  function flyTo(x, y, w, h, dur){
+    cancelAnimationFrame(anim);
+    const t1 = target(x, y, w, h), vw = view.clientWidth, vh = view.clientHeight;
+    const c0 = [(vw / 2 - tx) / s, (vh / 2 - ty) / s], s0 = s;
+    const c1 = [(vw / 2 - t1.tx) / t1.s, (vh / 2 - t1.ty) / t1.s];
+    const dip = Math.min(0.55, Math.abs(Math.log(t1.s / s0)) * 0.15 + 0.25), t0 = performance.now();
+    return new Promise(res => {
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        s = Math.exp(Math.log(s0) + (Math.log(t1.s) - Math.log(s0)) * e) * (1 - dip * Math.sin(Math.PI * p));
+        const cx = c0[0] + (c1[0] - c0[0]) * e, cy = c0[1] + (c1[1] - c0[1]) * e;
+        tx = vw / 2 - cx * s; ty = vh / 2 - cy * s; apply();
+        if (p < 1) anim = requestAnimationFrame(step); else { ({ s, tx, ty } = t1); apply(); res(); }
+      };
+      anim = requestAnimationFrame(step);
+    });
+  }
+  function zoomAt(f, cx, cy){
+    cancelAnimationFrame(anim);
+    const ns = Math.min(MAXS, Math.max(minS, s * f)); f = ns / s;
+    tx = cx - (cx - tx) * f; ty = cy - (cy - ty) * f; s = ns; apply();
+  }
+  const local = e => { const r = view.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const onMap = e => !e.target.closest('.hm-form,.hm-ctl');
+  view.addEventListener('wheel', e => { if (!onMap(e)) return; e.preventDefault(); const [x, y] = local(e); zoomAt(Math.exp(-e.deltaY * 0.0015), x, y); }, { passive: false });
+  const pts = new Map(); let pinch = null, moved = 0;
+  view.addEventListener('pointerdown', e => { if (!onMap(e)) return; cancelAnimationFrame(anim); view.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e)); moved = 0; view.classList.add('drag'); });
+  view.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const p = local(e), prev = pts.get(e.pointerId); pts.set(e.pointerId, p);
+    if (pts.size === 1){ tx += p[0] - prev[0]; ty += p[1] - prev[1]; moved += Math.abs(p[0] - prev[0]) + Math.abs(p[1] - prev[1]); apply(); }
+    else if (pts.size === 2){
+      const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (pinch){ tx += c[0] - pinch.c[0]; ty += c[1] - pinch.c[1]; zoomAt(d / pinch.d, c[0], c[1]); }
+      pinch = { d, c }; moved = 99;
+    }
+  });
+  const up = e => { pts.delete(e.pointerId); pinch = null; if (!pts.size) view.classList.remove('drag'); };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  view.addEventListener('dblclick', e => { if (!onMap(e)) return; const [x, y] = local(e); zoomAt(2, x, y); });
+  const center = () => [view.clientWidth / 2, view.clientHeight / 2];
+  document.getElementById('hmIn').onclick = () => zoomAt(1.5, ...center());
+  document.getElementById('hmOut').onclick = () => zoomAt(1 / 1.5, ...center());
+
+  // 대륙 전환
+  const other = k => k === 'aden' ? 'elmore' : 'aden';
+  function setMap(k){
+    return new Promise(res => {
+      if (k === cur){ res(); return; }
+      world.classList.add('fade');
+      setTimeout(() => {
+        cur = k; world.className = 'hm-world fade on-' + k;
+        world.style.width = MAPS[k].w + 'px'; world.style.height = MAPS[k].h + 'px';
+        document.getElementById('hmCont').textContent = MAPS[k].name;
+        document.getElementById('hmSwapName').textContent = MAPS[other(k)].name;
+        fitMap(); requestAnimationFrame(() => world.classList.remove('fade'));
+        setTimeout(res, 300);
+      }, 280);
+    });
+  }
+  document.getElementById('hmSwap').onclick = () => setMap(other(cur));
+
+  // 추천 상자
+  let recEls = [];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function drawRecs(list){
+    recEls.forEach(el => el.remove()); recEls = [];
+    list.forEach((r, i) => {
+      const el = document.createElement('div'); el.className = 'hm-rec' + (r.best ? ' best' : ''); el.dataset.map = r.map;
+      Object.assign(el.style, { left: (r.x - 14) + 'px', top: (r.y - 8) + 'px', width: (r.w + 28) + 'px', height: (r.h + 16) + 'px', animationDelay: (i * 0.12) + 's' });
+      el.title = r.name; el.innerHTML = '<span></span>'; el.firstChild.textContent = r.best ? '최적' : '적정';
+      el.onclick = () => { if (moved < 6) goTo(r); };
+      world.appendChild(el); recEls.push(el);
+    });
+  }
+  const box = (r, z) => [r.x + r.w / 2 - z / 2, r.y + r.h / 2 - z * 0.3, z, z * 0.6];
+  async function goTo(r){
+    if (r.map !== cur) await setMap(r.map);
+    await flyTo(...box(r, 900), 1100);
+  }
+
+  // 스펙 비교: 필수(대미지·스턴) 기준으로 넘는 사례 중 가장 높은 것
+  function match(u){
+    const ratio = c => Math.min(u.dmg / c.st.dmg, u.stun / c.st.stun);
+    const sorted = [...CASES].sort((a, b) => a.st.dmg - b.st.dmg);
+    let pick = null, below = false;
+    for (const c of sorted) if (ratio(c) >= 0.93) pick = c;
+    if (!pick){ pick = sorted[0]; below = true; }
+    const r = ratio(pick), top = pick === sorted[sorted.length - 1] && r >= 1.15;
+    const diffs = [];
+    for (const k of ['lvl', 'hit', 'amp', 'def']) if (u[k] != null && pick.st[k]){
+      const d = u[k] - pick.st[k];
+      if (d < -(k === 'lvl' ? 1 : pick.st[k] * 0.08)) diffs.push(LABEL[k] + ' ' + (k === 'lvl' ? d + '렙' : Math.round(d) + (PCT[k] ? '%p' : '')));
+    }
+    return { c: pick, r, below, top, diffs };
+  }
+  const form = document.getElementById('hmForm'), res = document.getElementById('hmRes'), go = document.getElementById('hmGo');
+  const num = v => { v = String(v || '').replace(/[%,\s]/g, ''); return v === '' || isNaN(+v) ? null : +v; };
+  try { const sv = JSON.parse(localStorage.getItem('hm-spec') || '{}'); for (const [k, v] of Object.entries(sv)) if (form[k]) form[k].value = v; } catch (e) {}
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const u = {}; let bad = false;
+    for (const k of Object.keys(LABEL)){ u[k] = num(form[k].value); form[k].classList.toggle('err', (k === 'dmg' || k === 'stun') && !(u[k] > 0)); }
+    if (!(u.dmg > 0)){ form.dmg.focus(); bad = true; } else if (!(u.stun > 0)){ form.stun.focus(); bad = true; }
+    if (bad) return;
+    try { localStorage.setItem('hm-spec', JSON.stringify(Object.fromEntries(Object.keys(LABEL).map(k => [k, form[k].value])))); } catch (e) {}
+    const m = match(u), best = m.c.list.find(r => r.best) || m.c.list[0];
+    go.disabled = true; go.textContent = '사냥터 찾는 중…'; res.hidden = true; drawRecs([]);
+    view.classList.add('scan');
+    if (getComputedStyle(form).position !== 'absolute') view.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (best.map !== cur) await setMap(best.map); else { await flyTo(0, 0, MAPS[cur].w, MAPS[cur].h, 600); }
+    await sleep(150);
+    drawRecs(m.c.list);
+    await flyTo(...box(best, 1100), 1500);
+    view.classList.remove('scan');
+    go.disabled = false; go.textContent = '다시 찾기';
+    let head = m.below ? '아직 스펙이 모은 사례보다 낮습니다. 가장 쉬운 사례 기준으로 보여 드립니다.'
+      : m.top ? '모은 사례 중 가장 높은 스펙보다도 높습니다. 표시된 곳보다 어려운 사냥터도 노려볼 만합니다.'
+      : '가장 가까운 사례 기준 적정 사냥터입니다.';
+    res.innerHTML = '<h3>적정 사냥터</h3><p class="m">' + head + '</p><ol></ol>' +
+      '<p class="m">비교 사례: <b>' + m.c.cls + ' ' + m.c.st.lvl + '렙</b> · 대미지 ' + m.c.st.dmg + ' · 스턴 내성 ' + m.c.st.stun + '%</p>' +
+      (m.diffs.length ? '<p class="m">사례보다 낮은 항목: ' + m.diffs.join(', ') + ' — 표시된 곳 중 쉬운 쪽부터 권합니다.</p>' : '') +
+      (m.c.notes ? m.c.notes.map(n => '<p class="m">' + n + '</p>').join('') : '');
+    const ol = res.querySelector('ol');
+    for (const r of m.c.list){
+      const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = '<span></span><span class="t' + (r.best ? ' best' : '') + '">' + (r.best ? '최적' : '적정') + ' · ' + MAPS[r.map].name.replace(' 대륙', '') + '</span>';
+      b.firstChild.textContent = r.name; b.onclick = () => goTo(r); li.appendChild(b); ol.appendChild(li);
+    }
+    res.hidden = false;
+  });
+  document.getElementById('hmFold').onclick = () => { form.classList.toggle('min'); document.getElementById('hmFold').textContent = form.classList.contains('min') ? '펼치기' : '접기'; };
+
+  world.style.width = MAPS.aden.w + 'px'; world.style.height = MAPS.aden.h + 'px';
+  fitMap();
+  let rw = view.clientWidth; addEventListener('resize', () => { if (Math.abs(view.clientWidth - rw) > 40){ rw = view.clientWidth; fitMap(); } });
+})();
+</script>
