@@ -338,8 +338,8 @@
     const hardness = sp => sp.rank ?? (sp.need.dmg / 10);
     const ok = all.filter(sp => ratio(sp) >= 0.93 && !sp.hard.some(h => +h.dmg >= u.dmg && +h.stun >= u.stun));
     let list, below = false;
-    if (ok.length) list = ok.sort((a, b) => hardness(b) - hardness(a)).slice(0, 5);
-    else { below = true; list = all.sort((a, b) => ratio(b) - ratio(a)).slice(0, 3); }
+    if (ok.length) list = ok.sort((a, b) => hardness(b) - hardness(a)).slice(0, 2);
+    else { below = true; list = all.sort((a, b) => ratio(b) - ratio(a)).slice(0, 2); }
     const best = list[0], diffs = [];
     for (const k of ['lvl', 'hit', 'amp', 'def']) if (u[k] != null && best.need[k]){
       const d = u[k] - best.need[k];
@@ -387,7 +387,7 @@
     view.classList.remove('scan');
     go.disabled = false; go.textContent = '다시 찾기';
     const head = m.below ? '아직 스펙이 모인 기록보다 낮습니다. 가장 가까운 곳부터 보여 드립니다.'
-      : '비슷하거나 낮은 스펙으로 쾌적·할 만하다고 한 곳 중 가장 어려운 곳부터 보여 드립니다.';
+      : '비슷하거나 낮은 스펙으로 쾌적·할 만하다고 한 곳 중 가장 어려운 곳(최적)과 한 단계 아래 1곳을 보여 드립니다.';
     res.innerHTML = '<h3>적정 사냥터</h3><p class="m">' + head + '</p><ol></ol>' +
       '<p class="m">최적 사냥터 기록 중간값: 대미지 <b>' + Math.round(best.need.dmg) + '</b> · 스턴 내성 <b>' + Math.round(best.need.stun) + '%</b>' + (best.need.lvl ? ' · <b>' + Math.round(best.need.lvl) + '렙</b>' : '') + '</p>' +
       (m.diffs.length ? '<p class="m">기록보다 낮은 항목: ' + m.diffs.join(', ') + ' — 표시된 곳 중 쉬운 쪽부터 권합니다.</p>' : '') +
