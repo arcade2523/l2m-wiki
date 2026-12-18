@@ -27,11 +27,19 @@ async function call(p, params = {}) {
     Object.entries(params).filter(([, v]) => v !== undefined && v !== null)
   ).toString();
   const url = `${API}${p}${qs ? "?" + qs : ""}`;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` } });
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` } });
+    } catch (e) {
+      // 네트워크 끊김(fetch failed)은 잠시 쉬고 다시
+      if (attempt === 5) throw e;
+      await sleep(2000 * attempt);
+      continue;
+    }
     if (res.ok) return res.json();
     const body = await res.text();
-    if (res.status === 401 || res.status === 429 || attempt === 3) {
+    if (res.status === 401 || attempt === 5) {
       throw new Error(`${res.status} ${p} ${body.slice(0, 200)}`);
     }
     await sleep(1000 * attempt);
