@@ -1,0 +1,177 @@
+<style>
+.pr-lead{color:var(--muted);font-size:14px;margin:-4px 0 14px}
+.pr-draft{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:#e8590c;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.pr-srv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pr-srv button,.pr-srv select{font:inherit;font-size:13.5px;font-weight:800;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer}
+.pr-srv button.on{background:#ff6a3d;border-color:#ff6a3d;color:#fff}
+.pr-srv select.on{border-color:#ff6a3d;color:#ff6a3d}
+.pr-srvnote{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.pr-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
+.pr-meta b{color:inherit}
+.pr-h2{font-size:18px;margin:24px 0 10px}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pr-card{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.pr-top{display:flex;gap:10px;align-items:center}
+.pr-top img{width:42px;height:42px;border-radius:8px;background:#0003;flex:none}
+.pr-name{font-weight:800;font-size:14.5px;line-height:1.25}
+.pr-name small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+.pr-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr-price .v{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.pr-price .u{font-size:12px;color:var(--muted)}
+.pr-chg{font-size:13px;font-weight:800}
+.up{color:#e03131}.down{color:#1971c2}.flat{color:var(--muted)}
+.pr-spark{width:100%;height:42px;display:block}
+.pr-sub{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.pr-ench{width:100%;border-collapse:collapse;font-size:12.5px}
+.pr-ench td{padding:4px 2px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.pr-ench td:first-child{text-align:left;font-weight:800}
+.pr-ench td.n{color:var(--muted)}
+.pr-fold{cursor:pointer;border-style:dashed;position:relative}
+.pr-fold:hover{border-color:#ff6a3d}
+.pr-fold .more{font-size:12.5px;font-weight:800;color:#ff6a3d}
+.pr-fold.open{border-color:#ff6a3d;border-style:solid}
+.pr-sub-grid{grid-column:1/-1;border:1px solid #ff6a3d55;border-radius:14px;padding:12px;background:rgba(255,106,61,.05)}
+.pr-sub-grid h3{margin:0 0 10px;font-size:15px}
+.pr-empty{font-size:13px;color:var(--muted)}
+.pr-g{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.pr-g summary{font-weight:800;font-size:15px;cursor:pointer;padding:4px 0}
+.pr-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.pr-tbl th,.pr-tbl td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right;white-space:nowrap}
+.pr-tbl th:first-child,.pr-tbl td:first-child{text-align:left;white-space:normal}
+.pr-tbl th{font-size:12px;color:var(--muted);font-weight:700}
+.pr-tbl td img{width:24px;height:24px;border-radius:5px;vertical-align:middle;margin-right:6px}
+.pr-note{font-size:12.5px;color:var(--muted);margin-top:22px;line-height:1.6}
+.pr-credit{margin-top:14px;font-size:12.5px;font-weight:700}
+</style>
+<div class="mx-pagehead"><h1>거래소 시세 추이 <span class="pr-draft">초안 · 비공개</span></h1>
+<p class="pr-lead">리니지2M 거래소 매물 최저가를 날마다 모아 보여 줍니다. 단위는 다이아입니다.</p></div>
+<div class="pr-srv" id="prSrv"></div>
+<div class="pr-srvnote" id="prSrvNote"></div>
+<div class="pr-meta" id="prMeta"></div>
+<h2 class="pr-h2">주요 아이템</h2>
+<div class="pr-grid" id="prFeat"></div>
+<h2 class="pr-h2">전체 목록</h2>
+<div id="prAll"></div>
+<p class="pr-note">· 최저가 = 기록 시점에 고른 서버 묶음의 매물 중 가장 싼 값. 거래가 = 월드별 평균 거래가의 평균입니다.<br>
+· 등락은 바로 전 기록과 비교합니다. 매물이 없으면 '–'로 둡니다.<br>
+· 장비는 무기 +7, 방어구 +5, 장신구 +0 이상만 모읍니다. 매일 밤 0시 30분쯤 새로 기록합니다.</p>
+<p class="pr-credit">Powered by PLAYNC Developers</p>
+<script>
+(() => {
+  const H = {{HISTORY}}, FEAT = {{FEATURED}};
+  const NEW = ['에덴', '엘모아덴', '사이하', '리저브', '라울', '데스나이트'];   // 신섭 (나머지는 본서버)
+  const FOLD = ['다이너스티 무기'];                                            // 주요 아이템에서 아이콘 하나로 묶는 분류
+  const worlds = H.worlds || [];
+  const MAIN = worlds.filter(w => !NEW.includes(w.name)), NEWW = worlds.filter(w => NEW.includes(w.name));
+  const snaps = H.snapshots.filter(s => Object.values(s.prices).some(p => p.w));   // 월드별로 기록된 날부터
+  const dates = snaps.map(s => s.date);
+  let sel = { kind: 'main' };
+  const ids = () => sel.kind === 'main' ? MAIN.map(w => w.id) : sel.kind === 'new' ? NEWW.map(w => w.id) : [sel.id];
+
+  // 한 날짜·한 키의 값(고른 월드 묶음)
+  function at(snap, key){
+    const p = snap.prices[key]; if (!p || !p.w) return null;
+    let now = null, sum = 0, n = 0, listed = 0;
+    for (const id of ids()){ const v = p.w[id]; if (!v) continue;
+      if (v[0] != null){ listed++; now = now == null ? v[0] : Math.min(now, v[0]); }
+      if (v[1] != null){ sum += v[1]; n++; } }
+    return (now == null && !n) ? null : { now, avg: n ? sum / n : null, listed };
+  }
+  const series = key => snaps.map(s => at(s, key));
+  const fmt = v => v == null ? '–' : v >= 100 ? Math.round(v).toLocaleString() : v >= 1 ? (+v.toFixed(1)).toLocaleString() : +v.toPrecision(2);
+  const md = d => +d.slice(5, 7) + '/' + +d.slice(8);
+  function change(s){
+    const vals = s.map(x => x && x.now != null ? x.now : null), last = vals.length - 1, cur = vals[last];
+    let prev = null; for (let i = last - 1; i >= 0; i--) if (vals[i] != null){ prev = vals[i]; break; }
+    if (cur == null) return { cls: 'flat', txt: '매물 없음' };
+    if (prev == null) return { cls: 'flat', txt: '첫 기록' };
+    const p = (cur - prev) / prev * 100;
+    if (Math.abs(p) < 0.05) return { cls: 'flat', txt: '— 그대로' };
+    return { cls: p > 0 ? 'up' : 'down', txt: (p > 0 ? '▲ ' : '▼ ') + Math.abs(p).toFixed(1) + '%' };
+  }
+  function spark(s){
+    const v = s.map(x => x && x.now != null ? x.now : null), ok = v.filter(x => x != null);
+    if (ok.length < 2) return '<div class="pr-sub"><span>그래프는 기록이 이틀 이상 쌓이면 그려집니다</span></div>';
+    const W = 240, Ht = 42, lo = Math.min(...ok), hi = Math.max(...ok), r = hi - lo || 1, n = v.length;
+    const pts = v.map((y, i) => y == null ? null : [i / (n - 1) * (W - 8) + 4, Ht - 6 - (y - lo) / r * (Ht - 12)]);
+    let d = ''; pts.forEach(p => { if (p) d += (d ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
+    const lp = pts.filter(Boolean).pop();
+    return `<svg class="pr-spark" viewBox="0 0 ${W} ${Ht}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#ff6a3d" stroke-width="2.2" vector-effect="non-scaling-stroke"/><circle cx="${lp[0]}" cy="${lp[1]}" r="3" fill="#ff6a3d"/></svg>`;
+  }
+
+  // 아이템 이름별로 강화 키 묶기
+  const byName = {};
+  Object.entries(H.items).forEach(([k, it]) => { (byName[it.name] ||= { it, keys: [] }).keys.push(k); });
+  Object.values(byName).forEach(b => b.keys.sort((a, c) => H.items[a].enchant - H.items[c].enchant));
+  const isEquip = b => b.keys.length > 1 || H.items[b.keys[0]].enchant > 0 || /무기|방어구|장신구|장비/.test(b.it.group);
+
+  function card(name){
+    const b = byName[name]; if (!b) return '';
+    const it = b.it, last = snaps.length - 1;
+    const rows = b.keys.map(k => ({ k, e: H.items[k].enchant, s: series(k) })).filter(r => r.s.some(Boolean));
+    // 대표 값: 가장 낮은 강화 중 지금 매물 있는 것
+    const main = rows.find(r => r.s[last] && r.s[last].now != null) || rows[0];
+    const cur = main && main.s[last], c = main ? change(main.s) : { cls: 'flat', txt: '매물 없음' };
+    const equip = isEquip(b);
+    return `<div class="pr-card"><div class="pr-top"><img src="${it.image}" alt="" loading="lazy"><div class="pr-name">${name}<small>${it.group}</small></div></div>
+      <div class="pr-price">${equip && main ? `<span class="pr-chg flat">+${main.e}</span>` : ''}<span class="v">${fmt(cur && cur.now)}</span><span class="u">다이아</span><span class="pr-chg ${c.cls}">${c.txt}</span></div>
+      ${main ? spark(main.s) : ''}
+      ${equip && rows.length ? `<table class="pr-ench">${rows.map(r => { const x = r.s[last], cc = change(r.s);
+          return `<tr><td>+${r.e}</td><td>${fmt(x && x.now)}</td><td class="${cc.cls}">${cc.txt}</td><td class="n">거래 ${fmt(x && x.avg)}</td><td class="n">${x ? x.listed : 0}월드</td></tr>`; }).join('')}</table>`
+        : `<div class="pr-sub"><span>거래가 ${fmt(cur && cur.avg)}</span><span>매물 ${cur ? cur.listed : 0}월드</span></div>`}
+      ${!rows.length ? '<div class="pr-empty">고른 서버에 기록된 매물이 없습니다.</div>' : ''}</div>`;
+  }
+
+  let openFold = null;
+  function renderFeat(){
+    const out = [], done = new Set(), last = snaps.length - 1;
+    FEAT.forEach(f => {
+      if (FOLD.includes(f.group)){
+        if (done.has(f.group)) return; done.add(f.group);
+        const names = FEAT.filter(x => x.group === f.group).map(x => x.keyword).filter(n => byName[n]);
+        let lo = null, has = 0;
+        names.forEach(n => { let any = false; byName[n].keys.forEach(k => { const x = snaps.length && at(snaps[last], k); if (x && x.now != null){ any = true; lo = lo == null ? x.now : Math.min(lo, x.now); } }); if (any) has++; });
+        const open = openFold === f.group, img = byName[names[0]] ? byName[names[0]].it.image : '';
+        out.push(`<div class="pr-card pr-fold${open ? ' open' : ''}" data-fold="${f.group}"><div class="pr-top"><img src="${img}" alt=""><div class="pr-name">${f.group}<small>${names.length}종 · 눌러서 ${open ? '접기' : '펼치기'}</small></div></div>
+          <div class="pr-price"><span class="pr-chg flat">최저</span><span class="v">${fmt(lo)}</span><span class="u">다이아</span></div>
+          <div class="pr-sub"><span>지금 매물 있는 무기 ${has}종</span><span class="more">${open ? '접기 ▲' : '목록 보기 ▼'}</span></div></div>`);
+        if (open) out.push(`<div class="pr-sub-grid"><h3>${f.group}</h3><div class="pr-grid">${names.map(card).join('')}</div></div>`);
+        return;
+      }
+      out.push(card(f.keyword));
+    });
+    const el = document.getElementById('prFeat');
+    el.innerHTML = out.join('');
+    el.querySelectorAll('[data-fold]').forEach(c => c.onclick = () => { openFold = openFold === c.dataset.fold ? null : c.dataset.fold; renderFeat(); });
+  }
+
+  function renderAll(){
+    const last = snaps.length - 1, groups = {};
+    Object.entries(byName).forEach(([n, b]) => (groups[b.it.group] ||= []).push(n));
+    document.getElementById('prAll').innerHTML = Object.entries(groups).map(([g, names]) => `<details class="pr-g"${FOLD.includes(g) ? '' : ' open'}><summary>${g} <small style="color:var(--muted);font-weight:600">${names.length}종</small></summary><div style="overflow:auto"><table class="pr-tbl"><thead><tr><th>아이템</th><th>최저가</th><th>등락</th><th>거래가</th><th>매물</th></tr></thead><tbody>${
+      names.flatMap(n => byName[n].keys.map(k => { const s = series(k), x = s[last], c = change(s), it = H.items[k];
+        if (!s.some(Boolean)) return '';
+        return `<tr><td><img src="${it.image}" alt="" loading="lazy">${n}${it.enchant || isEquip(byName[n]) ? ' +' + it.enchant : ''}${FEAT.some(f => f.keyword === n) ? ' ★' : ''}</td><td><b>${fmt(x && x.now)}</b></td><td class="${c.cls}">${c.txt}</td><td>${fmt(x && x.avg)}</td><td>${x ? x.listed : 0}월드</td></tr>`; })).join('')
+    }</tbody></table></div></details>`).join('');
+  }
+
+  function renderSrv(){
+    const opt = (list, label) => `<optgroup label="${label}">${list.map(w => `<option value="${w.id}"${sel.kind === 'one' && sel.id === w.id ? ' selected' : ''}>${w.name}</option>`).join('')}</optgroup>`;
+    document.getElementById('prSrv').innerHTML = `<button data-k="main" class="${sel.kind === 'main' ? 'on' : ''}">본서버 ${MAIN.length}월드</button><button data-k="new" class="${sel.kind === 'new' ? 'on' : ''}">신섭 ${NEWW.length}월드</button>
+      <select class="${sel.kind === 'one' ? 'on' : ''}"><option value="">월드 하나만 보기</option>${opt(MAIN, '본서버')}${opt(NEWW, '신섭')}</select>`;
+    document.getElementById('prSrvNote').textContent = sel.kind === 'main' ? '본서버: ' + MAIN.map(w => w.name).join(' · ')
+      : sel.kind === 'new' ? '신섭: ' + NEWW.map(w => w.name).join(' · ') + ' (신섭은 시세가 본서버와 크게 달라 따로 봅니다)'
+      : '월드: ' + (worlds.find(w => w.id === sel.id) || {}).name;
+    const box = document.getElementById('prSrv');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => { sel = { kind: b.dataset.k }; render(); });
+    box.querySelector('select').onchange = e => { sel = e.target.value ? { kind: 'one', id: +e.target.value } : { kind: 'main' }; render(); };
+  }
+
+  function render(){
+    renderSrv();
+    document.getElementById('prMeta').innerHTML = dates.length ? `<span>기록 <b>${dates.length}일</b> (${md(dates[0])} ~ ${md(dates[dates.length - 1])})</span><span>아이템 <b>${Object.keys(byName).length}종</b></span><span>마지막 갱신 <b>${new Date(H.updated).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</b></span>` : '아직 기록이 없습니다.';
+    renderFeat(); renderAll();
+  }
+  render();
+})();
+</script>

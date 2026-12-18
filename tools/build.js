@@ -732,6 +732,18 @@ function huntrecPage(){
     head: css + '\n', body: markup, scripts: script + '\n' });
 }
 
+// 거래소 시세 추이 — 초안: PRICES_DRAFT=1 로 빌드할 때만 만든다(메뉴·검색엔진 제외). 공개할 때 조건을 없애고 NAV에 넣는다.
+function pricesPage(){
+  if (!process.env.PRICES_DRAFT) return;
+  const hist = JSON.parse(read('data/prices/history.json'));
+  const feat = JSON.parse(read('data/prices/watchlist.json')).items.filter(i => i.featured).map(i => ({ keyword: i.keyword, group: i.group }));
+  const src = read('src/prices.src.html').replace('{{HISTORY}}', JSON.stringify(hist)).replace('{{FEATURED}}', JSON.stringify(feat));
+  const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
+  const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
+  const script = src.slice(src.indexOf('<script>'));
+  page({ file: 'prices/index.html', nav: 'trade', title: '거래소 시세 추이 (초안)', head: css + '\n<meta name="robots" content="noindex, nofollow">\n', desc: '리니지2M 거래소 주요 아이템 최저가 추이.', body: markup, scripts: script + '\n' });
+}
+
 // Privacy policy (needed for Google AdSense review: ads cookies, board data, visitor counter).
 function privacyPage(){
   page({ file: 'privacy.html', nav: '', title: '개인정보처리방침', desc: '오락실의 리니지2M 백과사전이 다루는 정보와 광고 쿠키 안내.', body: `
@@ -839,6 +851,6 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); collectionPage(); gamesPage(); huntmapPage(); huntrecPage(); notesPage(); privacyPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); collectionPage(); gamesPage(); huntmapPage(); huntrecPage(); pricesPage(); notesPage(); privacyPage();
 crawlerFiles();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);
