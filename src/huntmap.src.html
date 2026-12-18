@@ -439,16 +439,26 @@
   const recErr = document.getElementById('hmRecErr'), recOk = document.getElementById('hmRecOk'), send = document.getElementById('hmSend');
   let pin = null, pinEl = null;
   function fillSpots(){
-    const keep = spotSel.value;
-    const here = SPOTS.filter(x => x.map === cur), regions = [...new Set(here.map(x => x.region))];
-    spotSel.innerHTML = '<option value="">— ' + MAPS[cur].name + ' 사냥터 고르기 —</option>' +
-      regions.map(rg => '<optgroup label="' + esc(rg) + '">' + here.filter(x => x.region === rg).sort((a, b) => a.rank - b.rank)
-        .map(x => '<option>' + esc(x.name) + '</option>').join('') + '</optgroup>').join('') +
+    if (spotSel.options.length > 1) return;   // 두 대륙 전체 목록이라 한 번만 채움
+    // 높은 지역부터: 고다드(엘모어) → 인나드릴 → 아덴 → 오렌 → 기란 → 디온 → 글루디오. 지역 안은 게임 목록 순서.
+    const regions = [...new Set([...SPOTS].sort((a, b) => b.rank - a.rank).map(x => x.region))];
+    spotSel.innerHTML = '<option value="">— 사냥터 고르기 —</option>' +
+      regions.map(rg => { const xs = SPOTS.filter(x => x.region === rg).sort((a, b) => a.rank - b.rank);
+        return '<optgroup label="' + esc(rg) + ' (' + MAPS[xs[0].map].name.replace(' 대륙', '') + ')">' + xs.map(x => '<option>' + esc(x.name) + '</option>').join('') + '</optgroup>'; }).join('') +
       '<option value="__etc">목록에 없음 (직접 입력)</option>';
-    if ([...spotSel.options].some(o => o.value === keep)) spotSel.value = keep;
     etc.hidden = spotSel.value !== '__etc';
   }
-  spotSel.onchange = () => { etc.hidden = spotSel.value !== '__etc'; };
+  const spotMap = n => (SPOTS.find(x => x.name === n) || {}).map;
+  // 다른 대륙 사냥터를 고르면 그 대륙 지도로 바꾸고 핀을 다시 찍게 함
+  spotSel.onchange = async () => {
+    etc.hidden = spotSel.value !== '__etc';
+    const m = spotMap(spotSel.value);
+    if (m && m !== cur){
+      await setMap(m);
+      if (pin && pin.map !== m){ pin = null; if (pinEl) pinEl.dataset.map = '';
+        pickEl.classList.remove('set'); pickEl.textContent = spotSel.value + '은(는) ' + MAPS[m].name + '에 있어요. 지도를 바꿨으니 사냥하는 곳을 다시 클릭해 주세요.'; }
+    }
+  };
   function prefill(){
     try {
       const sv = JSON.parse(localStorage.getItem('hm-rec') || 'null') || JSON.parse(localStorage.getItem('hm-spec') || '{}');
@@ -477,6 +487,7 @@
     if (!pin) return fail('① 지도에서 사냥하는 곳을 먼저 클릭해 주세요.');
     if (pin.map !== cur) return fail('핀을 꽂은 대륙과 지금 보는 대륙이 달라요. 지금 지도에서 다시 클릭해 주세요.');
     if (!spot) return fail('② 사냥터 이름을 골라 주세요.');
+    if (spotMap(spot) && spotMap(spot) !== pin.map) return fail(spot + '은(는) ' + MAPS[spotMap(spot)].name + '에 있어요. 그 대륙 지도에서 핀을 다시 찍어 주세요.');
     if (!v('cls')) return fail('클래스를 넣어 주세요.');
     const lvl = num(v('lvl')), dmg = num(v('dmg')), stun = num(v('stun'));
     if (!(lvl > 0) || !(dmg > 0) || stun == null) return fail('레벨·대미지·스턴 내성은 꼭 넣어 주세요.');
