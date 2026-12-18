@@ -1695,6 +1695,774 @@
    "grade": 5,
    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
    "group": "장신구"
+  },
+  "300120004+0": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+1": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 1,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+2": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 2,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+3": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 3,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+4": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 4,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+5": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+6": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+7": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+8": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+9": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+10": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+11": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+12": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300120004+13": {
+   "item_id": 300120004,
+   "name": "대마법사의 목걸이",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+0": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+1": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 1,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+2": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 2,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+3": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 3,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+4": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 4,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+5": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+6": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+7": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+8": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+9": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+10": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+11": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+12": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "300320004+13": {
+   "item_id": 300320004,
+   "name": "다이너스티 링",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_004.png",
+   "group": "장신구"
+  },
+  "200220002+5": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "200220002+6": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "200220002+7": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "200220002+8": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "200220002+9": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "200220002+10": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "200220002+11": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "200220002+12": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "200220002+13": {
+   "item_id": 200220002,
+   "name": "타락 천사의 각반",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_002.png",
+   "group": "방어구"
+  },
+  "301140022+0": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 0,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+1": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 1,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+2": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 2,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+3": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 3,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+4": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 4,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+5": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 5,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+6": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 6,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+7": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 7,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+8": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 8,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+9": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 9,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+10": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 10,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+11": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 11,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+12": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 12,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301140022+13": {
+   "item_id": 301140022,
+   "name": "정비 골렘의 유물",
+   "enchant": 13,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G4_027.png",
+   "group": "장신구"
+  },
+  "301130013+0": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 0,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+1": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 1,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+2": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 2,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+3": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 3,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+4": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 4,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+5": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 5,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+6": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 6,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+7": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 7,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+8": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 8,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+9": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 9,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+10": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 10,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+11": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 11,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+12": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 12,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "301130013+13": {
+   "item_id": 301130013,
+   "name": "유적 골렘의 심장",
+   "enchant": 13,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G3_014.png",
+   "group": "장신구"
+  },
+  "200930014+0": {
+   "item_id": 200930014,
+   "name": "사령관의 견갑",
+   "enchant": 0,
+   "grade": 4,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Pauldrons_G3_017.png",
+   "group": "장비(+0)"
+  },
+  "200940028+0": {
+   "item_id": 200940028,
+   "name": "광산 경비대의 견갑",
+   "enchant": 0,
+   "grade": 3,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Pauldrons_G4_032.png",
+   "group": "장비(+0)"
+  },
+  "600500025+0": {
+   "item_id": 600500025,
+   "name": "전능의 파편",
+   "enchant": 0,
+   "grade": 6,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Misc_Stack_Collection_Piece_07.png",
+   "group": "소모품"
+  },
+  "300320002+0": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+1": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 1,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+2": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 2,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+3": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 3,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+4": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 4,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+5": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+6": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+7": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+8": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+9": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+10": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+11": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+12": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300320002+13": {
+   "item_id": 300320002,
+   "name": "천사의 반지",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_002.png",
+   "group": "장신구"
+  },
+  "300420004+0": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+1": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 1,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+2": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 2,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+3": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 3,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+4": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 4,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+5": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+6": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 6,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+7": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+8": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 8,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+9": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 9,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+10": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 10,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+11": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 11,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+12": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 12,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
+  },
+  "300420004+13": {
+   "item_id": 300420004,
+   "name": "하르나크의 벨트",
+   "enchant": 13,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Belt_G2_004.png",
+   "group": "장신구"
   }
  },
  "snapshots": [
@@ -3943,9 +4711,2730 @@
      }
     }
    }
+  },
+  {
+   "date": "2026-12-19",
+   "prices": {
+    "500200037+0": {
+     "w": {
+      "1001": [
+       395,
+       483
+      ],
+      "1011": [
+       435,
+       420
+      ],
+      "1021": [
+       485,
+       420
+      ],
+      "1031": [
+       415,
+       400
+      ],
+      "1041": [
+       480,
+       450
+      ],
+      "1051": [
+       420,
+       414
+      ],
+      "1061": [
+       569,
+       600
+      ],
+      "1071": [
+       435,
+       500
+      ],
+      "1081": [
+       490,
+       595
+      ],
+      "1091": [
+       545,
+       465
+      ],
+      "1101": [
+       534,
+       545
+      ],
+      "1111": [
+       589,
+       650
+      ],
+      "1121": [
+       410,
+       425
+      ],
+      "1131": [
+       412,
+       446.5
+      ],
+      "1141": [
+       440,
+       494.5
+      ],
+      "1151": [
+       400,
+       475
+      ],
+      "1161": [
+       465,
+       550
+      ],
+      "1171": [
+       500,
+       446
+      ],
+      "1181": [
+       690,
+       539
+      ],
+      "1191": [
+       555,
+       524
+      ],
+      "1201": [
+       684,
+       450
+      ],
+      "1211": [
+       690,
+       548
+      ]
+     }
+    },
+    "600713007+0": {
+     "w": {
+      "1001": [
+       100,
+       null
+      ],
+      "1011": [
+       77.5,
+       100
+      ],
+      "1021": [
+       99.8,
+       100
+      ],
+      "1031": [
+       99,
+       34.9999
+      ],
+      "1041": [
+       99.5,
+       89
+      ],
+      "1051": [
+       100,
+       94
+      ],
+      "1061": [
+       95,
+       50
+      ],
+      "1071": [
+       100,
+       50
+      ],
+      "1081": [
+       98.3333,
+       99.5
+      ],
+      "1091": [
+       140,
+       145
+      ],
+      "1101": [
+       100,
+       100
+      ],
+      "1111": [
+       100,
+       98.5714
+      ],
+      "1121": [
+       100,
+       120
+      ],
+      "1131": [
+       100,
+       150
+      ],
+      "1141": [
+       100,
+       1424
+      ],
+      "1151": [
+       100,
+       null
+      ],
+      "1161": [
+       100,
+       null
+      ],
+      "1201": [
+       150,
+       155
+      ],
+      "1211": [
+       240,
+       259
+      ]
+     }
+    },
+    "600713008+0": {
+     "w": {
+      "1001": [
+       20,
+       700
+      ],
+      "1011": [
+       25,
+       10
+      ],
+      "1021": [
+       24.1666,
+       33.3333
+      ],
+      "1031": [
+       15.3,
+       322
+      ],
+      "1041": [
+       16.6666,
+       433
+      ],
+      "1051": [
+       16.129,
+       100
+      ],
+      "1061": [
+       14.2857,
+       9.5238
+      ],
+      "1071": [
+       28.0701,
+       10
+      ],
+      "1081": [
+       13.6363,
+       210
+      ],
+      "1091": [
+       14.375,
+       33.3333
+      ],
+      "1101": [
+       8.3157,
+       null
+      ],
+      "1111": [
+       20,
+       33.3333
+      ],
+      "1121": [
+       8.923,
+       null
+      ],
+      "1131": [
+       13.0434,
+       null
+      ],
+      "1141": [
+       16.6666,
+       100
+      ],
+      "1151": [
+       14.2857,
+       100
+      ],
+      "1161": [
+       20,
+       null
+      ],
+      "1201": [
+       33.3333,
+       375
+      ],
+      "1211": [
+       75,
+       1000
+      ]
+     }
+    },
+    "600713009+0": {
+     "w": {
+      "1001": [
+       90,
+       90
+      ],
+      "1011": [
+       33.3333,
+       33.3333
+      ],
+      "1021": [
+       40,
+       50
+      ],
+      "1031": [
+       50,
+       50
+      ],
+      "1041": [
+       43.75,
+       null
+      ],
+      "1051": [
+       33.3333,
+       50
+      ],
+      "1061": [
+       50,
+       35
+      ],
+      "1071": [
+       50,
+       null
+      ],
+      "1081": [
+       100,
+       37
+      ],
+      "1091": [
+       20,
+       34
+      ],
+      "1101": [
+       25,
+       33.3333
+      ],
+      "1111": [
+       30,
+       50
+      ],
+      "1121": [
+       33.25,
+       null
+      ],
+      "1131": [
+       45,
+       32.5
+      ],
+      "1141": [
+       25,
+       25
+      ],
+      "1151": [
+       29.9,
+       6.6666
+      ],
+      "1161": [
+       25,
+       33.3333
+      ],
+      "1201": [
+       150,
+       100
+      ],
+      "1211": [
+       300,
+       245
+      ]
+     }
+    },
+    "600712007+0": {
+     "w": {
+      "1001": [
+       4700,
+       null
+      ],
+      "1011": [
+       4400,
+       5400
+      ],
+      "1021": [
+       4600,
+       4300
+      ],
+      "1031": [
+       4600,
+       null
+      ],
+      "1041": [
+       5800,
+       4500
+      ],
+      "1051": [
+       null,
+       5500
+      ],
+      "1061": [
+       4850,
+       5000
+      ],
+      "1071": [
+       5300,
+       5300
+      ],
+      "1081": [
+       4595,
+       4175
+      ],
+      "1091": [
+       5200,
+       4740
+      ],
+      "1101": [
+       4900,
+       5150
+      ],
+      "1111": [
+       10000,
+       5000
+      ],
+      "1121": [
+       6000,
+       4600
+      ],
+      "1131": [
+       4800,
+       5400
+      ],
+      "1141": [
+       null,
+       4800
+      ],
+      "1151": [
+       6000,
+       5600
+      ],
+      "1161": [
+       null,
+       4999.5
+      ],
+      "1201": [
+       null,
+       7800
+      ],
+      "1211": [
+       null,
+       8111
+      ]
+     }
+    },
+    "600712008+0": {
+     "w": {
+      "1001": [
+       500,
+       null
+      ],
+      "1021": [
+       500,
+       null
+      ],
+      "1031": [
+       477,
+       null
+      ],
+      "1041": [
+       699,
+       null
+      ],
+      "1051": [
+       750,
+       null
+      ],
+      "1061": [
+       249,
+       null
+      ],
+      "1071": [
+       1000,
+       null
+      ],
+      "1081": [
+       580,
+       505
+      ],
+      "1091": [
+       349,
+       245
+      ],
+      "1101": [
+       490,
+       null
+      ],
+      "1111": [
+       485,
+       539
+      ],
+      "1121": [
+       550,
+       null
+      ],
+      "1131": [
+       490,
+       null
+      ],
+      "1141": [
+       499,
+       null
+      ],
+      "1151": [
+       null,
+       250
+      ],
+      "1161": [
+       4999.5,
+       250
+      ],
+      "1201": [
+       null,
+       5000
+      ]
+     }
+    },
+    "600711007+0": {
+     "w": {
+      "1001": [
+       10500,
+       9488.5
+      ],
+      "1011": [
+       10000,
+       null
+      ],
+      "1021": [
+       9950,
+       9900
+      ],
+      "1031": [
+       9650,
+       9200
+      ],
+      "1041": [
+       9500,
+       9799.5
+      ],
+      "1051": [
+       9800,
+       9449.5
+      ],
+      "1061": [
+       10000,
+       10000
+      ],
+      "1071": [
+       10000,
+       10000
+      ],
+      "1081": [
+       10000,
+       10000
+      ],
+      "1091": [
+       null,
+       10000
+      ],
+      "1101": [
+       9900,
+       9500
+      ],
+      "1111": [
+       9500,
+       10000
+      ],
+      "1121": [
+       10000,
+       9900
+      ],
+      "1131": [
+       9800,
+       7500
+      ],
+      "1141": [
+       9800,
+       9750
+      ],
+      "1151": [
+       9999,
+       9999
+      ],
+      "1161": [
+       9900,
+       9500
+      ],
+      "1201": [
+       9899,
+       10500
+      ],
+      "1211": [
+       14999,
+       15000
+      ]
+     }
+    },
+    "503020009+0": {
+     "w": {
+      "1001": [
+       479,
+       498
+      ],
+      "1021": [
+       null,
+       250
+      ],
+      "1031": [
+       530,
+       549
+      ],
+      "1041": [
+       null,
+       447.5
+      ],
+      "1051": [
+       380,
+       null
+      ],
+      "1061": [
+       490,
+       300
+      ],
+      "1071": [
+       822,
+       249.5
+      ],
+      "1091": [
+       null,
+       160
+      ],
+      "1101": [
+       374,
+       365
+      ],
+      "1111": [
+       null,
+       300
+      ],
+      "1121": [
+       null,
+       267.5
+      ],
+      "1131": [
+       499,
+       null
+      ],
+      "1141": [
+       null,
+       650
+      ],
+      "1151": [
+       425,
+       444
+      ],
+      "1211": [
+       1800,
+       2000
+      ]
+     }
+    },
+    "503020007+0": {
+     "w": {
+      "1001": [
+       980,
+       null
+      ],
+      "1011": [
+       500,
+       null
+      ],
+      "1031": [
+       499,
+       null
+      ],
+      "1041": [
+       600,
+       null
+      ],
+      "1051": [
+       600,
+       495
+      ],
+      "1061": [
+       null,
+       600
+      ],
+      "1081": [
+       1100,
+       null
+      ],
+      "1091": [
+       999,
+       800
+      ],
+      "1101": [
+       990,
+       null
+      ],
+      "1111": [
+       680,
+       555
+      ],
+      "1131": [
+       null,
+       800
+      ],
+      "1151": [
+       800,
+       null
+      ],
+      "1201": [
+       null,
+       850
+      ],
+      "1211": [
+       1500,
+       null
+      ]
+     }
+    },
+    "503020010+0": {
+     "w": {
+      "1001": [
+       900,
+       847.5
+      ],
+      "1011": [
+       null,
+       499
+      ],
+      "1021": [
+       850,
+       600
+      ],
+      "1031": [
+       700,
+       475
+      ],
+      "1041": [
+       1500,
+       697
+      ],
+      "1051": [
+       null,
+       600
+      ],
+      "1061": [
+       880,
+       819
+      ],
+      "1071": [
+       698,
+       null
+      ],
+      "1081": [
+       null,
+       750
+      ],
+      "1091": [
+       1000,
+       713.5
+      ],
+      "1101": [
+       698,
+       556.5
+      ],
+      "1111": [
+       700,
+       620
+      ],
+      "1121": [
+       700,
+       650
+      ],
+      "1131": [
+       700,
+       720
+      ],
+      "1141": [
+       null,
+       740
+      ],
+      "1151": [
+       699,
+       null
+      ],
+      "1161": [
+       750,
+       788
+      ]
+     }
+    },
+    "503020011+0": {
+     "w": {
+      "1011": [
+       1200,
+       null
+      ],
+      "1031": [
+       980,
+       989
+      ],
+      "1041": [
+       null,
+       1000
+      ],
+      "1061": [
+       null,
+       1000
+      ],
+      "1071": [
+       1500,
+       null
+      ],
+      "1121": [
+       777,
+       null
+      ],
+      "1131": [
+       900,
+       null
+      ],
+      "1141": [
+       null,
+       1000
+      ],
+      "1151": [
+       1200,
+       100
+      ],
+      "1161": [
+       1100,
+       null
+      ],
+      "1211": [
+       4000,
+       null
+      ]
+     }
+    },
+    "503030012+0": {
+     "w": {
+      "1001": [
+       25,
+       20
+      ],
+      "1011": [
+       33.3333,
+       33.3333
+      ],
+      "1021": [
+       50,
+       175
+      ],
+      "1031": [
+       33.3333,
+       1675.5
+      ],
+      "1041": [
+       33.3333,
+       33.3333
+      ],
+      "1051": [
+       30,
+       33.3333
+      ],
+      "1061": [
+       18.5714,
+       33.3333
+      ],
+      "1071": [
+       50,
+       33.3333
+      ],
+      "1081": [
+       25,
+       66.6666
+      ],
+      "1091": [
+       33.3333,
+       50
+      ],
+      "1101": [
+       33.3333,
+       20
+      ],
+      "1111": [
+       20,
+       20
+      ],
+      "1121": [
+       41.6666,
+       25
+      ],
+      "1131": [
+       37.5,
+       1050
+      ],
+      "1141": [
+       33.3333,
+       33.3333
+      ],
+      "1151": [
+       20,
+       244.6666
+      ],
+      "1161": [
+       33.3333,
+       117
+      ],
+      "1201": [
+       100,
+       100
+      ],
+      "1211": [
+       239,
+       250
+      ]
+     }
+    },
+    "100220002+7": {
+     "w": {
+      "1011": [
+       null,
+       37400
+      ]
+     }
+    },
+    "100420003+7": {
+     "w": {
+      "1071": [
+       null,
+       38000
+      ]
+     }
+    },
+    "100620002+7": {
+     "w": {
+      "1061": [
+       42000,
+       null
+      ]
+     }
+    },
+    "100320002+7": {
+     "w": {
+      "1041": [
+       39999,
+       null
+      ],
+      "1081": [
+       40000,
+       null
+      ]
+     }
+    },
+    "101320003+7": {
+     "w": {
+      "1161": [
+       36999,
+       null
+      ]
+     }
+    },
+    "101420003+7": {
+     "w": {
+      "1041": [
+       null,
+       39999
+      ]
+     }
+    },
+    "101520003+7": {
+     "w": {
+      "1141": [
+       39000,
+       null
+      ],
+      "1211": [
+       null,
+       95000
+      ]
+     }
+    },
+    "200120005+5": {
+     "w": {
+      "1031": [
+       null,
+       30000
+      ],
+      "1051": [
+       null,
+       35000
+      ],
+      "1071": [
+       49000,
+       null
+      ]
+     }
+    },
+    "200520005+5": {
+     "w": {
+      "1081": [
+       65000,
+       null
+      ]
+     }
+    },
+    "200220003+5": {
+     "w": {
+      "1111": [
+       58000,
+       null
+      ]
+     }
+    },
+    "200320004+5": {
+     "w": {
+      "1021": [
+       44000,
+       null
+      ],
+      "1131": [
+       55000,
+       null
+      ]
+     }
+    },
+    "300120006+0": {
+     "w": {
+      "1061": [
+       15000,
+       null
+      ],
+      "1081": [
+       null,
+       10999.5
+      ],
+      "1101": [
+       12900,
+       null
+      ],
+      "1111": [
+       null,
+       12500
+      ],
+      "1151": [
+       null,
+       11000
+      ]
+     }
+    },
+    "300120006+2": {
+     "w": {
+      "1091": [
+       13500,
+       null
+      ]
+     }
+    },
+    "300120006+3": {
+     "w": {
+      "1021": [
+       null,
+       14300
+      ],
+      "1101": [
+       null,
+       11000
+      ],
+      "1131": [
+       14100,
+       null
+      ]
+     }
+    },
+    "300120006+4": {
+     "w": {
+      "1101": [
+       null,
+       12000
+      ]
+     }
+    },
+    "300120006+5": {
+     "w": {
+      "1001": [
+       null,
+       13000
+      ],
+      "1011": [
+       null,
+       14699
+      ],
+      "1031": [
+       13900,
+       11999
+      ],
+      "1041": [
+       null,
+       14699
+      ],
+      "1051": [
+       null,
+       14000
+      ],
+      "1061": [
+       13500,
+       13500
+      ],
+      "1071": [
+       14500,
+       null
+      ],
+      "1081": [
+       15000,
+       12450
+      ],
+      "1091": [
+       14888,
+       13000
+      ],
+      "1101": [
+       16500,
+       null
+      ],
+      "1111": [
+       15500,
+       15000
+      ],
+      "1121": [
+       null,
+       15100
+      ],
+      "1131": [
+       null,
+       12500
+      ],
+      "1141": [
+       null,
+       14699
+      ],
+      "1151": [
+       null,
+       13000
+      ],
+      "1161": [
+       15555,
+       13100
+      ],
+      "1211": [
+       110000,
+       100000
+      ]
+     }
+    },
+    "300320005+0": {
+     "w": {
+      "1021": [
+       null,
+       14000
+      ],
+      "1061": [
+       null,
+       13500
+      ],
+      "1071": [
+       null,
+       14000
+      ],
+      "1081": [
+       15000,
+       null
+      ],
+      "1151": [
+       null,
+       13500
+      ],
+      "1211": [
+       null,
+       70000
+      ]
+     }
+    },
+    "300320005+2": {
+     "w": {
+      "1001": [
+       null,
+       13500
+      ]
+     }
+    },
+    "300320005+3": {
+     "w": {
+      "1021": [
+       15000,
+       null
+      ],
+      "1071": [
+       14000,
+       null
+      ]
+     }
+    },
+    "300320005+4": {
+     "w": {
+      "1001": [
+       15000,
+       null
+      ],
+      "1021": [
+       null,
+       12000
+      ],
+      "1061": [
+       null,
+       12500
+      ],
+      "1071": [
+       null,
+       13000
+      ],
+      "1141": [
+       null,
+       11000
+      ]
+     }
+    },
+    "300320005+5": {
+     "w": {
+      "1001": [
+       18000,
+       null
+      ],
+      "1011": [
+       null,
+       14850
+      ],
+      "1031": [
+       15000,
+       14650
+      ],
+      "1041": [
+       16500,
+       15500
+      ],
+      "1051": [
+       null,
+       15200
+      ],
+      "1061": [
+       15390,
+       null
+      ],
+      "1071": [
+       16500,
+       16750
+      ],
+      "1081": [
+       14900,
+       null
+      ],
+      "1091": [
+       null,
+       14920
+      ],
+      "1101": [
+       null,
+       14166.5
+      ],
+      "1111": [
+       14000,
+       14000
+      ],
+      "1131": [
+       15500,
+       null
+      ],
+      "1141": [
+       null,
+       14368.5
+      ],
+      "1151": [
+       null,
+       13950
+      ],
+      "1161": [
+       14000,
+       11000
+      ],
+      "1201": [
+       69999,
+       null
+      ],
+      "1211": [
+       90000,
+       null
+      ]
+     }
+    },
+    "301120001+0": {
+     "w": {
+      "1021": [
+       null,
+       20000
+      ],
+      "1061": [
+       null,
+       20000
+      ],
+      "1091": [
+       null,
+       20888
+      ]
+     }
+    },
+    "301120001+2": {
+     "w": {
+      "1031": [
+       30000,
+       null
+      ]
+     }
+    },
+    "301120001+3": {
+     "w": {
+      "1021": [
+       null,
+       19999
+      ],
+      "1091": [
+       25000,
+       null
+      ],
+      "1101": [
+       null,
+       18000
+      ],
+      "1131": [
+       25000,
+       null
+      ]
+     }
+    },
+    "301120001+4": {
+     "w": {
+      "1011": [
+       28000,
+       null
+      ],
+      "1061": [
+       29500,
+       null
+      ],
+      "1081": [
+       24000,
+       null
+      ],
+      "1101": [
+       null,
+       25000
+      ],
+      "1121": [
+       null,
+       32000
+      ]
+     }
+    },
+    "301120001+5": {
+     "w": {
+      "1021": [
+       null,
+       35000
+      ],
+      "1031": [
+       45000,
+       null
+      ],
+      "1051": [
+       42000,
+       null
+      ],
+      "1061": [
+       null,
+       38000
+      ],
+      "1101": [
+       null,
+       39000
+      ]
+     }
+    },
+    "300120004+0": {
+     "w": {
+      "1001": [
+       4400,
+       4550
+      ],
+      "1071": [
+       null,
+       4472
+      ],
+      "1081": [
+       null,
+       4500
+      ],
+      "1091": [
+       6000,
+       null
+      ],
+      "1101": [
+       null,
+       4999
+      ],
+      "1111": [
+       4500,
+       null
+      ],
+      "1121": [
+       4850,
+       null
+      ],
+      "1211": [
+       null,
+       17000
+      ]
+     }
+    },
+    "300120004+2": {
+     "w": {
+      "1021": [
+       null,
+       4000
+      ],
+      "1071": [
+       null,
+       4450
+      ],
+      "1091": [
+       10000,
+       null
+      ],
+      "1151": [
+       null,
+       4700
+      ],
+      "1211": [
+       null,
+       15000
+      ]
+     }
+    },
+    "300120004+3": {
+     "w": {
+      "1001": [
+       null,
+       4990
+      ],
+      "1041": [
+       4210,
+       null
+      ],
+      "1071": [
+       null,
+       3800
+      ],
+      "1091": [
+       null,
+       4200
+      ],
+      "1111": [
+       null,
+       4800
+      ]
+     }
+    },
+    "300120004+4": {
+     "w": {
+      "1021": [
+       null,
+       4200
+      ],
+      "1041": [
+       4999,
+       null
+      ],
+      "1051": [
+       null,
+       5500
+      ],
+      "1071": [
+       4800,
+       4200
+      ],
+      "1091": [
+       null,
+       5500
+      ],
+      "1111": [
+       5490,
+       null
+      ],
+      "1131": [
+       null,
+       4800
+      ],
+      "1141": [
+       null,
+       5500
+      ],
+      "1211": [
+       14550,
+       20000
+      ]
+     }
+    },
+    "300120004+5": {
+     "w": {
+      "1001": [
+       5500,
+       5950
+      ],
+      "1011": [
+       null,
+       5200
+      ],
+      "1021": [
+       6000,
+       5000
+      ],
+      "1031": [
+       5600,
+       4800
+      ],
+      "1041": [
+       4899,
+       4800
+      ],
+      "1051": [
+       null,
+       4750
+      ],
+      "1061": [
+       4700,
+       4500
+      ],
+      "1071": [
+       5399,
+       4950
+      ],
+      "1081": [
+       5200,
+       5450
+      ],
+      "1091": [
+       null,
+       5800
+      ],
+      "1101": [
+       6100,
+       5100
+      ],
+      "1111": [
+       5250,
+       5300
+      ],
+      "1121": [
+       5500,
+       4700
+      ],
+      "1131": [
+       null,
+       5000
+      ],
+      "1141": [
+       5600,
+       5750
+      ],
+      "1151": [
+       5200,
+       5300
+      ],
+      "1161": [
+       null,
+       4500
+      ],
+      "1201": [
+       19999,
+       20000
+      ],
+      "1211": [
+       18500,
+       19000
+      ]
+     }
+    },
+    "300120004+6": {
+     "w": {
+      "1131": [
+       null,
+       4800
+      ]
+     }
+    },
+    "300320004+0": {
+     "w": {
+      "1001": [
+       4440,
+       null
+      ],
+      "1021": [
+       4200,
+       null
+      ],
+      "1051": [
+       4100,
+       null
+      ],
+      "1101": [
+       null,
+       4000
+      ],
+      "1121": [
+       null,
+       4200
+      ],
+      "1131": [
+       4555,
+       4700
+      ],
+      "1151": [
+       null,
+       4500
+      ],
+      "1201": [
+       null,
+       17230
+      ]
+     }
+    },
+    "300320004+2": {
+     "w": {
+      "1101": [
+       4500,
+       null
+      ]
+     }
+    },
+    "300320004+3": {
+     "w": {
+      "1091": [
+       null,
+       3900
+      ]
+     }
+    },
+    "300320004+4": {
+     "w": {
+      "1051": [
+       4200,
+       null
+      ],
+      "1091": [
+       null,
+       4000
+      ],
+      "1111": [
+       null,
+       4200
+      ],
+      "1131": [
+       5500,
+       null
+      ],
+      "1211": [
+       null,
+       20000
+      ]
+     }
+    },
+    "300320004+5": {
+     "w": {
+      "1001": [
+       4300,
+       4300
+      ],
+      "1011": [
+       null,
+       5900
+      ],
+      "1021": [
+       4700,
+       4550
+      ],
+      "1031": [
+       5000,
+       4530
+      ],
+      "1041": [
+       6200,
+       5700
+      ],
+      "1051": [
+       null,
+       4350
+      ],
+      "1061": [
+       4199,
+       4050
+      ],
+      "1071": [
+       4500,
+       5000
+      ],
+      "1081": [
+       4987,
+       4899
+      ],
+      "1091": [
+       5000,
+       4800
+      ],
+      "1101": [
+       22222,
+       4400
+      ],
+      "1111": [
+       5079,
+       null
+      ],
+      "1121": [
+       6000,
+       5000
+      ],
+      "1141": [
+       5050,
+       5095
+      ],
+      "1151": [
+       4800,
+       5500
+      ],
+      "1201": [
+       null,
+       15999.5
+      ],
+      "1211": [
+       null,
+       26500
+      ]
+     }
+    },
+    "200220002+5": {
+     "w": {
+      "1001": [
+       5999,
+       5998.5
+      ],
+      "1011": [
+       5600,
+       5600
+      ],
+      "1021": [
+       6000,
+       5800
+      ],
+      "1031": [
+       6500,
+       5700
+      ],
+      "1041": [
+       5500,
+       5300
+      ],
+      "1051": [
+       7500,
+       6570
+      ],
+      "1061": [
+       5799,
+       5600
+      ],
+      "1071": [
+       5390,
+       5520
+      ],
+      "1081": [
+       5650,
+       5499.5
+      ],
+      "1091": [
+       8500,
+       6300
+      ],
+      "1101": [
+       7777,
+       5750
+      ],
+      "1111": [
+       7000,
+       5900
+      ],
+      "1121": [
+       6900,
+       6249.5
+      ],
+      "1131": [
+       7000,
+       5500
+      ],
+      "1141": [
+       null,
+       6125
+      ],
+      "1151": [
+       5600,
+       5999
+      ],
+      "1161": [
+       5500,
+       5700
+      ],
+      "1201": [
+       18000,
+       18100
+      ],
+      "1211": [
+       null,
+       16000
+      ]
+     }
+    },
+    "200220002+6": {
+     "w": {
+      "1021": [
+       null,
+       7000
+      ]
+     }
+    },
+    "301140022+0": {
+     "w": {
+      "1001": [
+       109,
+       124.5
+      ],
+      "1011": [
+       85,
+       99
+      ],
+      "1021": [
+       80,
+       137
+      ],
+      "1031": [
+       65,
+       127.5
+      ],
+      "1041": [
+       85,
+       100
+      ],
+      "1051": [
+       83,
+       98
+      ],
+      "1061": [
+       70,
+       144
+      ],
+      "1071": [
+       50,
+       111
+      ],
+      "1081": [
+       65,
+       100
+      ],
+      "1091": [
+       44,
+       110
+      ],
+      "1101": [
+       80,
+       125
+      ],
+      "1111": [
+       82,
+       128
+      ],
+      "1121": [
+       58,
+       59.5
+      ],
+      "1131": [
+       79,
+       100
+      ],
+      "1141": [
+       73,
+       298
+      ],
+      "1151": [
+       70,
+       147
+      ],
+      "1161": [
+       119,
+       374.5
+      ],
+      "1201": [
+       130,
+       200
+      ],
+      "1211": [
+       244,
+       145
+      ]
+     }
+    },
+    "301140022+1": {
+     "w": {
+      "1001": [
+       294,
+       500.5
+      ],
+      "1011": [
+       120,
+       124
+      ],
+      "1021": [
+       199,
+       599
+      ],
+      "1031": [
+       109,
+       294.5
+      ],
+      "1041": [
+       149,
+       140
+      ],
+      "1051": [
+       141,
+       10
+      ],
+      "1061": [
+       180,
+       285
+      ],
+      "1071": [
+       83,
+       81
+      ],
+      "1081": [
+       130,
+       300
+      ],
+      "1091": [
+       110,
+       250
+      ],
+      "1101": [
+       90,
+       120
+      ],
+      "1111": [
+       189,
+       573.5
+      ],
+      "1121": [
+       149,
+       10
+      ],
+      "1131": [
+       143,
+       146.5
+      ],
+      "1141": [
+       221,
+       333.5
+      ],
+      "1151": [
+       115,
+       201
+      ],
+      "1161": [
+       310,
+       615
+      ],
+      "1201": [
+       448,
+       598.5
+      ],
+      "1211": [
+       210,
+       200
+      ]
+     }
+    },
+    "301140022+2": {
+     "w": {
+      "1001": [
+       369,
+       600
+      ],
+      "1011": [
+       210,
+       222
+      ],
+      "1021": [
+       598,
+       659
+      ],
+      "1031": [
+       165,
+       560
+      ],
+      "1041": [
+       295,
+       346
+      ],
+      "1051": [
+       660,
+       null
+      ],
+      "1061": [
+       395,
+       500
+      ],
+      "1071": [
+       350,
+       599
+      ],
+      "1081": [
+       340,
+       394.5
+      ],
+      "1091": [
+       198,
+       200
+      ],
+      "1101": [
+       580,
+       585
+      ],
+      "1111": [
+       495,
+       null
+      ],
+      "1121": [
+       440,
+       null
+      ],
+      "1131": [
+       550,
+       null
+      ],
+      "1141": [
+       500,
+       550
+      ],
+      "1151": [
+       688,
+       null
+      ],
+      "1201": [
+       800,
+       800
+      ],
+      "1211": [
+       555,
+       770
+      ]
+     }
+    },
+    "301140022+3": {
+     "w": {
+      "1001": [
+       1100,
+       1100
+      ],
+      "1011": [
+       980,
+       800
+      ],
+      "1021": [
+       900,
+       1500
+      ],
+      "1031": [
+       700,
+       1300
+      ],
+      "1041": [
+       null,
+       1200
+      ],
+      "1051": [
+       2200,
+       741.5
+      ],
+      "1061": [
+       999,
+       1155
+      ],
+      "1071": [
+       900,
+       900
+      ],
+      "1081": [
+       870,
+       808
+      ],
+      "1091": [
+       545,
+       600
+      ],
+      "1101": [
+       950,
+       900
+      ],
+      "1111": [
+       1444,
+       1500
+      ],
+      "1121": [
+       1500,
+       700
+      ],
+      "1131": [
+       750,
+       1000
+      ],
+      "1141": [
+       685,
+       1000
+      ],
+      "1151": [
+       820,
+       403
+      ],
+      "1161": [
+       null,
+       777
+      ],
+      "1201": [
+       1100,
+       860
+      ],
+      "1211": [
+       690,
+       1499
+      ]
+     }
+    },
+    "301140022+4": {
+     "w": {
+      "1011": [
+       1300,
+       null
+      ],
+      "1051": [
+       5000,
+       null
+      ],
+      "1091": [
+       755,
+       null
+      ],
+      "1111": [
+       1800,
+       null
+      ],
+      "1201": [
+       null,
+       1800
+      ]
+     }
+    },
+    "301140022+5": {
+     "w": {
+      "1001": [
+       null,
+       2800
+      ],
+      "1021": [
+       null,
+       2300
+      ],
+      "1031": [
+       3790,
+       null
+      ],
+      "1061": [
+       null,
+       2061
+      ],
+      "1091": [
+       3999,
+       null
+      ],
+      "1101": [
+       2450,
+       null
+      ],
+      "1111": [
+       null,
+       7800
+      ],
+      "1121": [
+       4900,
+       null
+      ],
+      "1141": [
+       null,
+       2500
+      ],
+      "1151": [
+       5555,
+       null
+      ]
+     }
+    },
+    "301130013+0": {
+     "w": {
+      "1031": [
+       null,
+       5000
+      ],
+      "1061": [
+       null,
+       7650
+      ],
+      "1101": [
+       6900,
+       6750
+      ],
+      "1111": [
+       null,
+       10000
+      ],
+      "1131": [
+       null,
+       3000
+      ],
+      "1141": [
+       null,
+       5250
+      ],
+      "1161": [
+       7000,
+       null
+      ]
+     }
+    },
+    "301130013+1": {
+     "w": {
+      "1031": [
+       null,
+       10000
+      ]
+     }
+    },
+    "301130013+3": {
+     "w": {
+      "1031": [
+       null,
+       17000
+      ]
+     }
+    },
+    "200930014+0": {
+     "w": {
+      "1001": [
+       null,
+       8500
+      ],
+      "1011": [
+       null,
+       10000
+      ],
+      "1031": [
+       null,
+       8500
+      ],
+      "1061": [
+       null,
+       10000
+      ],
+      "1071": [
+       null,
+       9999
+      ],
+      "1101": [
+       null,
+       7900
+      ],
+      "1111": [
+       null,
+       13000
+      ],
+      "1141": [
+       8000,
+       null
+      ],
+      "1211": [
+       null,
+       10000
+      ]
+     }
+    },
+    "200940028+0": {
+     "w": {
+      "1001": [
+       180,
+       140
+      ],
+      "1011": [
+       110,
+       124
+      ],
+      "1021": [
+       110,
+       267
+      ],
+      "1031": [
+       117,
+       182
+      ],
+      "1041": [
+       144,
+       184.5
+      ],
+      "1051": [
+       98,
+       101.5
+      ],
+      "1061": [
+       88,
+       100
+      ],
+      "1071": [
+       89,
+       109.5
+      ],
+      "1081": [
+       100,
+       229.5
+      ],
+      "1091": [
+       69,
+       185
+      ],
+      "1101": [
+       100,
+       134.5
+      ],
+      "1111": [
+       88,
+       180
+      ],
+      "1121": [
+       144,
+       170
+      ],
+      "1131": [
+       126,
+       220
+      ],
+      "1141": [
+       125,
+       300
+      ],
+      "1151": [
+       85,
+       138
+      ],
+      "1161": [
+       245,
+       319
+      ],
+      "1201": [
+       240,
+       320
+      ],
+      "1211": [
+       null,
+       365
+      ]
+     }
+    },
+    "600500025+0": {
+     "w": {
+      "1001": [
+       6999,
+       null
+      ],
+      "1021": [
+       7000,
+       6000
+      ],
+      "1031": [
+       8999,
+       null
+      ],
+      "1051": [
+       7000,
+       null
+      ],
+      "1061": [
+       6500,
+       null
+      ],
+      "1071": [
+       6400,
+       null
+      ],
+      "1081": [
+       12000,
+       null
+      ],
+      "1091": [
+       7000,
+       null
+      ],
+      "1101": [
+       10000,
+       null
+      ],
+      "1111": [
+       7500,
+       null
+      ],
+      "1121": [
+       7499,
+       null
+      ],
+      "1131": [
+       8500,
+       null
+      ],
+      "1141": [
+       null,
+       8000
+      ],
+      "1151": [
+       7999,
+       5000
+      ],
+      "1161": [
+       6500,
+       null
+      ],
+      "1211": [
+       82000,
+       5000
+      ]
+     }
+    },
+    "300320002+0": {
+     "w": {
+      "1031": [
+       null,
+       5555
+      ],
+      "1061": [
+       null,
+       5800
+      ],
+      "1071": [
+       null,
+       5500
+      ],
+      "1081": [
+       null,
+       4999
+      ],
+      "1091": [
+       null,
+       5845
+      ],
+      "1101": [
+       null,
+       5375
+      ],
+      "1111": [
+       null,
+       3150
+      ],
+      "1211": [
+       null,
+       12888
+      ]
+     }
+    },
+    "300320002+2": {
+     "w": {
+      "1021": [
+       7500,
+       null
+      ],
+      "1031": [
+       6500,
+       null
+      ],
+      "1061": [
+       6400,
+       null
+      ],
+      "1071": [
+       null,
+       5555
+      ]
+     }
+    },
+    "300320002+3": {
+     "w": {
+      "1031": [
+       null,
+       4999
+      ]
+     }
+    },
+    "300320002+4": {
+     "w": {
+      "1001": [
+       null,
+       6000
+      ],
+      "1011": [
+       null,
+       5550
+      ],
+      "1021": [
+       null,
+       5500
+      ],
+      "1031": [
+       6500,
+       null
+      ],
+      "1041": [
+       null,
+       5000
+      ],
+      "1051": [
+       null,
+       5500
+      ],
+      "1061": [
+       null,
+       5200
+      ],
+      "1081": [
+       null,
+       5200
+      ],
+      "1091": [
+       null,
+       5000
+      ],
+      "1111": [
+       null,
+       5200
+      ],
+      "1131": [
+       5500,
+       6000
+      ]
+     }
+    },
+    "300320002+5": {
+     "w": {
+      "1001": [
+       7500,
+       7043.5
+      ],
+      "1011": [
+       null,
+       6500
+      ],
+      "1021": [
+       6600,
+       6000
+      ],
+      "1031": [
+       6500,
+       6000
+      ],
+      "1041": [
+       6500,
+       6500
+      ],
+      "1051": [
+       null,
+       6500
+      ],
+      "1061": [
+       6800,
+       6800
+      ],
+      "1071": [
+       5999,
+       6000
+      ],
+      "1081": [
+       6200,
+       6000
+      ],
+      "1091": [
+       null,
+       6700
+      ],
+      "1101": [
+       null,
+       6500
+      ],
+      "1111": [
+       6333,
+       6341.5
+      ],
+      "1121": [
+       null,
+       6666
+      ],
+      "1131": [
+       null,
+       6000
+      ],
+      "1141": [
+       null,
+       5999
+      ],
+      "1151": [
+       null,
+       6800
+      ],
+      "1161": [
+       null,
+       5649.5
+      ],
+      "1211": [
+       null,
+       22999.5
+      ]
+     }
+    },
+    "300420004+0": {
+     "w": {
+      "1161": [
+       14000,
+       null
+      ]
+     }
+    },
+    "300420004+3": {
+     "w": {
+      "1001": [
+       15200,
+       null
+      ],
+      "1021": [
+       12700,
+       null
+      ],
+      "1051": [
+       13600,
+       null
+      ],
+      "1061": [
+       11999,
+       null
+      ],
+      "1071": [
+       13500,
+       null
+      ]
+     }
+    },
+    "300420004+5": {
+     "w": {
+      "1001": [
+       null,
+       14500
+      ],
+      "1021": [
+       null,
+       13500
+      ],
+      "1031": [
+       14100,
+       13000
+      ],
+      "1041": [
+       14500,
+       14700
+      ],
+      "1051": [
+       null,
+       13800
+      ],
+      "1061": [
+       13500,
+       14000
+      ],
+      "1071": [
+       null,
+       14250
+      ],
+      "1081": [
+       13600,
+       12145
+      ],
+      "1091": [
+       15300,
+       null
+      ],
+      "1101": [
+       14222,
+       14200
+      ],
+      "1111": [
+       14150,
+       15000
+      ],
+      "1131": [
+       20000,
+       14249.5
+      ],
+      "1141": [
+       null,
+       13900
+      ],
+      "1151": [
+       null,
+       15000
+      ],
+      "1161": [
+       14500,
+       null
+      ],
+      "1211": [
+       150000,
+       null
+      ]
+     }
+    }
+   }
   }
  ],
- "updated": "2026-12-18T05:33:03.833Z",
+ "updated": "2026-12-18T20:01:48.515Z",
  "source": "Powered by PLAYNC Developers",
  "worlds": [
   {
@@ -4039,44 +7528,9 @@
  ],
  "watch": [
   {
-   "keyword": "축복받은 무기 강화 주문서",
-   "group": "강화 주문서",
-   "featured": false
-  },
-  {
-   "keyword": "축복받은 방어구 강화 주문서",
-   "group": "강화 주문서",
-   "featured": false
-  },
-  {
-   "keyword": "축복받은 장신구 강화 주문서",
-   "group": "강화 주문서",
-   "featured": false
-  },
-  {
-   "keyword": "유물 강화 주문서",
-   "group": "강화 주문서",
-   "featured": false
-  },
-  {
    "keyword": "축복받은 유물 강화 주문서",
    "group": "강화 주문서",
    "featured": true
-  },
-  {
-   "keyword": "무기 강화 주문서",
-   "group": "강화 주문서",
-   "featured": false
-  },
-  {
-   "keyword": "방어구 강화 주문서",
-   "group": "강화 주문서",
-   "featured": false
-  },
-  {
-   "keyword": "장신구 강화 주문서",
-   "group": "강화 주문서",
-   "featured": false
   },
   {
    "keyword": "제작 아크스톤 (영웅)",
@@ -4131,11 +7585,6 @@
   {
    "keyword": "상의 신성 부여 주문서 (에바의 가호)",
    "group": "신성 부여 주문서",
-   "featured": false
-  },
-  {
-   "keyword": "핸드 오브 카브리오",
-   "group": "장비",
    "featured": false
   },
   {
@@ -4252,6 +7701,56 @@
    "keyword": "여왕의 하프",
    "group": "장신구",
    "featured": true
+  },
+  {
+   "keyword": "대마법사의 목걸이",
+   "group": "장신구",
+   "featured": true
+  },
+  {
+   "keyword": "다이너스티 링",
+   "group": "장신구",
+   "featured": false
+  },
+  {
+   "keyword": "타락 천사의 각반",
+   "group": "방어구",
+   "featured": false
+  },
+  {
+   "keyword": "정비 골렘의 유물",
+   "group": "장신구",
+   "featured": false
+  },
+  {
+   "keyword": "유적 골렘의 심장",
+   "group": "장신구",
+   "featured": false
+  },
+  {
+   "keyword": "사령관의 견갑",
+   "group": "장비(+0)",
+   "featured": false
+  },
+  {
+   "keyword": "광산 경비대의 견갑",
+   "group": "장비(+0)",
+   "featured": false
+  },
+  {
+   "keyword": "전능의 파편",
+   "group": "소모품",
+   "featured": false
+  },
+  {
+   "keyword": "천사의 반지",
+   "group": "장신구",
+   "featured": false
+  },
+  {
+   "keyword": "하르나크의 벨트",
+   "group": "장신구",
+   "featured": false
   }
  ],
  "missing": []
