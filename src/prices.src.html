@@ -46,6 +46,25 @@
 .pr-tbl td img{width:24px;height:24px;border-radius:5px;vertical-align:middle;margin-right:6px}
 .pr-note{font-size:12.5px;color:var(--muted);margin-top:22px;line-height:1.6}
 .pr-credit{margin-top:14px;font-size:12.5px;font-weight:700}
+.pr-admin{margin-top:26px}
+.pr-admin-open{font:inherit;font-size:12.5px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.pr-adm{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
+.pr-adm h3{margin:0 0 8px;font-size:15px}
+.pr-adm .hint{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.55}
+.pr-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pr-add input,.pr-add select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit}
+.pr-add input[name=kw]{flex:1 1 220px}
+.pr-add input[name=grp]{flex:0 1 150px}
+.pr-add label{font-size:13px;display:flex;gap:4px;align-items:center}
+.pr-adm button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer}
+.pr-adm button.go{background:#ff6a3d;border-color:#ff6a3d;color:#fff}
+.pr-adm button.del{border-color:#ff6a3d;color:#ff6a3d}
+.pr-adm table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+.pr-adm th,.pr-adm td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.pr-adm tr.hid td{opacity:.45}
+.pr-adm .st-ok{color:#2b8a3e;font-weight:700}.pr-adm .st-no{color:#c92a2a;font-weight:700}.pr-adm .st-wait{color:#e8590c;font-weight:700}
+.pr-adm .star{font-size:17px;padding:2px 8px;line-height:1}
+.pr-adm .star.on{color:#f59f00;border-color:#f59f00}
 </style>
 <div class="mx-pagehead"><h1>거래소 시세 추이 <span class="pr-draft">초안 · 비공개</span></h1>
 <p class="pr-lead">리니지2M 거래소 매물 최저가를 날마다 모아 보여 줍니다. 단위는 다이아입니다.</p></div>
@@ -60,9 +79,11 @@
 · 등락은 바로 전 기록과 비교합니다. 매물이 없으면 '–'로 둡니다.<br>
 · 장비는 무기 +7, 방어구 +5, 장신구 +0 이상만 모읍니다. 매일 밤 0시 30분쯤 새로 기록합니다.</p>
 <p class="pr-credit">Powered by PLAYNC Developers</p>
+<div class="pr-admin"><button type="button" class="pr-admin-open" id="prAdmOpen">관리자</button><div id="prAdm"></div></div>
 <script>
 (() => {
-  const H = {{HISTORY}}, FEAT = {{FEATURED}};
+  const H = {{HISTORY}};
+  let FEAT = {{FEATURED}}, HIDE = new Set(), WATCH = null;
   const RES = ['에덴', '엘모아덴', '사이하'], NEW = ['라울', '데스나이트'];   // 리저브·신섭 (나머지는 본서버)
   const FOLD = ['다이너스티 무기'];                                            // 주요 아이템에서 아이콘 하나로 묶는 분류
   const worlds = H.worlds || [];
@@ -104,9 +125,10 @@
   }
 
   // 아이템 이름별로 강화 키 묶기
-  const byName = {};
-  Object.entries(H.items).forEach(([k, it]) => { (byName[it.name] ||= { it, keys: [] }).keys.push(k); });
-  Object.values(byName).forEach(b => b.keys.sort((a, c) => H.items[a].enchant - H.items[c].enchant));
+  let byName = {};
+  function index(){ byName = {}; Object.entries(H.items).forEach(([k, it]) => { if (!HIDE.has(it.name)) (byName[it.name] ||= { it, keys: [] }).keys.push(k); });
+    Object.values(byName).forEach(b => b.keys.sort((a, c) => H.items[a].enchant - H.items[c].enchant)); }
+  index();
   const isEquip = b => b.keys.length > 1 || H.items[b.keys[0]].enchant > 0 || /무기|방어구|장신구|장비/.test(b.it.group);
 
   function card(name){
@@ -179,5 +201,64 @@
     renderFeat(); renderAll();
   }
   render();
+
+  // ── 관리자: 수집 목록(수파베이스 price_watch) 추가·주요 표시·숨기기 ──
+  const DB = 'https://emcahtrzhbnyptosmvwd.supabase.co', DBKEY = 'sb_publishable_WceQ_7rzIUU_QQ63DLcm3Q_GR0Ssqdp';
+  const dbGet = q => fetch(`${DB}/rest/v1/${q}`, { headers: { apikey: DBKEY } }).then(r => r.ok ? r.json() : Promise.reject(new Error('목록을 불러오지 못했어요')));
+  const dbCall = (fn, args) => fetch(`${DB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: DBKEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
+    .then(r => r.ok ? r.json() : r.json().then(e => Promise.reject(new Error(e.message || '저장하지 못했어요'))));
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const PWKEY = 'l2mwiki-admin';
+  async function loadWatch(){
+    try {
+      WATCH = await dbGet('price_watch?select=*&order=sort.asc,id.asc');
+      FEAT = WATCH.filter(w => w.active && w.featured).map(w => ({ keyword: w.keyword, group: w.grp || w.kind }));
+      HIDE = new Set(WATCH.filter(w => !w.active).map(w => w.keyword));
+      index(); render();
+    } catch (e) { /* 표를 못 읽으면 빌드 때 목록 그대로 */ }
+  }
+  const collected = new Set(Object.values(H.items).map(i => i.name)), missed = new Set(H.missing || []);
+  const status = w => missed.has(w.keyword) ? '<span class="st-no">검색 안 됨 — 이름 확인</span>' : collected.has(w.keyword) ? '<span class="st-ok">수집 중</span>' : '<span class="st-wait">다음 수집 때 들어감</span>';
+  function renderAdmin(){
+    const pw = sessionStorage.getItem(PWKEY), box = document.getElementById('prAdm');
+    if (!pw){ box.innerHTML = ''; return; }
+    const groups = [...new Set((WATCH || []).map(w => w.grp).filter(Boolean))];
+    box.innerHTML = `<div class="pr-adm"><h3>수집 아이템 추가</h3>
+      <p class="hint">이름은 거래소에 보이는 이름과 <b>똑같이</b> 넣어 주세요(띄어쓰기·괄호 포함). 매일 0시 30분 수집부터 들어갑니다.<br>종류: 무기 = +7 이상, 방어구 = +5 이상, 장신구 = +0 이상 전부, 장비(+0) = +0만, 소모품 = 강화 없음.</p>
+      <form class="pr-add" id="prAdd"><input name="kw" placeholder="아이템 이름 (예: 다이너스티 소드)" required maxlength="60">
+        <input name="grp" placeholder="분류 (예: 다이너스티 무기)" list="prGrps" maxlength="30"><datalist id="prGrps">${groups.map(g => `<option value="${esc(g)}">`).join('')}</datalist>
+        <select name="kind"><option>소모품</option><option>무기</option><option>방어구</option><option>장신구</option><option>장비(+0)</option></select>
+        <label><input type="checkbox" name="feat"> 주요 아이템</label><button class="go">추가</button></form>
+      <h3>수집 목록 ${WATCH ? WATCH.filter(w => w.active).length : 0}종 <small style="color:var(--muted);font-weight:600">· ★ = 주요 아이템, 숨기기 = 수집·표시 중단(기록은 남음)</small></h3>
+      <table><thead><tr><th>★</th><th>이름</th><th>분류</th><th>종류</th><th>상태</th><th></th></tr></thead><tbody>${
+        (WATCH || []).map(w => `<tr class="${w.active ? '' : 'hid'}"><td><button class="star${w.featured ? ' on' : ''}" data-star="${w.id}" title="주요 아이템">${w.featured ? '★' : '☆'}</button></td><td>${esc(w.keyword)}</td><td>${esc(w.grp)}</td><td>${esc(w.kind)}</td><td>${w.active ? status(w) : '숨김'}</td>
+          <td><button data-act="${w.id}">${w.active ? '숨기기' : '다시 보이기'}</button> <button class="del" data-del="${w.id}">삭제</button></td></tr>`).join('')
+      }</tbody></table><p class="hint" style="margin-top:10px"><button type="button" id="prAdmOut">관리자 나가기</button></p></div>`;
+    const fail = n => { if (n === -1){ sessionStorage.removeItem(PWKEY); alert('관리자 비밀번호가 맞지 않아요'); renderAdmin(); return true; } return false; };
+    const after = async () => { await loadWatch(); renderAdmin(); };
+    box.querySelector('#prAdd').onsubmit = async e => {
+      e.preventDefault(); const f = e.target, kw = f.kw.value.trim();
+      if ((WATCH || []).some(w => w.keyword === kw && w.active)) return alert('이미 목록에 있어요');
+      try { const r = await dbCall('admin_watch_add', { p_pw: pw, p_keyword: kw, p_grp: f.grp.value.trim() || f.kind.value, p_kind: f.kind.value, p_featured: f.feat.checked }); if (!fail(r)) await after(); }
+      catch (err) { alert(err.message); }
+    };
+    const byId = id => WATCH.find(w => w.id === +id);
+    box.querySelectorAll('[data-star]').forEach(b => b.onclick = async () => { const w = byId(b.dataset.star);
+      try { if (!fail(await dbCall('admin_watch_set', { p_pw: pw, p_id: w.id, p_featured: !w.featured, p_active: null }))) await after(); } catch (err) { alert(err.message); } });
+    box.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => { const w = byId(b.dataset.act);
+      try { if (!fail(await dbCall('admin_watch_set', { p_pw: pw, p_id: w.id, p_featured: null, p_active: !w.active }))) await after(); } catch (err) { alert(err.message); } });
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const w = byId(b.dataset.del);
+      if (!confirm(`「${w.keyword}」을 목록에서 지울까요? 이미 모은 시세 기록은 남지만 다시 넣기 전까지 수집하지 않아요. (잠깐 빼 두려면 '숨기기')`)) return;
+      try { if (!fail(await dbCall('admin_watch_delete', { p_pw: pw, p_id: w.id }))) await after(); } catch (err) { alert(err.message); } });
+    box.querySelector('#prAdmOut').onclick = () => { sessionStorage.removeItem(PWKEY); renderAdmin(); };
+  }
+  document.getElementById('prAdmOpen').onclick = async () => {
+    if (sessionStorage.getItem(PWKEY)) return renderAdmin();
+    const pw = prompt('관리자 비밀번호'); if (!pw) return;
+    try { const ok = await dbCall('admin_check', { p_pw: pw }); if (!ok) return alert('관리자 비밀번호가 맞지 않아요'); }
+    catch (e) { return alert(e.message); }
+    sessionStorage.setItem(PWKEY, pw); renderAdmin();
+  };
+  loadWatch().then(renderAdmin);
 })();
 </script>

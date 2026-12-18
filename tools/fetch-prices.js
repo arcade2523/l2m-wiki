@@ -104,11 +104,33 @@ async function probe(keyword) {
   console.log(`총 ${rows.length}건`);
 }
 
+// 수집 목록: 사이트 관리자 화면에서 고치는 수파베이스 표(price_watch)를 먼저 쓰고, 못 읽으면 watchlist.json.
+// kind → 강화 범위: 무기 +7 이상, 방어구 +5 이상, 장신구 +0 이상 전부, 장비(+0) = +0만, 소모품 = 전부
+const DB = "https://emcahtrzhbnyptosmvwd.supabase.co", DBKEY = "sb_publishable_WceQ_7rzIUU_QQ63DLcm3Q_GR0Ssqdp"; // 공개용 키(사이트에 이미 들어 있음)
+async function loadWatch() {
+  try {
+    const res = await fetch(`${DB}/rest/v1/price_watch?select=keyword,grp,kind,featured&active=eq.true&order=sort.asc,id.asc`, { headers: { apikey: DBKEY } });
+    if (!res.ok) throw new Error(res.status);
+    const rows = await res.json();
+    if (!rows.length) throw new Error("빈 목록");
+    console.log(`수집 목록: 관리자 표 ${rows.length}종`);
+    return rows.map((r) => ({
+      keyword: r.keyword,
+      group: r.grp || r.kind,
+      featured: r.featured,
+      ...(r.kind === "무기" ? { minEnchant: 7 } : r.kind === "방어구" ? { minEnchant: 5 } : r.kind === "장신구" ? { minEnchant: 0 } : r.kind === "장비(+0)" ? { enchant: [0] } : {}),
+    }));
+  } catch (e) {
+    console.warn("관리자 표를 못 읽어 watchlist.json 사용:", e.message);
+    return JSON.parse(fs.readFileSync(WATCH, "utf8")).items;
+  }
+}
+
 async function main() {
   const i = process.argv.indexOf("--probe");
   if (i > -1) return probe(process.argv[i + 1] || "");
 
-  const watch = JSON.parse(fs.readFileSync(WATCH, "utf8")).items;
+  const watch = await loadWatch();
   const hist = fs.existsSync(HIST)
     ? JSON.parse(fs.readFileSync(HIST, "utf8"))
     : { items: {}, snapshots: [] };
@@ -168,6 +190,8 @@ async function main() {
   hist.snapshots.push({ date, prices });
   hist.snapshots.sort((a, b) => a.date.localeCompare(b.date));
   hist.updated = new Date().toISOString();
+  hist.watch = watch.map((w) => ({ keyword: w.keyword, group: w.group, featured: !!w.featured }));
+  hist.missing = missing;
   hist.source = "Powered by PLAYNC Developers";
 
   fs.mkdirSync(path.dirname(HIST), { recursive: true });
