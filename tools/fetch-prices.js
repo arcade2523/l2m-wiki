@@ -72,10 +72,13 @@ function price(v) {
 async function probe(keyword) {
   if (keyword === "__raw") {
     // API 구조 확인용: 검색 한 줄 원본, 서버 목록 후보 주소
-    const r = await call("/market/items/search", { search_keyword: "다이너스티 소드", page: 1, size: 3 });
-    console.log("SEARCH", JSON.stringify(r).slice(0, 2500));
-    for (const p of ["/servers", "/server", "/worlds", "/market/servers", "/game/servers"]) {
-      try { console.log("TRY", p, JSON.stringify(await call(p)).slice(0, 4000)); } catch (e) { console.log("TRY", p, "x", e.message.slice(0, 120)); }
+    const ws = await call("/market/servers");
+    console.log("WORLDS", ws.map((w) => `${w.world_name}:${w.world_id}:${w.servers.length}`).join(","));
+    for (const q of [{ size: 100 }, { size: 1000 }, { size: 30, server_id: 1011 }, { size: 30, enchant_level: 7 }, { size: 30, server_id: 1011, enchant_level: 7 }]) {
+      try {
+        const r = await call("/market/items/search", { search_keyword: "다이너스티 소드", page: 1, ...q });
+        console.log("Q", JSON.stringify(q), "got", r.contents.length, JSON.stringify(r.pagination), [...new Set(r.contents.map((x) => x.server_name))].slice(0, 5).join("/"), [...new Set(r.contents.map((x) => x.enchant_level))].join("/"));
+      } catch (e) { console.log("Q", JSON.stringify(q), "x", e.message.slice(0, 150)); }
     }
     const st = await call("/market/items/100120003/price", { enchant_level: 7 }).catch(e => e.message);
     console.log("PRICE", JSON.stringify(st).slice(0, 3000));
