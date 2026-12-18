@@ -159,6 +159,206 @@
    "grade": 4,
    "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G3_003.png",
    "group": "장비"
+  },
+  "100120003+7": {
+   "item_id": 100120003,
+   "name": "다이너스티 소드",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Sword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100220002+7": {
+   "item_id": 100220002,
+   "name": "다이너스티 듀얼 소드",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_DualWeapon_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100420003+7": {
+   "item_id": 100420003,
+   "name": "다이너스티 보우",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Bow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100820003+7": {
+   "item_id": 100820003,
+   "name": "다이너스티 크로스보우",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Crossbow_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100620002+7": {
+   "item_id": 100620002,
+   "name": "다이너스티 오브",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Orb_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100520002+7": {
+   "item_id": 100520002,
+   "name": "다이너스티 스태프",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Staff_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100320002+7": {
+   "item_id": 100320002,
+   "name": "다이너스티 슬레이어",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Dagger_G2_002.png",
+   "group": "다이너스티 무기"
+  },
+  "100920003+7": {
+   "item_id": 100920003,
+   "name": "다이너스티 버스터",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_GreatSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101220003+7": {
+   "item_id": 101220003,
+   "name": "다이너스티 캐논",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_MagicCannon_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101020003+7": {
+   "item_id": 101020003,
+   "name": "다이너스티 체인소드",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_ChainSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101120003+7": {
+   "item_id": 101120003,
+   "name": "다이너스티 레이피어",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Rapier_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "100720003+7": {
+   "item_id": 100720003,
+   "name": "다이너스티 핼버드",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Spear_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101320003+7": {
+   "item_id": 101320003,
+   "name": "다이너스티 트윈 액스",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Axe_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101420003+7": {
+   "item_id": 101420003,
+   "name": "다이너스티 소울 브레이커",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_AncientSword_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "101520003+7": {
+   "item_id": 101520003,
+   "name": "다이너스티 디스트로이어",
+   "enchant": 7,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_WP_Gauntlet_G2_003.png",
+   "group": "다이너스티 무기"
+  },
+  "200120005+5": {
+   "item_id": 200120005,
+   "name": "다이너스티 블래스트",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Torso_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200520005+5": {
+   "item_id": 200520005,
+   "name": "다이너스티 투구",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Helmet_G2_005.png",
+   "group": "다이너스티 방어구"
+  },
+  "200220003+5": {
+   "item_id": 200220003,
+   "name": "다이너스티 가이터",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Pants_G2_003.png",
+   "group": "다이너스티 방어구"
+  },
+  "200320004+5": {
+   "item_id": 200320004,
+   "name": "다이너스티 건틀렛",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Gloves_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "200420004+5": {
+   "item_id": 200420004,
+   "name": "다이너스티 부츠",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_AR_Boots_G2_004.png",
+   "group": "다이너스티 방어구"
+  },
+  "300120006+0": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300120006+5": {
+   "item_id": 300120006,
+   "name": "크란벨 네크리스",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Necklace_G2_006.png",
+   "group": "장신구"
+  },
+  "300320005+0": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 0,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "300320005+5": {
+   "item_id": 300320005,
+   "name": "크란벨 링",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_Ring_G2_005.png",
+   "group": "장신구"
+  },
+  "301120001+5": {
+   "item_id": 301120001,
+   "name": "여왕의 하프",
+   "enchant": 5,
+   "grade": 5,
+   "image": "https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_ACC_artifact_G2_001.png",
+   "group": "장신구"
   }
  },
  "snapshots": [
@@ -306,8 +506,328 @@
      "listed": 14
     }
    }
+  },
+  {
+   "date": "2026-12-18",
+   "prices": {
+    "500200002+0": {
+     "now": 15,
+     "avg": 56.8409,
+     "min": 14,
+     "max": 250,
+     "listed": 22
+    },
+    "500200004+0": {
+     "now": 2,
+     "avg": 23.0149,
+     "min": 1.9736,
+     "max": 68,
+     "listed": 22
+    },
+    "500200016+0": {
+     "now": 23,
+     "avg": 91.5909,
+     "min": 20,
+     "max": 395,
+     "listed": 22
+    },
+    "500200036+0": {
+     "now": 0.647,
+     "avg": 0.857,
+     "min": 0.4545,
+     "max": 2.5,
+     "listed": 22
+    },
+    "500200037+0": {
+     "now": 390,
+     "avg": 492.5606,
+     "min": 350,
+     "max": 900,
+     "listed": 22
+    },
+    "500200001+0": {
+     "now": 0.0245,
+     "avg": 0.0537,
+     "min": 0.003,
+     "max": 0.238,
+     "listed": 22
+    },
+    "500200003+0": {
+     "now": 0.0021,
+     "avg": 0.0036,
+     "min": 0.0013,
+     "max": 0.01,
+     "listed": 22
+    },
+    "500200015+0": {
+     "now": 0.0235,
+     "avg": 0.0584,
+     "min": 0.013,
+     "max": 0.22,
+     "listed": 22
+    },
+    "600713007+0": {
+     "now": 77.5,
+     "avg": 193.1294,
+     "min": 33.3333,
+     "max": 1424,
+     "listed": 19
+    },
+    "600713008+0": {
+     "now": 8.3157,
+     "avg": 257.9682,
+     "min": 9.5238,
+     "max": 3923,
+     "listed": 19
+    },
+    "600713009+0": {
+     "now": 25,
+     "avg": 56.5729,
+     "min": 6.6666,
+     "max": 300,
+     "listed": 19
+    },
+    "600712007+0": {
+     "now": 4300,
+     "avg": 5307.3823,
+     "min": 4000,
+     "max": 9999,
+     "listed": 16
+    },
+    "600712008+0": {
+     "now": 249,
+     "avg": 1131.5,
+     "min": 240,
+     "max": 5000,
+     "listed": 17
+    },
+    "600711007+0": {
+     "now": 9000,
+     "avg": 9996.4444,
+     "min": 7500,
+     "max": 15001,
+     "listed": 19
+    },
+    "503020009+0": {
+     "now": 215,
+     "avg": 497.3461,
+     "min": 160,
+     "max": 2500,
+     "listed": 12
+    },
+    "503020007+0": {
+     "now": 499,
+     "avg": 721,
+     "min": 555,
+     "max": 900,
+     "listed": 11
+    },
+    "503020010+0": {
+     "now": 650,
+     "avg": 671.7,
+     "min": 400,
+     "max": 1385,
+     "listed": 10
+    },
+    "503020011+0": {
+     "now": 900,
+     "avg": 772.25,
+     "min": 100,
+     "max": 1000,
+     "listed": 9
+    },
+    "503030012+0": {
+     "now": 20,
+     "avg": 211.2543,
+     "min": 16.6666,
+     "max": 3100,
+     "listed": 19
+    },
+    "100630002+0": {
+     "now": 100,
+     "avg": 202.5526,
+     "min": 100,
+     "max": 890,
+     "listed": 16
+    },
+    "100120003+7": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "100220002+7": {
+     "now": null,
+     "avg": 37400,
+     "min": 37400,
+     "max": 37400,
+     "listed": 0
+    },
+    "100420003+7": {
+     "now": null,
+     "avg": 38000,
+     "min": 38000,
+     "max": 38000,
+     "listed": 0
+    },
+    "100820003+7": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "100620002+7": {
+     "now": 42000,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 1
+    },
+    "100520002+7": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "100320002+7": {
+     "now": 39999,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 2
+    },
+    "100920003+7": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "101220003+7": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "101020003+7": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "101120003+7": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "100720003+7": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "101320003+7": {
+     "now": 36999,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 1
+    },
+    "101420003+7": {
+     "now": null,
+     "avg": 39999,
+     "min": 39999,
+     "max": 39999,
+     "listed": 0
+    },
+    "101520003+7": {
+     "now": 39000,
+     "avg": 95000,
+     "min": 95000,
+     "max": 95000,
+     "listed": 1
+    },
+    "200120005+5": {
+     "now": 38000,
+     "avg": 32500,
+     "min": 30000,
+     "max": 35000,
+     "listed": 1
+    },
+    "200520005+5": {
+     "now": 65000,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 1
+    },
+    "200220003+5": {
+     "now": 58000,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 1
+    },
+    "200320004+5": {
+     "now": 44000,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 2
+    },
+    "200420004+5": {
+     "now": null,
+     "avg": null,
+     "min": null,
+     "max": null,
+     "listed": 0
+    },
+    "300120006+0": {
+     "now": 12900,
+     "avg": 11499.8333,
+     "min": 10999,
+     "max": 12500,
+     "listed": 3
+    },
+    "300120006+5": {
+     "now": 13000,
+     "avg": 19546.4333,
+     "min": 11000,
+     "max": 100000,
+     "listed": 7
+    },
+    "300320005+0": {
+     "now": 15000,
+     "avg": 25000,
+     "min": 13500,
+     "max": 70000,
+     "listed": 2
+    },
+    "300320005+5": {
+     "now": 13950,
+     "avg": 14532.2727,
+     "min": 11000,
+     "max": 18000,
+     "listed": 12
+    },
+    "301120001+5": {
+     "now": 42000,
+     "avg": 37333.3333,
+     "min": 35000,
+     "max": 39000,
+     "listed": 2
+    }
+   }
   }
  ],
- "updated": "2026-12-17T02:47:37.945Z",
+ "updated": "2026-12-18T03:53:11.863Z",
  "source": "Powered by PLAYNC Developers"
 }
