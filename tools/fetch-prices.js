@@ -20,6 +20,7 @@ if (!KEY) {
   process.exit(1);
 }
 
+let calls = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function call(p, params = {}) {
@@ -49,8 +50,10 @@ async function call(p, params = {}) {
 // 검색어 하나의 결과 전부(페이지 넘김). 서버 미지정 = 전체 서버.
 async function searchAll(keyword) {
   const rows = [];
-  for (let page = 1; page <= 10; page++) {
+  // 한 쪽 최대 30줄(size를 키워도 30). 장비는 22월드×강화 수치라 40쪽이 넘으므로 끝까지 읽는다(상한 10000줄).
+  for (let page = 1; page <= 340; page++) {
     const r = await call("/market/items/search", { search_keyword: keyword, page, size: 30 });
+    calls++;
     rows.push(...(r.contents || []));
     if (!r.pagination || page >= r.pagination.last_page) break;
     await sleep(150);
@@ -114,12 +117,17 @@ async function main() {
   const prices = {};
   const missing = [];
 
-  // 검색은 서버마다 한 줄씩 돌려주므로 (아이템, 강화) 묶음으로 모으고,
-  // 시세는 서버를 지정하지 않은 가격 통계(전체 서버 합산)로 기록한다.
+  // 월드 목록(본서버·신섭 구분은 페이지에서)
+  const worlds = await call("/market/servers");
+  calls++;
+  hist.worlds = worlds.map((w) => ({ id: w.world_id, name: w.world_name }));
+
+  // 검색은 월드마다 (아이템, 강화) 한 줄씩 돌려준다: now_min_unit_price = 그 월드 현재 최저가, avg_unit_price = 평균 거래가.
+  // 월드별 값을 그대로 저장하고, 본서버·신섭·전체 묶음 계산은 페이지에서 한다.
   for (const w of watch) {
-    const rows = (await searchAll(w.keyword)).filter(
-      (r) => r.item_name === w.keyword && (!w.enchant?.length || w.enchant.includes(r.enchant_level))
-    );
+    const want = (lv) =>
+      w.enchant?.length ? w.enchant.includes(lv) : w.minEnchant != null ? lv >= w.minEnchant : true;
+    const rows = (await searchAll(w.keyword)).filter((r) => r.item_name === w.keyword && want(r.enchant_level));
     if (!rows.length) missing.push(w.keyword);
     const groups = new Map();
     for (const r of rows) {
@@ -137,21 +145,13 @@ async function main() {
         image: r.image,
         group: w.group || "",
       };
-      let stat = null;
-      try {
-        stat = await call(`/market/items/${r.item_id}/price`, { enchant_level: r.enchant_level });
-      } catch (e) {
-        console.warn("가격 통계 실패:", key, e.message);
+      const per = {};
+      for (const x of rs) {
+        const now = x.now_min_unit_price > 0 ? x.now_min_unit_price : null;
+        const avg = x.avg_unit_price > 0 ? x.avg_unit_price : null;
+        if (now != null || avg != null) per[x.server_id] = [now, avg];
       }
-      const listed = rs.filter((x) => x.now_min_unit_price > 0).length;
-      prices[key] = {
-        now: price(stat?.now), // 전체 서버 현재 최저가
-        avg: price(stat?.avg), // 서버별 평균 거래가의 평균
-        min: price(stat?.min),
-        max: price(stat?.max),
-        listed, // 현재 매물이 있는 서버(월드) 수
-      };
-      await sleep(150);
+      if (Object.keys(per).length) prices[key] = { w: per };
     }
     await sleep(150);
   }
@@ -164,7 +164,7 @@ async function main() {
 
   fs.mkdirSync(path.dirname(HIST), { recursive: true });
   fs.writeFileSync(HIST, JSON.stringify(hist, null, 1) + "\n");
-  console.log(`${date}: ${Object.keys(prices).length}개 기록`);
+  console.log(`${date}: ${Object.keys(prices).length}개 기록, API 호출 ${calls}건`);
   if (missing.length) console.warn("검색 결과 없음:", missing.join(", "));
 }
 

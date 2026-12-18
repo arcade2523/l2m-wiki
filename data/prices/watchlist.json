@@ -1,5 +1,5 @@
 {
- "_설명": "주간 시세를 기록할 아이템 목록. keyword는 거래소 아이템 이름(정확히), enchant는 기록할 강화 수치 목록(비우면 검색에 나온 수치 전부 — 장비는 꼭 지정). group은 페이지에서 묶어 보여줄 분류. 후보 확인: node tools/fetch-prices.js --probe \"검색어\" featured:true = 시세 페이지에 먼저 노출(12/18 사용자 선택). 장비 강화 수치는 실제 매물이 많은 단계(무기 +7, 방어구 +5).",
+ "_설명": "시세를 기록할 아이템 목록. keyword는 거래소 아이템 이름(정확히). 장비는 minEnchant 이상 강화 전부 수집(12/18 사용자 기준: 무기 7강·방어구 5강·장신구 0강 이상), enchant 목록을 주면 그 수치만, 둘 다 없으면 검색에 나온 수치 전부. group은 페이지 분류, featured:true = 주요 아이템. 호출 수: 장비 1종 ≈ 검색 40여 쪽(22월드×강화 수치÷30줄), 소모품 1종 ≈ 1쪽. 하루 한도 100,000건(KST 0시 기준).",
  "items": [
   {
    "group": "강화 주문서",
@@ -109,188 +109,140 @@
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 소드",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 듀얼 소드",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 보우",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 크로스보우",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 오브",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 스태프",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 슬레이어",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 버스터",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 캐논",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 체인소드",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 레이피어",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 핼버드",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 트윈 액스",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 소울 브레이커",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 무기",
    "keyword": "다이너스티 디스트로이어",
-   "enchant": [
-    7
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 7
   },
   {
    "group": "다이너스티 방어구",
    "keyword": "다이너스티 블래스트",
-   "enchant": [
-    5
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 5
   },
   {
    "group": "다이너스티 방어구",
    "keyword": "다이너스티 투구",
-   "enchant": [
-    5
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 5
   },
   {
    "group": "다이너스티 방어구",
    "keyword": "다이너스티 가이터",
-   "enchant": [
-    5
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 5
   },
   {
    "group": "다이너스티 방어구",
    "keyword": "다이너스티 건틀렛",
-   "enchant": [
-    5
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 5
   },
   {
    "group": "다이너스티 방어구",
    "keyword": "다이너스티 부츠",
-   "enchant": [
-    5
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 5
   },
   {
    "group": "장신구",
    "keyword": "크란벨 네크리스",
-   "enchant": [
-    0,
-    5
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 0
   },
   {
    "group": "장신구",
    "keyword": "크란벨 링",
-   "enchant": [
-    0,
-    5
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 0
   },
   {
    "group": "장신구",
    "keyword": "여왕의 하프",
-   "enchant": [
-    5
-   ],
-   "featured": true
+   "featured": true,
+   "minEnchant": 0
   }
  ]
 }
