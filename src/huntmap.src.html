@@ -59,38 +59,123 @@
   .hm-view{height:min(70vh,640px)}
 }
 .hm-note{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+
+/* 데이터 수집 배너 */
+.hm-collect{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border-radius:14px;border:2px solid #ffb547;background:linear-gradient(90deg,rgba(255,181,71,.16),rgba(255,106,61,.10))}
+.hm-collect .dot{width:12px;height:12px;border-radius:50%;background:#ff6a3d;box-shadow:0 0 0 0 rgba(255,106,61,.7);animation:hmBlink 1.6s infinite;flex:none}
+@keyframes hmBlink{0%{box-shadow:0 0 0 0 rgba(255,106,61,.7)}70%{box-shadow:0 0 0 12px rgba(255,106,61,0)}100%{box-shadow:0 0 0 0 rgba(255,106,61,0)}}
+.hm-collect b.t{font-size:17px}
+.hm-collect .n{font-size:13.5px;color:var(--muted)}
+.hm-collect button{margin-left:auto;font:inherit;font-weight:800;font-size:14.5px;padding:9px 16px;border-radius:10px;border:0;background:#ff6a3d;color:#fff;cursor:pointer}
+/* 탭 */
+.hm-tabs{display:flex;gap:6px;margin:0 0 10px}
+.hm-tabs button{flex:1;font:inherit;font-size:13.5px;font-weight:800;padding:8px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#151b24;color:#9aa6b5;cursor:pointer}
+.hm-tabs button.on{background:#ffb547;color:#1b1206;border-color:#ffb547}
+.hm-form select{width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:14px;font-weight:700;padding:7px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#151b24;color:#fff}
+.hm-form .full{grid-column:1/-1}
+.hm-step{font-size:12.5px;color:#ffb547;font-weight:800;margin:10px 0 4px}
+.hm-pick{font-size:13px;padding:8px 10px;border-radius:8px;border:1px dashed rgba(255,181,71,.6);color:#ffd79a;background:rgba(255,181,71,.08)}
+.hm-pick.set{border-style:solid;color:#fff}
+.hm-feel{display:flex;gap:6px;margin-top:4px}
+.hm-feel label{flex:1;text-align:center;font-size:13px;padding:7px 0;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#151b24;cursor:pointer}
+.hm-feel input{display:none}
+.hm-feel label:has(input:checked){background:#ffb547;color:#1b1206;border-color:#ffb547}
+.hm-ok{margin-top:10px;font-size:13px;color:#8fe3a8}
+.hm-err{margin-top:8px;font-size:13px;color:#ff8a5c}
+.hm-view.rec{cursor:crosshair}
+/* 지도 위 표시 (확대해도 크기 유지: --inv) */
+.hm-pin{position:absolute;width:30px;height:42px;transform:translate(-50%,-100%) scale(var(--inv,1));transform-origin:50% 100%;pointer-events:none}
+.hm-pin svg{width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.hm-log{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #0c1016;transform:scale(var(--inv,1));pointer-events:none;opacity:.9}
+.hm-log.f1{background:#4fd18b}.hm-log.f2{background:#ffd24a}.hm-log.f3{background:#ff5d5d}.hm-log.sus{outline:2px dashed #fff}
+.hm-legend{position:absolute;left:12px;bottom:12px;font-size:12px;color:#c7d0db;background:rgba(12,16,22,.75);padding:6px 10px;border-radius:8px;pointer-events:none}
+.hm-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}
+.hm-wrap .hm-legend{left:auto;right:14px;bottom:auto;top:50px}
+/* 관리자 */
+.hm-admin{margin-top:22px}
+.hm-admin-open{font:inherit;font-size:12.5px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.hm-adm{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto}
+.hm-adm .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13.5px}
+.hm-adm .bar button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card,#fff);color:inherit;cursor:pointer}
+.hm-adm .bar button.del{border-color:#ff6a3d;color:#ff6a3d}
+.hm-adm table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+.hm-adm th,.hm-adm td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.hm-adm tr.sus td{background:rgba(255,106,61,.09)}
+.hm-adm td.fl{white-space:normal;min-width:220px;color:#d9480f}
+.hm-adm .st{font-weight:800}
+.hm-adm .st.y{color:#2b8a3e}.hm-adm .st.n{color:#c92a2a}
+.hm-adm tr{cursor:pointer}
 </style>
 <div class="mx-pagehead">
   <h1>사냥터 지도</h1>
   <p>내 스펙을 넣으면 알맞은 사냥터를 지도 위에 짚어 줍니다. 마우스 휠이나 두 손가락으로 확대하고, 끌어서 움직입니다.</p>
 </div>
+<div class="hm-collect" id="hmCollect">
+  <span class="dot"></span>
+  <div><b class="t">사냥터 데이터 수집 중입니다</b><br><span class="n" id="hmCount">지금 사냥하는 곳과 스펙을 남겨 주시면 추천이 바로 정확해집니다.</span></div>
+  <button type="button" id="hmToRec">내 사냥터 기록하기</button>
+</div>
 <div class="hm-wrap">
-  <form class="hm-form" id="hmForm" autocomplete="off" novalidate>
+  <div class="hm-form" id="hmPanel">
     <button type="button" class="hm-fold" id="hmFold">접기</button>
-    <h2>내 스펙으로 사냥터 찾기</h2>
+    <div class="hm-tabs"><button type="button" class="on" data-tab="find">사냥터 찾기</button><button type="button" data-tab="rec">사냥 기록하기</button></div>
     <div class="body">
-      <p class="s">대미지와 스턴 내성은 꼭 넣어 주세요. 나머지는 넣을수록 정확해집니다.</p>
-      <div class="row">
-        <label>대미지 <b>*</b><input name="dmg" inputmode="numeric" placeholder="예: 531" required></label>
-        <label>스턴 내성(%) <b>*</b><input name="stun" inputmode="decimal" placeholder="예: 236" required></label>
-      </div>
-      <details>
-        <summary>더 넣기 (레벨·명중·스증폭·방어)</summary>
+      <form id="hmForm" autocomplete="off" novalidate>
+        <p class="s">대미지와 스턴 내성은 꼭 넣어 주세요. 나머지는 넣을수록 정확해집니다.</p>
         <div class="row">
-          <label>레벨<input name="lvl" inputmode="numeric" placeholder="예: 87"></label>
-          <label>명중<input name="hit" inputmode="numeric" placeholder="예: 582"></label>
-          <label>스킬 대미지 증폭(%)<input name="amp" inputmode="decimal" placeholder="예: 536"></label>
-          <label>방어력<input name="def" inputmode="numeric" placeholder="예: 538"></label>
+          <label>대미지 <b>*</b><input name="dmg" inputmode="numeric" placeholder="예: 531" required></label>
+          <label>스턴 내성(%) <b>*</b><input name="stun" inputmode="decimal" placeholder="예: 236" required></label>
         </div>
-      </details>
-      <button type="submit" class="hm-go" id="hmGo">적정 사냥터 찾기</button>
-      <div class="hm-res" id="hmRes" hidden></div>
+        <details>
+          <summary>더 넣기 (레벨·명중·스증폭·방어)</summary>
+          <div class="row">
+            <label>레벨<input name="lvl" inputmode="numeric" placeholder="예: 87"></label>
+            <label>명중<input name="hit" inputmode="numeric" placeholder="예: 582"></label>
+            <label>스킬 대미지 증폭(%)<input name="amp" inputmode="decimal" placeholder="예: 536"></label>
+            <label>방어력<input name="def" inputmode="numeric" placeholder="예: 538"></label>
+          </div>
+        </details>
+        <button type="submit" class="hm-go" id="hmGo">적정 사냥터 찾기</button>
+        <div class="hm-res" id="hmRes" hidden></div>
+      </form>
+      <form id="hmRec" autocomplete="off" novalidate hidden>
+        <div class="hm-step">① 지도에서 지금 사냥하는 곳을 클릭</div>
+        <div class="hm-pick" id="hmPick">아직 안 찍었어요. 지도를 클릭하면 핀이 꽂힙니다. (다른 대륙은 오른쪽 아래 버튼)</div>
+        <div class="hm-step">② 사냥터 이름</div>
+        <div class="row">
+          <label class="full">사냥터 <b>*</b><select name="spot" id="hmSpot"></select></label>
+          <label class="full" id="hmSpotEtc" hidden>사냥터 이름 직접 입력<input name="spotEtc" maxlength="30" placeholder="예: 케트라 서부 병기창"></label>
+          <label class="full">세부 구역 (선택)<input name="zone" maxlength="30" placeholder="예: 중앙 / 주술사 주변"></label>
+        </div>
+        <div class="hm-step">③ 내 스펙</div>
+        <div class="row">
+          <label>클래스 <b>*</b><input name="cls" list="hmCls" maxlength="16" placeholder="예: 오브"></label>
+          <label>레벨 <b>*</b><input name="lvl" inputmode="numeric" placeholder="예: 87"></label>
+          <label>대미지 <b>*</b><input name="dmg" inputmode="numeric" placeholder="계열 대미지"></label>
+          <label>스턴 내성(%) <b>*</b><input name="stun" inputmode="decimal" placeholder="예: 236"></label>
+          <label>명중<input name="hit" inputmode="numeric"></label>
+          <label>스증폭(%)<input name="amp" inputmode="decimal"></label>
+          <label>방어력<input name="def" inputmode="numeric"></label>
+          <label>닉네임<input name="nick" maxlength="16" placeholder="익명"></label>
+        </div>
+        <datalist id="hmCls"><option>소드</option><option>듀얼 소드</option><option>보우</option><option>크로스보우</option><option>오브</option><option>스태프</option><option>슬레이어</option><option>버스터</option><option>캐논</option><option>체인소드</option><option>레이피어</option><option>핼버드</option><option>트윈 액스</option><option>소울브레이커</option><option>디스트로이어</option></datalist>
+        <div class="hm-step">④ 사냥해 보니 <b style="color:#ff8a5c">*</b></div>
+        <div class="hm-feel">
+          <label><input type="radio" name="feel" value="쾌적">쾌적</label>
+          <label><input type="radio" name="feel" value="할 만함">할 만함</label>
+          <label><input type="radio" name="feel" value="힘듦">힘듦</label>
+        </div>
+        <button type="submit" class="hm-go" id="hmSend">기록 올리기</button>
+        <div class="hm-err" id="hmRecErr" hidden></div>
+        <div class="hm-ok" id="hmRecOk" hidden></div>
+      </form>
     </div>
-  </form>
+  </div>
 <div class="hm-view" id="hmView">
   <div class="hm-world on-aden" id="hmWorld"></div>
   <div class="hm-dim"></div>
   <div class="hm-cont" id="hmCont">아덴 대륙</div>
+  <div class="hm-legend">기록<i style="background:#4fd18b"></i>쾌적<i style="background:#ffd24a"></i>할 만함<i style="background:#ff5d5d"></i>힘듦</div>
   <div class="hm-ctl">
     <button type="button" class="z" id="hmIn" aria-label="확대">+</button>
     <button type="button" class="z" id="hmOut" aria-label="축소">−</button>
@@ -98,21 +183,25 @@
   </div>
 </div>
 </div>
-<p class="hm-note">게임 안 지도 화면을 이어 붙여 만들었습니다. 대미지는 내 클래스 계열 대미지(마법 클래스는 마법 대미지)를 넣습니다. 추천은 지금까지 모은 실제 캐릭터 사례를 바탕으로 하며, 사례가 늘수록 정확해집니다.</p>
+<p class="hm-note">게임 안 지도 화면을 이어 붙여 만들었습니다. 대미지는 내 클래스 계열 대미지(마법 클래스는 마법 대미지)를 넣습니다. 추천은 방문자가 남긴 사냥 기록과 직접 모은 사례를 바탕으로 하며, 기록이 쌓일수록 정확해집니다. 수치가 크게 튀는 기록은 자동 점검 후 관리자가 확인한 뒤에 추천에 쓰입니다.</p>
+<div class="hm-admin"><button type="button" class="hm-admin-open" id="hmAdminOpen">관리자</button><div id="hmAdm"></div></div>
 <script>
 (function(){
   const MAPS = {
     aden:   { name: '아덴 대륙',   src: '{{ROOT}}images/huntmap/aden.webp',   w: 3240, h: 2203 },
     elmore: { name: '엘모어 대륙', src: '{{ROOT}}images/huntmap/elmore.webp', w: 1214, h: 1087 },  // 12/15 새 스샷 6장(28~33)
   };
-  // 실제 사례: 캐릭터 스펙 + 게임 지도에 표시된 적정 사냥터. 사례가 늘면 여기에 추가.
+  // 사냥터 목록(난이도순): data/huntspots.json → build.js가 넣음
+  const SPOTS = {{SPOTS}};
+  const RANK = Object.fromEntries(SPOTS.map(s => [s.name, s.rank]));
+  // 직접 모은 사례(씨앗 데이터). 방문자 기록(hunt_logs)과 똑같이 추천에 쓰인다.
   const CASES = [
     { cls: '소울브레이커', // 12/15 지도 스샷(26·27) + 스탯 스샷(35)
       st: { lvl: 85, dmg: 358, hit: 439, amp: 412, stun: 169, def: 435 },
       list: [ { map: 'aden', name: '신탁의 해안', x: 2847, y: 1582, w: 112, h: 33, best: true } ]},
     { cls: '오브', // 12/15 첫 지도 스샷 + 스탯 스샷(34)
       st: { lvl: 87, dmg: 531, hit: 582, amp: 536, stun: 236, def: 538 },
-      notes: ['케트라 서부 병기창은 <b>중앙</b>(몬스터가 몰려 나오는 곳)이 알맞고, <b>주술사가 나오는 주변</b>은 이보다 높은 스펙이 필요합니다.'],
+      notes: { '케트라 서부 병기창': '케트라 서부 병기창은 <b>중앙</b>(몬스터가 몰려 나오는 곳)이 알맞고, <b>주술사가 나오는 주변</b>은 이보다 높은 스펙이 필요합니다.' },
       list: [
         { map: 'elmore', name: '케트라 서부 병기창', x: 410, y: 492, w: 181, h: 44, best: true },
         { map: 'aden', name: '부패한 늪', x: 2918, y: 1351, w: 101, h: 50 },
@@ -121,21 +210,31 @@
         { map: 'elmore', name: '톱니 이빨 고원', x: 591, y: 767, w: 143, h: 44 },
       ]},
   ];
+  const SEED = CASES.flatMap(c => c.list.map(r => ({ seed: true, cls: c.cls, ...c.st, map: r.map, x: r.x + r.w / 2, y: r.y + r.h / 2,
+    spot: r.name, zone: '', feel: '쾌적', nick: '오락실', flag: '', ok: true, note: c.notes && c.notes[r.name] })));
   const LABEL = { dmg: '대미지', stun: '스턴 내성', lvl: '레벨', hit: '명중', amp: '스증폭', def: '방어력' };
   const PCT = { stun: 1, amp: 1 };
+  const DB = 'https://emcahtrzhbnyptosmvwd.supabase.co', DBKEY = 'sb_publishable_WceQ_7rzIUU_QQ63DLcm3Q_GR0Ssqdp';
+  const dbGet = q => fetch(`${DB}/rest/v1/${q}`, { headers: { apikey: DBKEY } }).then(r => r.ok ? r.json() : Promise.reject(new Error('기록을 불러오지 못했어요')));
+  const dbCall = (fn, args) => fetch(`${DB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: DBKEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
+    .then(async r => { const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e){}
+      const msg = (j && j.message) || '';
+      if (!r.ok) throw new Error(/function|schema cache|relation/i.test(msg) ? '기록 기능이 아직 설정되지 않았어요 (supabase/hunt.sql 실행 필요)' : msg || '잠시 후 다시 시도해 주세요');
+      return j; });
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const med = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 
-  const view = document.getElementById('hmView'), world = document.getElementById('hmWorld');
+  const view = document.getElementById('hmView'), world = document.getElementById('hmWorld'), panel = document.getElementById('hmPanel');
   const PAD = 40, MAXS = 2.5;
   for (const [k, m] of Object.entries(MAPS)){
     const img = new Image(); img.src = m.src; img.alt = m.name + ' 지도'; img.decoding = 'async'; img.dataset.map = k;
     Object.assign(img.style, { width: m.w + 'px', height: m.h + 'px' }); world.appendChild(img);
   }
-  let cur = 'aden', s = 1, tx = 0, ty = 0, minS = 0.05, anim = 0;
-  const apply = () => { world.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; };
-  // 보이는 영역 = 입력 판을 뺀 오른쪽(넓은 화면일 때)
+  let cur = 'aden', s = 1, tx = 0, ty = 0, minS = 0.05, anim = 0, tab = 'find';
+  const apply = () => { world.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; world.style.setProperty('--inv', 1 / s); };
   function area(){
-    const vw = view.clientWidth, vh = view.clientHeight, f = document.getElementById('hmForm');
-    const left = getComputedStyle(f).position === 'absolute' ? f.offsetWidth + 24 : 0;
+    const vw = view.clientWidth, vh = view.clientHeight;
+    const left = getComputedStyle(panel).position === 'absolute' ? panel.offsetWidth + 24 : 0;
     return { x: left, w: vw - left, h: vh };
   }
   function target(x, y, w, h){
@@ -144,7 +243,6 @@
   }
   function fit(x, y, w, h){ cancelAnimationFrame(anim); ({ s, tx, ty } = target(x, y, w, h)); apply(); }
   const fitMap = () => { const m = MAPS[cur]; minS = Math.min(view.clientWidth / m.w, view.clientHeight / m.h) * 0.6; fit(0, 0, m.w, m.h); };
-  // 카메라 이동: 살짝 빠졌다가 목표로 파고드는 곡선
   function flyTo(x, y, w, h, dur){
     cancelAnimationFrame(anim);
     const t1 = target(x, y, w, h), vw = view.clientWidth, vh = view.clientHeight;
@@ -182,9 +280,13 @@
       pinch = { d, c }; moved = 99;
     }
   });
-  const up = e => { pts.delete(e.pointerId); pinch = null; if (!pts.size) view.classList.remove('drag'); };
+  const up = e => {
+    const was = pts.has(e.pointerId), single = pts.size === 1;
+    pts.delete(e.pointerId); pinch = null; if (!pts.size) view.classList.remove('drag');
+    if (was && single && moved < 6 && e.type === 'pointerup' && tab === 'rec'){ const [lx, ly] = local(e); placePin((lx - tx) / s, (ly - ty) / s); }
+  };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
-  view.addEventListener('dblclick', e => { if (!onMap(e)) return; const [x, y] = local(e); zoomAt(2, x, y); });
+  view.addEventListener('dblclick', e => { if (!onMap(e) || tab === 'rec') return; const [x, y] = local(e); zoomAt(2, x, y); });
   const center = () => [view.clientWidth / 2, view.clientHeight / 2];
   document.getElementById('hmIn').onclick = () => zoomAt(1.5, ...center());
   document.getElementById('hmOut').onclick = () => zoomAt(1 / 1.5, ...center());
@@ -200,47 +302,89 @@
         world.style.width = MAPS[k].w + 'px'; world.style.height = MAPS[k].h + 'px';
         document.getElementById('hmCont').textContent = MAPS[k].name;
         document.getElementById('hmSwapName').textContent = MAPS[other(k)].name;
-        fitMap(); requestAnimationFrame(() => world.classList.remove('fade'));
+        fitMap(); fillSpots(); requestAnimationFrame(() => world.classList.remove('fade'));
         setTimeout(res, 300);
       }, 280);
     });
   }
   document.getElementById('hmSwap').onclick = () => setMap(other(cur));
 
-  // 추천 상자
+  // ---------- 기록 데이터 ----------
+  let LOGS = [];
+  // 추천에 쓰는 기록: 관리자 승인, 또는 자동 점검 통과(flag 없음)이면서 보류가 아닌 것
+  const usable = l => l.ok === true || (l.ok !== false && !l.flag);
+  let dotEls = [];
+  function drawDots(){
+    dotEls.forEach(el => el.remove()); dotEls = [];
+    for (const l of LOGS){
+      const el = document.createElement('div');
+      el.className = 'hm-log f' + ({ '쾌적': 1, '할 만함': 2, '힘듦': 3 }[l.feel] || 2) + (usable(l) ? '' : ' sus');
+      el.dataset.map = l.map; el.style.left = l.x + 'px'; el.style.top = l.y + 'px';
+      world.appendChild(el); dotEls.push(el);
+    }
+  }
+  function loadLogs(){
+    return dbGet('hunt_logs?select=*&order=created_at.desc&limit=3000').then(rows => {
+      LOGS = rows; drawDots();
+      const spots = new Set(rows.map(r => r.spot));
+      document.getElementById('hmCount').innerHTML = rows.length
+        ? `지금까지 <b>${rows.length}건</b> · 사냥터 <b>${spots.size}곳</b> 기록이 모였어요. 남겨 주실수록 추천이 정확해집니다.`
+        : '아직 기록이 없어요. 첫 기록을 남겨 주세요! 남겨 주신 기록은 추천에 바로 쓰입니다.';
+      if (adminPw && adm.innerHTML) renderAdmin();
+    }).catch(() => {});
+  }
+
+  // ---------- 추천: 사냥터별 '쾌적·할 만함' 기록의 중간 스펙과 비교 ----------
+  function buildSpots(){
+    const by = new Map();
+    for (const l of [...SEED, ...LOGS.filter(usable)]){
+      if (!by.has(l.spot)) by.set(l.spot, { name: l.spot, good: [], hard: [], pts: [], notes: [] });
+      const g = by.get(l.spot);
+      (l.feel === '힘듦' ? g.hard : g.good).push(l); g.pts.push(l);
+      if (l.note && !g.notes.includes(l.note)) g.notes.push(l.note);
+    }
+    const out = [];
+    for (const g of by.values()){
+      if (!g.good.length) continue;
+      const need = { dmg: med(g.good.map(l => +l.dmg)), stun: med(g.good.map(l => +l.stun)) };
+      for (const k of ['lvl', 'hit', 'amp', 'def']){ const v = g.good.map(l => l[k]).filter(x => x != null).map(Number); need[k] = v.length ? med(v) : null; }
+      const map = g.good[0].map, mp = g.pts.filter(p => p.map === map);
+      out.push({ ...g, map, need, n: g.pts.filter(p => !p.seed).length, x: med(mp.map(p => +p.x)), y: med(mp.map(p => +p.y)), rank: RANK[g.name] ?? null });
+    }
+    return out;
+  }
+  function match(u){
+    const all = buildSpots();
+    const ratio = sp => Math.min(u.dmg / sp.need.dmg, u.stun / sp.need.stun);
+    const hardness = sp => sp.rank ?? (sp.need.dmg / 10);
+    const ok = all.filter(sp => ratio(sp) >= 0.93 && !sp.hard.some(h => +h.dmg >= u.dmg && +h.stun >= u.stun));
+    let list, below = false;
+    if (ok.length) list = ok.sort((a, b) => hardness(b) - hardness(a)).slice(0, 5);
+    else { below = true; list = all.sort((a, b) => ratio(b) - ratio(a)).slice(0, 3); }
+    const best = list[0], diffs = [];
+    for (const k of ['lvl', 'hit', 'amp', 'def']) if (u[k] != null && best.need[k]){
+      const d = u[k] - best.need[k];
+      if (d < -(k === 'lvl' ? 1 : best.need[k] * 0.08)) diffs.push(LABEL[k] + ' ' + (k === 'lvl' ? Math.round(d) + '렙' : Math.round(d) + (PCT[k] ? '%p' : '')));
+    }
+    return { list, best, below, diffs, total: all.length };
+  }
+
   let recEls = [];
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const RW = 150, RH = 46;
   function drawRecs(list){
     recEls.forEach(el => el.remove()); recEls = [];
     list.forEach((r, i) => {
-      const el = document.createElement('div'); el.className = 'hm-rec' + (r.best ? ' best' : ''); el.dataset.map = r.map;
-      Object.assign(el.style, { left: (r.x - 14) + 'px', top: (r.y - 8) + 'px', width: (r.w + 28) + 'px', height: (r.h + 16) + 'px', animationDelay: (i * 0.12) + 's' });
-      el.title = r.name; el.innerHTML = '<span></span>'; el.firstChild.textContent = r.best ? '최적' : '적정';
+      const el = document.createElement('div'); el.className = 'hm-rec' + (i === 0 ? ' best' : ''); el.dataset.map = r.map;
+      Object.assign(el.style, { left: (r.x - RW / 2) + 'px', top: (r.y - RH / 2) + 'px', width: RW + 'px', height: RH + 'px', animationDelay: (i * 0.12) + 's' });
+      el.title = r.name; el.innerHTML = '<span></span>'; el.firstChild.textContent = i === 0 ? '최적' : '적정';
       el.onclick = () => { if (moved < 6) goTo(r); };
       world.appendChild(el); recEls.push(el);
     });
   }
-  const box = (r, z) => [r.x + r.w / 2 - z / 2, r.y + r.h / 2 - z * 0.3, z, z * 0.6];
-  async function goTo(r){
-    if (r.map !== cur) await setMap(r.map);
-    await flyTo(...box(r, 900), 1100);
-  }
+  const box = (r, z) => [r.x - z / 2, r.y - z * 0.3, z, z * 0.6];
+  async function goTo(r){ if (r.map !== cur) await setMap(r.map); await flyTo(...box(r, 900), 1100); }
 
-  // 스펙 비교: 필수(대미지·스턴) 기준으로 넘는 사례 중 가장 높은 것
-  function match(u){
-    const ratio = c => Math.min(u.dmg / c.st.dmg, u.stun / c.st.stun);
-    const sorted = [...CASES].sort((a, b) => a.st.dmg - b.st.dmg);
-    let pick = null, below = false;
-    for (const c of sorted) if (ratio(c) >= 0.93) pick = c;
-    if (!pick){ pick = sorted[0]; below = true; }
-    const r = ratio(pick), top = pick === sorted[sorted.length - 1] && r >= 1.15;
-    const diffs = [];
-    for (const k of ['lvl', 'hit', 'amp', 'def']) if (u[k] != null && pick.st[k]){
-      const d = u[k] - pick.st[k];
-      if (d < -(k === 'lvl' ? 1 : pick.st[k] * 0.08)) diffs.push(LABEL[k] + ' ' + (k === 'lvl' ? d + '렙' : Math.round(d) + (PCT[k] ? '%p' : '')));
-    }
-    return { c: pick, r, below, top, diffs };
-  }
   const form = document.getElementById('hmForm'), res = document.getElementById('hmRes'), go = document.getElementById('hmGo');
   const num = v => { v = String(v || '').replace(/[%,\s]/g, ''); return v === '' || isNaN(+v) ? null : +v; };
   try { const sv = JSON.parse(localStorage.getItem('hm-spec') || '{}'); for (const [k, v] of Object.entries(sv)) if (form[k]) form[k].value = v; } catch (e) {}
@@ -251,35 +395,184 @@
     if (!(u.dmg > 0)){ form.dmg.focus(); bad = true; } else if (!(u.stun > 0)){ form.stun.focus(); bad = true; }
     if (bad) return;
     try { localStorage.setItem('hm-spec', JSON.stringify(Object.fromEntries(Object.keys(LABEL).map(k => [k, form[k].value])))); } catch (e) {}
-    const m = match(u), best = m.c.list.find(r => r.best) || m.c.list[0];
+    const m = match(u), best = m.best;
     go.disabled = true; go.textContent = '사냥터 찾는 중…'; res.hidden = true; drawRecs([]);
     view.classList.add('scan');
-    if (getComputedStyle(form).position !== 'absolute') view.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (getComputedStyle(panel).position !== 'absolute') view.scrollIntoView({ behavior: 'smooth', block: 'end' });
     if (best.map !== cur) await setMap(best.map); else { await flyTo(0, 0, MAPS[cur].w, MAPS[cur].h, 600); }
     await sleep(150);
-    drawRecs(m.c.list);
+    drawRecs(m.list);
     await flyTo(...box(best, 1100), 1500);
     view.classList.remove('scan');
     go.disabled = false; go.textContent = '다시 찾기';
-    let head = m.below ? '아직 스펙이 모은 사례보다 낮습니다. 가장 쉬운 사례 기준으로 보여 드립니다.'
-      : m.top ? '모은 사례 중 가장 높은 스펙보다도 높습니다. 표시된 곳보다 어려운 사냥터도 노려볼 만합니다.'
-      : '가장 가까운 사례 기준 적정 사냥터입니다.';
+    const head = m.below ? '아직 스펙이 모인 기록보다 낮습니다. 가장 가까운 곳부터 보여 드립니다.'
+      : '비슷하거나 낮은 스펙으로 쾌적·할 만하다고 한 곳 중 가장 어려운 곳부터 보여 드립니다.';
     res.innerHTML = '<h3>적정 사냥터</h3><p class="m">' + head + '</p><ol></ol>' +
-      '<p class="m">비교 사례: <b>' + m.c.cls + ' ' + m.c.st.lvl + '렙</b> · 대미지 ' + m.c.st.dmg + ' · 스턴 내성 ' + m.c.st.stun + '%</p>' +
-      (m.diffs.length ? '<p class="m">사례보다 낮은 항목: ' + m.diffs.join(', ') + ' — 표시된 곳 중 쉬운 쪽부터 권합니다.</p>' : '') +
-      (m.c.notes ? m.c.notes.map(n => '<p class="m">' + n + '</p>').join('') : '');
+      '<p class="m">최적 사냥터 기록 중간값: 대미지 <b>' + Math.round(best.need.dmg) + '</b> · 스턴 내성 <b>' + Math.round(best.need.stun) + '%</b>' + (best.need.lvl ? ' · <b>' + Math.round(best.need.lvl) + '렙</b>' : '') + '</p>' +
+      (m.diffs.length ? '<p class="m">기록보다 낮은 항목: ' + m.diffs.join(', ') + ' — 표시된 곳 중 쉬운 쪽부터 권합니다.</p>' : '') +
+      best.notes.map(n => '<p class="m">' + n + '</p>').join('') +
+      '<p class="m">추천에 쓰인 사냥터 ' + m.total + '곳. 내 사냥터를 기록해 주시면 더 정확해집니다.</p>';
     const ol = res.querySelector('ol');
-    for (const r of m.c.list){
+    m.list.forEach((r, i) => {
       const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = '<span></span><span class="t' + (r.best ? ' best' : '') + '">' + (r.best ? '최적' : '적정') + ' · ' + MAPS[r.map].name.replace(' 대륙', '') + '</span>';
+      b.innerHTML = '<span></span><span class="t' + (i === 0 ? ' best' : '') + '">' + (i === 0 ? '최적' : '적정') + ' · ' + MAPS[r.map].name.replace(' 대륙', '') + (r.n ? ' · 기록 ' + r.n : '') + '</span>';
       b.firstChild.textContent = r.name; b.onclick = () => goTo(r); li.appendChild(b); ol.appendChild(li);
-    }
+    });
     res.hidden = false;
   });
-  document.getElementById('hmFold').onclick = () => { form.classList.toggle('min'); document.getElementById('hmFold').textContent = form.classList.contains('min') ? '펼치기' : '접기'; };
+
+  // ---------- 탭 ----------
+  const recForm = document.getElementById('hmRec');
+  function setTab(t){
+    tab = t;
+    panel.querySelectorAll('.hm-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+    form.hidden = t !== 'find'; recForm.hidden = t !== 'rec';
+    view.classList.toggle('rec', t === 'rec');
+    if (t === 'rec'){ drawRecs([]); fillSpots(); prefill(); }
+  }
+  panel.querySelectorAll('.hm-tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  document.getElementById('hmToRec').onclick = () => { setTab('rec'); panel.classList.remove('min'); panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  document.getElementById('hmFold').onclick = () => { panel.classList.toggle('min'); document.getElementById('hmFold').textContent = panel.classList.contains('min') ? '펼치기' : '접기'; };
+
+  // ---------- 기록하기 ----------
+  const spotSel = document.getElementById('hmSpot'), etc = document.getElementById('hmSpotEtc'), pickEl = document.getElementById('hmPick');
+  const recErr = document.getElementById('hmRecErr'), recOk = document.getElementById('hmRecOk'), send = document.getElementById('hmSend');
+  let pin = null, pinEl = null;
+  function fillSpots(){
+    const keep = spotSel.value;
+    const here = SPOTS.filter(x => x.map === cur), regions = [...new Set(here.map(x => x.region))];
+    spotSel.innerHTML = '<option value="">— ' + MAPS[cur].name + ' 사냥터 고르기 —</option>' +
+      regions.map(rg => '<optgroup label="' + esc(rg) + '">' + here.filter(x => x.region === rg).sort((a, b) => a.rank - b.rank)
+        .map(x => '<option>' + esc(x.name) + '</option>').join('') + '</optgroup>').join('') +
+      '<option value="__etc">목록에 없음 (직접 입력)</option>';
+    if ([...spotSel.options].some(o => o.value === keep)) spotSel.value = keep;
+    etc.hidden = spotSel.value !== '__etc';
+  }
+  spotSel.onchange = () => { etc.hidden = spotSel.value !== '__etc'; };
+  function prefill(){
+    try {
+      const sv = JSON.parse(localStorage.getItem('hm-rec') || 'null') || JSON.parse(localStorage.getItem('hm-spec') || '{}');
+      for (const [k, v] of Object.entries(sv)) if (recForm[k] && !recForm[k].value && k !== 'feel') recForm[k].value = v;
+    } catch (e) {}
+  }
+  function placePin(x, y){
+    const m = MAPS[cur]; if (x < 0 || y < 0 || x > m.w || y > m.h) return;
+    pin = { map: cur, x: Math.round(x), y: Math.round(y) };
+    if (!pinEl){ pinEl = document.createElement('div'); pinEl.className = 'hm-pin';
+      pinEl.innerHTML = '<svg viewBox="0 0 30 42"><path d="M15 41C15 41 2 24 2 15a13 13 0 0 1 26 0c0 9-13 26-13 26z" fill="#ff6a3d" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg>'; world.appendChild(pinEl); }
+    pinEl.dataset.map = cur; pinEl.style.left = pin.x + 'px'; pinEl.style.top = pin.y + 'px';
+    // 가까운 기존 기록(같은 대륙, 지도 픽셀 70 이내)의 사냥터 이름을 미리 골라 줌
+    let near = null, nd = 70;
+    for (const l of [...LOGS, ...SEED]) if (l.map === cur){ const d = Math.hypot(l.x - pin.x, l.y - pin.y); if (d < nd){ nd = d; near = l.spot; } }
+    if (near && [...spotSel.options].some(o => o.value === near)) spotSel.value = near;
+    etc.hidden = spotSel.value !== '__etc';
+    pickEl.classList.add('set');
+    pickEl.innerHTML = '📍 ' + MAPS[cur].name + '에 핀을 꽂았어요.' + (near ? ' 근처 기록: <b>' + esc(near) + '</b>' : '') + ' 다른 곳이면 다시 클릭하세요.';
+  }
+  recForm.addEventListener('submit', async e => {
+    e.preventDefault(); recErr.hidden = true; recOk.hidden = true;
+    const f = recForm, v = k => f[k].value.trim();
+    const spot = spotSel.value === '__etc' ? v('spotEtc') : spotSel.value;
+    const fail = msg => { recErr.textContent = msg; recErr.hidden = false; };
+    if (!pin) return fail('① 지도에서 사냥하는 곳을 먼저 클릭해 주세요.');
+    if (pin.map !== cur) return fail('핀을 꽂은 대륙과 지금 보는 대륙이 달라요. 지금 지도에서 다시 클릭해 주세요.');
+    if (!spot) return fail('② 사냥터 이름을 골라 주세요.');
+    if (!v('cls')) return fail('클래스를 넣어 주세요.');
+    const lvl = num(v('lvl')), dmg = num(v('dmg')), stun = num(v('stun'));
+    if (!(lvl > 0) || !(dmg > 0) || stun == null) return fail('레벨·대미지·스턴 내성은 꼭 넣어 주세요.');
+    const feel = (f.querySelector('input[name=feel]:checked') || {}).value;
+    if (!feel) return fail('④ 사냥 체감을 골라 주세요.');
+    send.disabled = true; send.textContent = '올리는 중…';
+    try {
+      await dbCall('add_hunt_log', { p_cls: v('cls'), p_lvl: lvl, p_dmg: dmg, p_stun: stun, p_hit: num(v('hit')), p_amp: num(v('amp')), p_def: num(v('def')),
+        p_map: pin.map, p_x: pin.x, p_y: pin.y, p_spot: spot, p_zone: v('zone'), p_feel: feel, p_nick: v('nick') });
+      try { localStorage.setItem('hm-rec', JSON.stringify(Object.fromEntries(['cls', 'lvl', 'dmg', 'stun', 'hit', 'amp', 'def', 'nick'].map(k => [k, v(k)])))); } catch (e) {}
+      recOk.innerHTML = '고맙습니다! <b>' + esc(spot) + '</b> 기록이 올라갔고 추천에 바로 반영됩니다.'; recOk.hidden = false;
+      f.querySelectorAll('input[name=feel]').forEach(x => x.checked = false); f.zone.value = '';
+      await loadLogs();
+    } catch (err){ fail(err.message); }
+    send.disabled = false; send.textContent = '기록 올리기';
+  });
+
+  // ---------- 관리자 (게시판과 같은 관리자 비밀번호) ----------
+  const AKEY = 'l2mwiki-admin';
+  let adminPw = (() => { try { return sessionStorage.getItem(AKEY) || ''; } catch (e){ return ''; } })();
+  const adm = document.getElementById('hmAdm'), picked = new Set();
+  let onlySus = false;
+  // 화면에서 한 번 더 점검: DB 자동 점검 + 모인 데이터 전체 기준
+  function checks(l){
+    const out = l.flag ? l.flag.split(' · ') : [];
+    const same = LOGS.filter(o => o.spot === l.spot && o.id !== l.id && usable(o) && o.feel !== '힘듦');
+    if (same.length >= 3){
+      const md = med(same.map(o => +o.dmg)), ms = med(same.map(o => +o.stun));
+      if ((+l.dmg > md * 1.8 || +l.dmg < md * 0.5) && !out.some(x => x.includes('대미지 중간값'))) out.push(`대미지가 이 사냥터 중간값(${Math.round(md)})과 차이 큼`);
+      if ((+l.stun > ms * 1.8 || +l.stun < ms * 0.5) && !out.some(x => x.includes('스턴 내성 중간값'))) out.push(`스턴 내성이 이 사냥터 중간값(${Math.round(ms)})과 차이 큼`);
+      if (l.feel === '힘듦' && +l.dmg > md * 1.3) out.push('중간값보다 훨씬 센데 힘듦');
+    }
+    const burst = LOGS.filter(o => o.nick === l.nick && l.nick !== '익명' && Math.abs(new Date(o.created_at) - new Date(l.created_at)) < 10 * 60e3).length;
+    if (burst >= 5) out.push(`같은 닉네임이 10분 안에 ${burst}건`);
+    const r = RANK[l.spot];
+    if (r != null && l.feel !== '힘듦'){
+      const easier = LOGS.filter(o => usable(o) && o.feel === '힘듦' && RANK[o.spot] != null && RANK[o.spot] < r && +o.dmg >= +l.dmg * 1.2 && +o.stun >= +l.stun * 1.2);
+      if (easier.length >= 2) out.push('더 센 사람들이 더 쉬운 사냥터에서 힘들다고 함');
+    }
+    if (r == null) out.push('목록에 없는 사냥터 이름(직접 입력)');
+    const near = SPOTS.length && LOGS.filter(o => o.spot === l.spot && o.map === l.map && o.id !== l.id);
+    if (near && near.length >= 3){
+      const mx = med(near.map(o => +o.x)), my = med(near.map(o => +o.y));
+      if (Math.hypot(l.x - mx, l.y - my) > 250) out.push('핀 위치가 같은 사냥터의 다른 기록과 멀리 떨어짐');
+    }
+    return [...new Set(out)];
+  }
+  const kst = iso => new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(5, 16).replace('T', ' ');
+  function renderAdmin(){
+    const all = LOGS.map(l => ({ l, c: checks(l) })), rows = all.filter(r => !onlySus || r.c.length);
+    const susN = all.filter(r => r.c.length).length;
+    adm.innerHTML = `<div class="hm-adm"><div class="bar"><b>사냥 기록 ${LOGS.length}건</b> · 점검 걸림 ${susN}건 · 선택 <b id="hmPk">${picked.size}</b>건
+      <label><input type="checkbox" id="hmSus" ${onlySus ? 'checked' : ''}> 점검 걸린 것만</label>
+      <button type="button" data-act="ok">승인 (추천에 씀)</button><button type="button" data-act="hold">보류 (추천에서 뺌)</button>
+      <button type="button" data-act="reset">미확인으로</button><button type="button" class="del" data-act="del">지우기</button>
+      <button type="button" data-act="out">관리자 나가기</button></div>
+      <table><thead><tr><th><input type="checkbox" id="hmAll"></th><th>시간(KST)</th><th>닉</th><th>클래스·렙</th><th>대미지</th><th>스턴</th><th>명중</th><th>스증</th><th>방어</th><th>사냥터</th><th>체감</th><th>상태</th><th>점검</th></tr></thead><tbody>
+      ${rows.map(({ l, c }) => `<tr data-id="${l.id}" class="${c.length ? 'sus' : ''}"><td><input type="checkbox" data-pk="${l.id}" ${picked.has(l.id) ? 'checked' : ''}></td>
+        <td>${kst(l.created_at)}</td><td>${esc(l.nick)}</td><td>${esc(l.cls)} ${l.lvl}</td><td>${l.dmg}</td><td>${l.stun}</td><td>${l.hit ?? ''}</td><td>${l.amp ?? ''}</td><td>${l.def ?? ''}</td>
+        <td>${esc(l.spot)}${l.zone ? ' (' + esc(l.zone) + ')' : ''}</td><td>${esc(l.feel)}</td>
+        <td class="st ${l.ok === true ? 'y' : l.ok === false ? 'n' : ''}">${l.ok === true ? '승인' : l.ok === false ? '보류' : usable(l) ? '반영 중' : '확인 대기'}</td>
+        <td class="fl">${esc(c.join(' · '))}</td></tr>`).join('') || '<tr><td colspan="13">기록이 없어요.</td></tr>'}
+      </tbody></table></div>`;
+    adm.querySelector('#hmSus').onchange = e => { onlySus = e.target.checked; renderAdmin(); };
+    adm.querySelector('#hmAll').onchange = e => { rows.forEach(({ l }) => e.target.checked ? picked.add(l.id) : picked.delete(l.id)); renderAdmin(); };
+    adm.querySelectorAll('[data-pk]').forEach(cb => { cb.onclick = ev => ev.stopPropagation(); cb.onchange = () => { cb.checked ? picked.add(+cb.dataset.pk) : picked.delete(+cb.dataset.pk); adm.querySelector('#hmPk').textContent = picked.size; }; });
+    adm.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => {
+      const l = LOGS.find(o => o.id === +tr.dataset.id); if (!l) return;
+      view.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      (l.map !== cur ? setMap(l.map) : Promise.resolve()).then(() => flyTo(l.x - 300, l.y - 180, 600, 360, 900));
+    });
+    adm.querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act));
+  }
+  async function act(a){
+    if (a === 'out'){ adminPw = ''; try { sessionStorage.removeItem(AKEY); } catch (e){} adm.innerHTML = ''; return; }
+    const ids = [...picked]; if (!ids.length) return alert('먼저 기록을 골라 주세요.');
+    if (a === 'del' && !confirm(ids.length + '건을 지울까요? 되돌릴 수 없어요.')) return;
+    try {
+      const r = a === 'del' ? await dbCall('admin_hunt_delete', { p_ids: ids, p_pw: adminPw })
+        : await dbCall('admin_hunt_ok', { p_ids: ids, p_pw: adminPw, p_ok: a === 'ok' ? true : a === 'hold' ? false : null });
+      if (r === -1) throw new Error('관리자 비밀번호가 맞지 않아요');
+      picked.clear(); await loadLogs(); renderAdmin();
+    } catch (e){ alert(e.message); }
+  }
+  document.getElementById('hmAdminOpen').onclick = async () => {
+    if (!adminPw){
+      const pw = prompt('관리자 비밀번호'); if (!pw) return;
+      try { const ok = await dbCall('admin_check', { p_pw: pw }); if (!ok) return alert('관리자 비밀번호가 맞지 않아요'); }
+      catch (e){ return alert(e.message); }
+      adminPw = pw; try { sessionStorage.setItem(AKEY, pw); } catch (e){}
+    }
+    renderAdmin();
+  };
 
   world.style.width = MAPS.aden.w + 'px'; world.style.height = MAPS.aden.h + 'px';
-  fitMap();
+  fitMap(); fillSpots(); loadLogs();
   let rw = view.clientWidth; addEventListener('resize', () => { if (Math.abs(view.clientWidth - rw) > 40){ rw = view.clientWidth; fitMap(); } });
 })();
 </script>

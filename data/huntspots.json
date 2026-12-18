@@ -1,0 +1,623 @@
+{
+"_note": "사냥터 지도 기록 폼의 사냥터 목록. claud/사냥터_난이도순서.csv에서 뽑음(rank=전체 난이도순, 클수록 어려움).",
+"spots": [
+{
+"rank": 1,
+"map": "aden",
+"region": "글루디오",
+"name": "글루딘 해안"
+},
+{
+"rank": 2,
+"map": "aden",
+"region": "글루디오",
+"name": "사자머리 언덕"
+},
+{
+"rank": 3,
+"map": "aden",
+"region": "글루디오",
+"name": "랑크 리자드맨 서식지"
+},
+{
+"rank": 4,
+"map": "aden",
+"region": "글루디오",
+"name": "버려진 야영지"
+},
+{
+"rank": 5,
+"map": "aden",
+"region": "글루디오",
+"name": "투렉 오크 야영지"
+},
+{
+"rank": 6,
+"map": "aden",
+"region": "글루디오",
+"name": "체르투바의 막사"
+},
+{
+"rank": 7,
+"map": "aden",
+"region": "글루디오",
+"name": "비탄의 폐허"
+},
+{
+"rank": 8,
+"map": "aden",
+"region": "글루디오",
+"name": "절망의 폐허"
+},
+{
+"rank": 9,
+"map": "aden",
+"region": "글루디오",
+"name": "황무지 북부"
+},
+{
+"rank": 10,
+"map": "aden",
+"region": "글루디오",
+"name": "베레스의 봉인터"
+},
+{
+"rank": 11,
+"map": "aden",
+"region": "글루디오",
+"name": "황무지 남부"
+},
+{
+"rank": 12,
+"map": "aden",
+"region": "글루디오",
+"name": "피의 늪지대"
+},
+{
+"rank": 13,
+"map": "aden",
+"region": "디온",
+"name": "디온 목초지"
+},
+{
+"rank": 14,
+"map": "aden",
+"region": "디온",
+"name": "비하이브"
+},
+{
+"rank": 15,
+"map": "aden",
+"region": "디온",
+"name": "반란군 아지트"
+},
+{
+"rank": 16,
+"map": "aden",
+"region": "디온",
+"name": "디온 구릉지"
+},
+{
+"rank": 17,
+"map": "aden",
+"region": "디온",
+"name": "플로란 개간지"
+},
+{
+"rank": 18,
+"map": "aden",
+"region": "디온",
+"name": "델루 리자드맨 서식지"
+},
+{
+"rank": 19,
+"map": "aden",
+"region": "디온",
+"name": "크루마 습지"
+},
+{
+"rank": 20,
+"map": "aden",
+"region": "디온",
+"name": "거인의 흔적"
+},
+{
+"rank": 21,
+"map": "aden",
+"region": "디온",
+"name": "처형터"
+},
+{
+"rank": 22,
+"map": "aden",
+"region": "디온",
+"name": "시체 처리소"
+},
+{
+"rank": 23,
+"map": "aden",
+"region": "디온",
+"name": "하수구"
+},
+{
+"rank": 24,
+"map": "aden",
+"region": "디온",
+"name": "화장터"
+},
+{
+"rank": 25,
+"map": "aden",
+"region": "디온",
+"name": "타노르 협곡"
+},
+{
+"rank": 26,
+"map": "aden",
+"region": "기란",
+"name": "기란 무역로"
+},
+{
+"rank": 27,
+"map": "aden",
+"region": "기란",
+"name": "약탈자의 야영지"
+},
+{
+"rank": 28,
+"map": "aden",
+"region": "기란",
+"name": "브래카 소굴"
+},
+{
+"rank": 29,
+"map": "aden",
+"region": "기란",
+"name": "고르곤의 화원"
+},
+{
+"rank": 30,
+"map": "aden",
+"region": "기란",
+"name": "돌아오지 않는 숲"
+},
+{
+"rank": 31,
+"map": "aden",
+"region": "기란",
+"name": "메두사의 정원"
+},
+{
+"rank": 32,
+"map": "aden",
+"region": "기란",
+"name": "죽음의 회랑"
+},
+{
+"rank": 33,
+"map": "aden",
+"region": "기란",
+"name": "용의 계곡 입구"
+},
+{
+"rank": 34,
+"map": "aden",
+"region": "기란",
+"name": "용의 무덤"
+},
+{
+"rank": 35,
+"map": "aden",
+"region": "기란",
+"name": "용의 계곡 북부"
+},
+{
+"rank": 36,
+"map": "aden",
+"region": "기란",
+"name": "용의 계곡 동부"
+},
+{
+"rank": 37,
+"map": "aden",
+"region": "오렌",
+"name": "도마뱀 초원"
+},
+{
+"rank": 38,
+"map": "aden",
+"region": "오렌",
+"name": "레토 리자드맨 부락"
+},
+{
+"rank": 39,
+"map": "aden",
+"region": "오렌",
+"name": "티막 오크 경계지"
+},
+{
+"rank": 40,
+"map": "aden",
+"region": "오렌",
+"name": "티막 오크 전초기지"
+},
+{
+"rank": 41,
+"map": "aden",
+"region": "오렌",
+"name": "파아그리오의 제단"
+},
+{
+"rank": 42,
+"map": "aden",
+"region": "오렌",
+"name": "사냥꾼의 계곡"
+},
+{
+"rank": 43,
+"map": "aden",
+"region": "오렌",
+"name": "검은 숲"
+},
+{
+"rank": 44,
+"map": "aden",
+"region": "오렌",
+"name": "산적 산채"
+},
+{
+"rank": 45,
+"map": "aden",
+"region": "오렌",
+"name": "페어리의 계곡 서쪽"
+},
+{
+"rank": 46,
+"map": "aden",
+"region": "오렌",
+"name": "페어리의 계곡 동쪽"
+},
+{
+"rank": 47,
+"map": "aden",
+"region": "오렌",
+"name": "판 루엠의 초소"
+},
+{
+"rank": 48,
+"map": "aden",
+"region": "오렌",
+"name": "판 루엠의 거주지"
+},
+{
+"rank": 49,
+"map": "aden",
+"region": "오렌",
+"name": "바람의 언덕"
+},
+{
+"rank": 50,
+"map": "aden",
+"region": "오렌",
+"name": "요정의 화원"
+},
+{
+"rank": 51,
+"map": "aden",
+"region": "오렌",
+"name": "티미니엘의 보금자리"
+},
+{
+"rank": 52,
+"map": "aden",
+"region": "오렌",
+"name": "상아탑 분화구"
+},
+{
+"rank": 53,
+"map": "aden",
+"region": "오렌",
+"name": "포자의 바다 서부"
+},
+{
+"rank": 54,
+"map": "aden",
+"region": "오렌",
+"name": "포자의 습지"
+},
+{
+"rank": 55,
+"map": "aden",
+"region": "오렌",
+"name": "포자의 바다 동부"
+},
+{
+"rank": 56,
+"map": "aden",
+"region": "오렌",
+"name": "포자 확산지"
+},
+{
+"rank": 57,
+"map": "aden",
+"region": "아덴",
+"name": "앙헬 폭포"
+},
+{
+"rank": 58,
+"map": "aden",
+"region": "아덴",
+"name": "나르셀 호수"
+},
+{
+"rank": 59,
+"map": "aden",
+"region": "아덴",
+"name": "영광의 평원"
+},
+{
+"rank": 60,
+"map": "aden",
+"region": "아덴",
+"name": "거울의 숲"
+},
+{
+"rank": 61,
+"map": "aden",
+"region": "아덴",
+"name": "격전의 평원"
+},
+{
+"rank": 62,
+"map": "aden",
+"region": "아덴",
+"name": "망각의 평원"
+},
+{
+"rank": 63,
+"map": "aden",
+"region": "아덴",
+"name": "고요한 분지"
+},
+{
+"rank": 64,
+"map": "aden",
+"region": "아덴",
+"name": "최후의 땅"
+},
+{
+"rank": 65,
+"map": "aden",
+"region": "아덴",
+"name": "국립묘지"
+},
+{
+"rank": 66,
+"map": "aden",
+"region": "아덴",
+"name": "실렌의 봉인"
+},
+{
+"rank": 67,
+"map": "aden",
+"region": "아덴",
+"name": "학살의 대지"
+},
+{
+"rank": 68,
+"map": "aden",
+"region": "아덴",
+"name": "과거의 전장"
+},
+{
+"rank": 69,
+"map": "aden",
+"region": "아덴",
+"name": "아덴 국경지대"
+},
+{
+"rank": 70,
+"map": "aden",
+"region": "아덴",
+"name": "화염의 늪"
+},
+{
+"rank": 71,
+"map": "aden",
+"region": "아덴",
+"name": "영원의 불꽃"
+},
+{
+"rank": 72,
+"map": "aden",
+"region": "아덴",
+"name": "화룡의 흔적"
+},
+{
+"rank": 73,
+"map": "aden",
+"region": "아덴",
+"name": "종말의 고원"
+},
+{
+"rank": 74,
+"map": "aden",
+"region": "인나드릴",
+"name": "고요함의 갈대밭"
+},
+{
+"rank": 75,
+"map": "aden",
+"region": "인나드릴",
+"name": "속삭임의 갈대밭"
+},
+{
+"rank": 76,
+"map": "aden",
+"region": "인나드릴",
+"name": "여신의 해변"
+},
+{
+"rank": 77,
+"map": "aden",
+"region": "인나드릴",
+"name": "밀렵꾼의 소굴"
+},
+{
+"rank": 78,
+"map": "aden",
+"region": "인나드릴",
+"name": "광기의 섬"
+},
+{
+"rank": 79,
+"map": "aden",
+"region": "인나드릴",
+"name": "부패한 늪"
+},
+{
+"rank": 80,
+"map": "aden",
+"region": "인나드릴",
+"name": "신탁의 해안"
+},
+{
+"rank": 81,
+"map": "aden",
+"region": "인나드릴",
+"name": "침식의 숲"
+},
+{
+"rank": 82,
+"map": "aden",
+"region": "인나드릴",
+"name": "물빛 비늘의 언덕"
+},
+{
+"rank": 83,
+"map": "aden",
+"region": "인나드릴",
+"name": "수룡의 섬"
+},
+{
+"rank": 84,
+"map": "aden",
+"region": "인나드릴",
+"name": "파푸리온의 신전"
+},
+{
+"rank": 85,
+"map": "elmore",
+"region": "고다드",
+"name": "야수의 정원"
+},
+{
+"rank": 86,
+"map": "elmore",
+"region": "고다드",
+"name": "톱니 이빨 고원"
+},
+{
+"rank": 87,
+"map": "elmore",
+"region": "고다드",
+"name": "아르고스의 벽"
+},
+{
+"rank": 88,
+"map": "elmore",
+"region": "고다드",
+"name": "여신의 보석함"
+},
+{
+"rank": 89,
+"map": "elmore",
+"region": "고다드",
+"name": "제후의 참배지"
+},
+{
+"rank": 90,
+"map": "elmore",
+"region": "고다드",
+"name": "케트라 동부 병기창"
+},
+{
+"rank": 91,
+"map": "elmore",
+"region": "고다드",
+"name": "케트라 서부 병기창"
+},
+{
+"rank": 92,
+"map": "elmore",
+"region": "고다드",
+"name": "케트라 오크 보급소"
+},
+{
+"rank": 93,
+"map": "elmore",
+"region": "고다드",
+"name": "케트라 오크 훈련소"
+},
+{
+"rank": 94,
+"map": "elmore",
+"region": "고다드",
+"name": "케트라 군단 사령부"
+},
+{
+"rank": 95,
+"map": "elmore",
+"region": "고다드",
+"name": "피의 격전지 동부"
+},
+{
+"rank": 96,
+"map": "elmore",
+"region": "고다드",
+"name": "피의 격전지 서부"
+},
+{
+"rank": 97,
+"map": "elmore",
+"region": "고다드",
+"name": "바르카 협동농장"
+},
+{
+"rank": 98,
+"map": "elmore",
+"region": "고다드",
+"name": "바르카 실레노스 부락"
+},
+{
+"rank": 99,
+"map": "elmore",
+"region": "고다드",
+"name": "바르카 폐기물 관리소"
+},
+{
+"rank": 100,
+"map": "elmore",
+"region": "고다드",
+"name": "바르카 실험기지"
+},
+{
+"rank": 101,
+"map": "elmore",
+"region": "고다드",
+"name": "바르카 현자의 연구소"
+},
+{
+"rank": 102,
+"map": "elmore",
+"region": "고다드",
+"name": "온천지대"
+},
+{
+"rank": 103,
+"map": "elmore",
+"region": "고다드",
+"name": "만년설 군도"
+}
+]
+}

@@ -712,7 +712,8 @@ function gamesPage(){
 
 // 사냥터 지도 판: src/huntmap.src.html (style + markup + script), maps in public/images/huntmap/.
 function huntmapPage(){
-  const src = read('src/huntmap.src.html');
+  const spots = JSON.parse(read('data/huntspots.json')).spots;
+  const src = read('src/huntmap.src.html').replace('{{SPOTS}}', JSON.stringify(spots));
   const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
   const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
   const script = src.slice(src.indexOf('<script>'));
