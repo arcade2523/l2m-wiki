@@ -63,11 +63,19 @@ function price(v) {
 
 async function probe(keyword) {
   const rows = await searchAll(keyword);
+  // 이름·강화별로 묶어 매물 있는 서버 수만 요약
+  const g = new Map();
   for (const r of rows) {
-    console.log(
-      `${r.item_id}\t+${r.enchant_level}\t${r.grade}\t${r.item_name}\t현최저 ${r.now_min_unit_price}\t28일평균 ${r.avg_unit_price}`
-    );
+    const k = `${r.item_id}\t${r.grade}\t${r.item_name}\t+${r.enchant_level}`;
+    if (!g.has(k)) g.set(k, { n: 0, listed: 0, low: null });
+    const x = g.get(k);
+    x.n++;
+    if (r.now_min_unit_price > 0) {
+      x.listed++;
+      x.low = x.low == null ? r.now_min_unit_price : Math.min(x.low, r.now_min_unit_price);
+    }
   }
+  for (const [k, x] of g) console.log(`${k}\t서버 ${x.n}\t매물 ${x.listed}\t최저 ${x.low ?? "-"}`);
   console.log(`총 ${rows.length}건`);
 }
 
