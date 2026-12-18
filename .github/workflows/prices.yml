@@ -1,11 +1,16 @@
-# 매주 월요일 00:30(KST) 거래소 시세를 기록해 data/prices/history.json 에 커밋한다.
+# 매일 00:30(KST) 거래소 시세를 기록해 (12/18 사용자 요청: 공개 전까지 매일, 원래는 매주 월요일 "30 15 * * 0") data/prices/history.json 에 커밋한다.
 # 키는 저장소 Settings > Secrets and variables > Actions 의 L2M_API_KEY.
 # 이 커밋으로는 배포가 바로 돌지 않지만(GITHUB_TOKEN 푸시), 매시 배포 스케줄이 반영한다.
-name: Weekly market prices
+name: Market prices
 on:
   schedule:
-    - cron: "30 15 * * 0"
+    - cron: "30 15 * * *"
   workflow_dispatch:
+    inputs:
+      probe:
+        description: "기록 없이 검색만 (쉼표로 여러 개)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -22,16 +27,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Probe only
+        if: ${{ inputs.probe != '' }}
+        env:
+          L2M_API_KEY: ${{ secrets.L2M_API_KEY }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          IFS=',' read -ra Q <<< "$PROBE"
+          for q in "${Q[@]}"; do q="$(echo "$q" | xargs)"; echo "=== $q"; node tools/fetch-prices.js --probe "$q"; done
       - name: Fetch prices
+        if: ${{ inputs.probe == '' }}
         env:
           L2M_API_KEY: ${{ secrets.L2M_API_KEY }}
         run: node tools/fetch-prices.js
       - name: Commit
+        if: ${{ inputs.probe == '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/prices/history.json
           git diff --cached --quiet && exit 0
-          git commit -m "거래소 주간 시세 $(TZ=Asia/Seoul date +%F)"
+          git commit -m "거래소 시세 $(TZ=Asia/Seoul date +%F)"
           git pull --rebase
           git push
