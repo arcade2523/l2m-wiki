@@ -28,19 +28,19 @@ async function call(p, params = {}) {
     Object.entries(params).filter(([, v]) => v !== undefined && v !== null)
   ).toString();
   const url = `${API}${p}${qs ? "?" + qs : ""}`;
-  for (let attempt = 1; attempt <= 5; attempt++) {
+  for (let attempt = 1; attempt <= 8; attempt++) {
     let res;
     try {
-      res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` } });
+      res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(20000) });
     } catch (e) {
-      // 네트워크 끊김(fetch failed)은 잠시 쉬고 다시
-      if (attempt === 5) throw e;
-      await sleep(2000 * attempt);
+      // 네트워크 끊김(fetch failed)·시간 초과는 점점 길게 쉬고 다시
+      if (attempt === 8) throw new Error(`${e.message} ${p} ${qs}`);
+      await sleep(3000 * attempt);
       continue;
     }
     if (res.ok) return res.json();
     const body = await res.text();
-    if (res.status === 401 || attempt === 5) {
+    if (res.status === 401 || attempt === 8) {
       throw new Error(`${res.status} ${p} ${body.slice(0, 200)}`);
     }
     await sleep(1000 * attempt);
@@ -56,7 +56,7 @@ async function searchAll(keyword) {
     calls++;
     rows.push(...(r.contents || []));
     if (!r.pagination || page >= r.pagination.last_page) break;
-    await sleep(150);
+    await sleep(300);
   }
   return rows;
 }
@@ -127,7 +127,15 @@ async function main() {
   for (const w of watch) {
     const want = (lv) =>
       w.enchant?.length ? w.enchant.includes(lv) : w.minEnchant != null ? lv >= w.minEnchant : true;
-    const rows = (await searchAll(w.keyword)).filter((r) => r.item_name === w.keyword && want(r.enchant_level));
+    let found;
+    try {
+      found = await searchAll(w.keyword);
+    } catch (e) {
+      console.warn("검색 실패(건너뜀):", w.keyword, e.message);
+      missing.push(w.keyword);
+      continue;
+    }
+    const rows = found.filter((r) => r.item_name === w.keyword && want(r.enchant_level));
     if (!rows.length) missing.push(w.keyword);
     const groups = new Map();
     for (const r of rows) {
