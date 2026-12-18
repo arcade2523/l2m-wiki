@@ -721,6 +721,17 @@ function huntmapPage(){
     head: css + '\n', body: markup, scripts: script + '\n' });
 }
 
+// 사냥터 기록하기: 단계별 입력 전용 화면 (src/huntrec.src.html → huntmap/record.html). 검색 노출 안 함.
+function huntrecPage(){
+  const spots = JSON.parse(read('data/huntspots.json')).spots;
+  const src = read('src/huntrec.src.html').replace('{{SPOTS}}', JSON.stringify(spots));
+  const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
+  const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
+  const script = src.slice(src.indexOf('<script>'));
+  page({ file: 'huntmap/record.html', nav: 'huntmap', title: '내 사냥터 기록하기', lowValue: true, desc: '지금 사냥하는 곳과 스펙을 남기면 사냥터 추천에 바로 반영됩니다.',
+    head: css + '\n', body: markup, scripts: script + '\n' });
+}
+
 // Privacy policy (needed for Google AdSense review: ads cookies, board data, visitor counter).
 function privacyPage(){
   page({ file: 'privacy.html', nav: '', title: '개인정보처리방침', desc: '오락실의 리니지2M 백과사전이 다루는 정보와 광고 쿠키 안내.', body: `
@@ -828,6 +839,6 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(DIST, 'assets', 'site.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(DIST, 'assets', 'site.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'notes.js'), path.join(DIST, 'assets', 'notes.js'));
-home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); collectionPage(); gamesPage(); huntmapPage(); notesPage(); privacyPage();
+home(); startPage(); guidesSection(); blogSection(); searchPage(); videosPage(); boardPage('trade'); boardPage('clan'); boardPage('suggest'); qnaPage(); alchemyPage(); simPage(); oddsPage(); collectionPage(); gamesPage(); huntmapPage(); huntrecPage(); notesPage(); privacyPage();
 crawlerFiles();
 console.log(`built ${guides.length} guides, ${posts.length} blog posts, ${videos.length} videos → dist/`);

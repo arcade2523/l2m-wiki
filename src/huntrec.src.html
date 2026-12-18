@@ -1,0 +1,165 @@
+<!-- 사냥터 기록하기 (단계별 입력 전용 화면). Built by tools/build.js huntrecPage() into huntmap/record.html.
+     ① 지역 버튼 → ② 세부 사냥터 버튼 → ③ 클래스·레벨·대미지·스턴 내성 (+체감) → 올리기.
+     저장: Supabase hunt_logs (supabase/hunt.sql). 지도 위치는 받지 않으므로 x=0,y=0 → 지도 페이지가 사냥터 대표 위치로 표시. -->
+<style>
+.hr{max-width:640px;margin:0 auto}
+.hr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.hr-top a{font-size:14px;color:var(--muted);text-decoration:none}
+.hr h1{font-size:24px;margin:4px 0 6px}
+.hr .lead{color:var(--muted);font-size:14.5px;margin:0 0 16px;line-height:1.6}
+.hr-steps{display:flex;gap:6px;margin-bottom:18px}
+.hr-steps span{flex:1;text-align:center;font-size:13px;font-weight:800;padding:8px 4px;border-radius:999px;background:var(--line);color:var(--muted)}
+.hr-steps span.on{background:#ff6a3d;color:#fff}
+.hr-steps span.done{background:#ffd9c9;color:#b33d14}
+.hr-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card,transparent)}
+.hr-card h2{font-size:18px;margin:0 0 4px}
+.hr-card p.s{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.hr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.hr-grid button{font:inherit;font-size:16px;font-weight:800;padding:16px 10px;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit;cursor:pointer;line-height:1.3}
+.hr-grid button small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:3px}
+.hr-grid button:hover,.hr-grid button.on{border-color:#ff6a3d;background:rgba(255,106,61,.08)}
+.hr-grid.spots button{font-size:15px;padding:13px 8px}
+.hr-grid.cls{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.hr-grid.cls button{font-size:14px;padding:10px 4px}
+.hr-back{margin-top:14px;font:inherit;font-size:14px;color:var(--muted);background:none;border:0;cursor:pointer;padding:0}
+.hr-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;margin-bottom:14px;padding:10px 12px;border-radius:10px;background:rgba(255,181,71,.14)}
+.hr-pick b{font-size:16px}
+.hr-pick button{margin-left:auto;font:inherit;font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+.hr-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hr-f label{display:block;font-size:14px;font-weight:800}
+.hr-f label b{color:#ff6a3d}
+.hr-f input{width:100%;box-sizing:border-box;margin-top:5px;font:inherit;font-size:20px;font-weight:800;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:inherit}
+.hr-f input:focus{outline:none;border-color:#ff6a3d}
+.hr-f input.err{border-color:#ff6a3d}
+.hr-lbl{font-size:14px;font-weight:800;margin:16px 0 8px}
+.hr-lbl b{color:#ff6a3d}
+.hr-feel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hr-feel button{font:inherit;font-size:16px;font-weight:800;padding:14px 4px;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.hr-feel button.on[data-v="쾌적"]{border-color:#2fb36b;background:rgba(47,179,107,.12)}
+.hr-feel button.on[data-v="할 만함"]{border-color:#e0a800;background:rgba(224,168,0,.12)}
+.hr-feel button.on[data-v="힘듦"]{border-color:#e03131;background:rgba(224,49,49,.1)}
+.hr details{margin-top:14px}
+.hr summary{font-size:14px;color:var(--muted);cursor:pointer}
+.hr details .hr-f{margin-top:10px}
+.hr details .hr-f input{font-size:16px;padding:9px 10px}
+.hr-go{width:100%;margin-top:18px;font:inherit;font-size:18px;font-weight:800;padding:15px;border-radius:12px;border:0;background:#ff6a3d;color:#fff;cursor:pointer}
+.hr-go:disabled{opacity:.6;cursor:wait}
+.hr-err{margin-top:10px;font-size:14px;color:#e03131;font-weight:700}
+.hr-done{text-align:center;padding:26px 10px}
+.hr-done .big{font-size:44px}
+.hr-done h2{font-size:21px;margin:8px 0}
+.hr-done p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.hr-done .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.hr-done .btns a,.hr-done .btns button{font:inherit;font-size:15px;font-weight:800;padding:12px 18px;border-radius:12px;border:2px solid #ff6a3d;background:transparent;color:#ff6a3d;cursor:pointer;text-decoration:none}
+.hr-done .btns .main{background:#ff6a3d;color:#fff}
+.hr-etc{margin-top:12px}
+.hr-etc input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:inherit}
+.hr-etc button{margin-top:8px;font:inherit;font-weight:800;font-size:14px;padding:9px 14px;border-radius:10px;border:0;background:#ff6a3d;color:#fff;cursor:pointer}
+@media (max-width:520px){ .hr-f{grid-template-columns:1fr 1fr} .hr-grid{grid-template-columns:1fr 1fr} }
+</style>
+<div class="hr">
+  <div class="hr-top"><a href="index.html">← 사냥터 지도</a></div>
+  <h1>내 사냥터 기록하기</h1>
+  <p class="lead">지금 사냥하는 곳과 내 스펙을 남겨 주세요. 남겨 주신 기록은 사냥터 추천에 바로 쓰입니다.</p>
+  <div class="hr-steps"><span data-s="1">① 지역</span><span data-s="2">② 사냥터</span><span data-s="3">③ 내 스펙</span></div>
+  <div class="hr-card" id="hrCard"></div>
+</div>
+<script>
+(function(){
+  const SPOTS = {{SPOTS}};
+  const CONT = { aden: '아덴 대륙', elmore: '엘모어 대륙' };
+  const CLASSES = ['소드', '듀얼 소드', '보우', '크로스보우', '오브', '스태프', '슬레이어', '버스터', '캐논', '체인소드', '레이피어', '핼버드', '트윈 액스', '소울브레이커', '디스트로이어'];
+  const DB = 'https://emcahtrzhbnyptosmvwd.supabase.co', DBKEY = 'sb_publishable_WceQ_7rzIUU_QQ63DLcm3Q_GR0Ssqdp';
+  const dbCall = (fn, args) => fetch(`${DB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: DBKEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
+    .then(async r => { const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e){}
+      if (!r.ok) throw new Error((j && j.message) || '잠시 후 다시 시도해 주세요'); return j; });
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = v => { v = String(v || '').replace(/[%,\s]/g, ''); return v === '' || isNaN(+v) ? null : +v; };
+  const card = document.getElementById('hrCard');
+  // 높은 지역부터: 고다드 → 인나드릴 → 아덴 → 오렌 → 기란 → 디온 → 글루디오
+  const REGIONS = [...new Set([...SPOTS].sort((a, b) => b.rank - a.rank).map(x => x.region))];
+  const st = { region: null, spot: null, map: null, feel: null, cls: '' };
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('hm-rec') || 'null') || JSON.parse(localStorage.getItem('hm-spec') || '{}'); } catch (e){}
+  if (saved.cls) st.cls = saved.cls;
+
+  function steps(n){
+    document.querySelectorAll('.hr-steps span').forEach(s => { const k = +s.dataset.s; s.className = k === n ? 'on' : k < n ? 'done' : ''; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function step1(){
+    steps(1);
+    card.innerHTML = '<h2>어느 지역에서 사냥하세요?</h2><p class="s">지역을 누르면 그 지역 사냥터가 나옵니다.</p><div class="hr-grid">' +
+      REGIONS.map(rg => { const xs = SPOTS.filter(x => x.region === rg);
+        return `<button type="button" data-r="${esc(rg)}">${esc(rg)}<small>${CONT[xs[0].map]} · ${xs.length}곳</small></button>`; }).join('') + '</div>';
+    card.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { st.region = b.dataset.r; step2(); });
+  }
+  function step2(){
+    steps(2);
+    const xs = SPOTS.filter(x => x.region === st.region).sort((a, b) => a.rank - b.rank);
+    card.innerHTML = `<h2>${esc(st.region)}의 어느 사냥터인가요?</h2><p class="s">게임 지도 목록 순서입니다 (아래로 갈수록 어려움).</p>
+      <div class="hr-grid spots">${xs.map(x => `<button type="button" data-p="${esc(x.name)}">${esc(x.name)}</button>`).join('')}</div>
+      <details class="hr-etc"><summary>목록에 없어요 (직접 입력)</summary><input id="hrEtc" maxlength="30" placeholder="사냥터 이름"><br><button type="button" id="hrEtcGo">이 이름으로 다음</button></details>
+      <button type="button" class="hr-back" id="hrBack">← 지역 다시 고르기</button>`;
+    card.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { st.spot = b.dataset.p; st.map = xs[0].map; step3(); });
+    document.getElementById('hrEtcGo').onclick = () => { const v = document.getElementById('hrEtc').value.trim(); if (!v) return; st.spot = v; st.map = xs[0].map; step3(); };
+    document.getElementById('hrBack').onclick = step1;
+  }
+  function step3(){
+    steps(3);
+    const v = k => esc(saved[k] ?? '');
+    card.innerHTML = `<div class="hr-pick">📍 <span>${esc(st.region)} ›</span> <b>${esc(st.spot)}</b><button type="button" id="hrChange">바꾸기</button></div>
+      <div class="hr-lbl">클래스 <b>*</b></div>
+      <div class="hr-grid cls">${CLASSES.map(c => `<button type="button" data-c="${esc(c)}" class="${c === st.cls ? 'on' : ''}">${esc(c)}</button>`).join('')}</div>
+      <div class="hr-f" style="margin-top:16px">
+        <label>레벨 <b>*</b><input id="fLvl" inputmode="numeric" placeholder="87" value="${v('lvl')}"></label>
+        <label>대미지 <b>*</b><input id="fDmg" inputmode="numeric" placeholder="531" value="${v('dmg')}"></label>
+        <label>스턴 내성(%) <b>*</b><input id="fStun" inputmode="decimal" placeholder="236" value="${v('stun')}"></label>
+      </div>
+      <div class="hr-lbl">사냥해 보니 <b>*</b></div>
+      <div class="hr-feel"><button type="button" data-v="쾌적">쾌적</button><button type="button" data-v="할 만함">할 만함</button><button type="button" data-v="힘듦">힘듦</button></div>
+      <details><summary>더 넣기 (명중·스증폭·방어·세부 구역·닉네임) — 넣을수록 정확해져요</summary>
+        <div class="hr-f">
+          <label>명중<input id="fHit" inputmode="numeric" value="${v('hit')}"></label>
+          <label>스킬 대미지 증폭(%)<input id="fAmp" inputmode="decimal" value="${v('amp')}"></label>
+          <label>방어력<input id="fDef" inputmode="numeric" value="${v('def')}"></label>
+          <label>세부 구역<input id="fZone" maxlength="30" placeholder="예: 중앙"></label>
+          <label>닉네임<input id="fNick" maxlength="16" placeholder="익명" value="${v('nick')}"></label>
+        </div>
+      </details>
+      <button type="button" class="hr-go" id="hrSend">기록 올리기</button>
+      <div class="hr-err" id="hrErr" hidden></div>`;
+    document.getElementById('hrChange').onclick = step2;
+    card.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { st.cls = b.dataset.c; card.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); });
+    card.querySelectorAll('.hr-feel button').forEach(b => b.onclick = () => { st.feel = b.dataset.v; card.querySelectorAll('.hr-feel button').forEach(x => x.classList.toggle('on', x === b)); });
+    document.getElementById('hrSend').onclick = send;
+  }
+  async function send(){
+    const err = document.getElementById('hrErr'), btn = document.getElementById('hrSend'), g = id => document.getElementById(id).value.trim();
+    const fail = (m, id) => { err.textContent = m; err.hidden = false; if (id){ const el = document.getElementById(id); el.classList.add('err'); el.focus(); } };
+    err.hidden = true; card.querySelectorAll('input.err').forEach(x => x.classList.remove('err'));
+    const lvl = num(g('fLvl')), dmg = num(g('fDmg')), stun = num(g('fStun'));
+    if (!st.cls) return fail('클래스를 골라 주세요.');
+    if (!(lvl > 0)) return fail('레벨을 넣어 주세요.', 'fLvl');
+    if (!(dmg > 0)) return fail('대미지를 넣어 주세요.', 'fDmg');
+    if (stun == null) return fail('스턴 내성을 넣어 주세요.', 'fStun');
+    if (!st.feel) return fail('사냥해 본 느낌(쾌적·할 만함·힘듦)을 골라 주세요.');
+    btn.disabled = true; btn.textContent = '올리는 중…';
+    try {
+      await dbCall('add_hunt_log', { p_cls: st.cls, p_lvl: lvl, p_dmg: dmg, p_stun: stun, p_hit: num(g('fHit')), p_amp: num(g('fAmp')), p_def: num(g('fDef')),
+        p_map: st.map, p_x: 0, p_y: 0, p_spot: st.spot, p_zone: g('fZone'), p_feel: st.feel, p_nick: g('fNick') });
+      saved = { cls: st.cls, lvl: g('fLvl'), dmg: g('fDmg'), stun: g('fStun'), hit: g('fHit'), amp: g('fAmp'), def: g('fDef'), nick: g('fNick') };
+      try { localStorage.setItem('hm-rec', JSON.stringify(saved)); } catch (e){}
+      done();
+    } catch (e){ fail(/function|schema cache|relation/i.test(e.message) ? '기록 기능을 준비 중이에요. 잠시 뒤에 다시 시도해 주세요.' : e.message); btn.disabled = false; btn.textContent = '기록 올리기'; }
+  }
+  function done(){
+    document.querySelectorAll('.hr-steps span').forEach(s => s.className = 'done');
+    card.innerHTML = `<div class="hr-done"><div class="big">🎉</div><h2>기록 고맙습니다!</h2>
+      <p><b>${esc(st.region)} › ${esc(st.spot)}</b> 기록이 올라갔어요.<br>사냥터 추천에 바로 반영됩니다.</p>
+      <div class="btns"><button type="button" class="main" id="hrMore">다른 사냥터도 기록하기</button><a href="index.html">지도에서 추천 보기</a></div></div>`;
+    document.getElementById('hrMore').onclick = () => { st.region = st.spot = st.feel = null; step1(); };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  step1();
+})();
+</script>

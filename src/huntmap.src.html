@@ -66,7 +66,7 @@
 @keyframes hmBlink{0%{box-shadow:0 0 0 0 rgba(255,106,61,.7)}70%{box-shadow:0 0 0 12px rgba(255,106,61,0)}100%{box-shadow:0 0 0 0 rgba(255,106,61,0)}}
 .hm-collect b.t{font-size:17px}
 .hm-collect .n{font-size:13.5px;color:var(--muted)}
-.hm-collect button{margin-left:auto;font:inherit;font-weight:800;font-size:14.5px;padding:9px 16px;border-radius:10px;border:0;background:#ff6a3d;color:#fff;cursor:pointer}
+.hm-collect .hm-recbtn{text-decoration:none;margin-left:auto;font:inherit;font-weight:800;font-size:14.5px;padding:9px 16px;border-radius:10px;border:0;background:#ff6a3d;color:#fff;cursor:pointer}
 /* 탭 */
 .hm-tabs{display:flex;gap:6px;margin:0 0 10px}
 .hm-tabs button{flex:1;font:inherit;font-size:13.5px;font-weight:800;padding:8px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#151b24;color:#9aa6b5;cursor:pointer}
@@ -113,12 +113,12 @@
 <div class="hm-collect" id="hmCollect">
   <span class="dot"></span>
   <div><b class="t">사냥터 데이터 수집 중입니다</b><br><span class="n" id="hmCount">지금 사냥하는 곳과 스펙을 남겨 주시면 추천이 바로 정확해집니다.</span></div>
-  <button type="button" id="hmToRec">내 사냥터 기록하기</button>
+  <a class="hm-recbtn" href="record.html">내 사냥터 기록하기 →</a>
 </div>
 <div class="hm-wrap">
   <div class="hm-form" id="hmPanel">
     <button type="button" class="hm-fold" id="hmFold">접기</button>
-    <div class="hm-tabs"><button type="button" class="on" data-tab="find">사냥터 찾기</button><button type="button" data-tab="rec">사냥 기록하기</button></div>
+    <h2>내 스펙으로 사냥터 찾기</h2>
     <div class="body">
       <form id="hmForm" autocomplete="off" novalidate>
         <p class="s">대미지와 스턴 내성은 꼭 넣어 주세요. 나머지는 넣을수록 정확해집니다.</p>
@@ -137,37 +137,6 @@
         </details>
         <button type="submit" class="hm-go" id="hmGo">적정 사냥터 찾기</button>
         <div class="hm-res" id="hmRes" hidden></div>
-      </form>
-      <form id="hmRec" autocomplete="off" novalidate hidden>
-        <div class="hm-step">① 지도에서 지금 사냥하는 곳을 클릭</div>
-        <div class="hm-pick" id="hmPick">아직 안 찍었어요. 지도를 클릭하면 핀이 꽂힙니다. (다른 대륙은 오른쪽 아래 버튼)</div>
-        <div class="hm-step">② 사냥터 이름</div>
-        <div class="row">
-          <label class="full">사냥터 <b>*</b><select name="spot" id="hmSpot"></select></label>
-          <label class="full" id="hmSpotEtc" hidden>사냥터 이름 직접 입력<input name="spotEtc" maxlength="30" placeholder="예: 케트라 서부 병기창"></label>
-          <label class="full">세부 구역 (선택)<input name="zone" maxlength="30" placeholder="예: 중앙 / 주술사 주변"></label>
-        </div>
-        <div class="hm-step">③ 내 스펙</div>
-        <div class="row">
-          <label>클래스 <b>*</b><input name="cls" list="hmCls" maxlength="16" placeholder="예: 오브"></label>
-          <label>레벨 <b>*</b><input name="lvl" inputmode="numeric" placeholder="예: 87"></label>
-          <label>대미지 <b>*</b><input name="dmg" inputmode="numeric" placeholder="계열 대미지"></label>
-          <label>스턴 내성(%) <b>*</b><input name="stun" inputmode="decimal" placeholder="예: 236"></label>
-          <label>명중<input name="hit" inputmode="numeric"></label>
-          <label>스증폭(%)<input name="amp" inputmode="decimal"></label>
-          <label>방어력<input name="def" inputmode="numeric"></label>
-          <label>닉네임<input name="nick" maxlength="16" placeholder="익명"></label>
-        </div>
-        <datalist id="hmCls"><option>소드</option><option>듀얼 소드</option><option>보우</option><option>크로스보우</option><option>오브</option><option>스태프</option><option>슬레이어</option><option>버스터</option><option>캐논</option><option>체인소드</option><option>레이피어</option><option>핼버드</option><option>트윈 액스</option><option>소울브레이커</option><option>디스트로이어</option></datalist>
-        <div class="hm-step">④ 사냥해 보니 <b style="color:#ff8a5c">*</b></div>
-        <div class="hm-feel">
-          <label><input type="radio" name="feel" value="쾌적">쾌적</label>
-          <label><input type="radio" name="feel" value="할 만함">할 만함</label>
-          <label><input type="radio" name="feel" value="힘듦">힘듦</label>
-        </div>
-        <button type="submit" class="hm-go" id="hmSend">기록 올리기</button>
-        <div class="hm-err" id="hmRecErr" hidden></div>
-        <div class="hm-ok" id="hmRecOk" hidden></div>
       </form>
     </div>
   </div>
@@ -230,7 +199,7 @@
     const img = new Image(); img.src = m.src; img.alt = m.name + ' 지도'; img.decoding = 'async'; img.dataset.map = k;
     Object.assign(img.style, { width: m.w + 'px', height: m.h + 'px' }); world.appendChild(img);
   }
-  let cur = 'aden', s = 1, tx = 0, ty = 0, minS = 0.05, anim = 0, tab = 'find';
+  let cur = 'aden', s = 1, tx = 0, ty = 0, minS = 0.05, anim = 0;
   const apply = () => { world.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; world.style.setProperty('--inv', 1 / s); };
   function area(){
     const vw = view.clientWidth, vh = view.clientHeight;
@@ -281,12 +250,10 @@
     }
   });
   const up = e => {
-    const was = pts.has(e.pointerId), single = pts.size === 1;
     pts.delete(e.pointerId); pinch = null; if (!pts.size) view.classList.remove('drag');
-    if (was && single && moved < 6 && e.type === 'pointerup' && tab === 'rec'){ const [lx, ly] = local(e); placePin((lx - tx) / s, (ly - ty) / s); }
   };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
-  view.addEventListener('dblclick', e => { if (!onMap(e) || tab === 'rec') return; const [x, y] = local(e); zoomAt(2, x, y); });
+  view.addEventListener('dblclick', e => { if (!onMap(e)) return; const [x, y] = local(e); zoomAt(2, x, y); });
   const center = () => [view.clientWidth / 2, view.clientHeight / 2];
   document.getElementById('hmIn').onclick = () => zoomAt(1.5, ...center());
   document.getElementById('hmOut').onclick = () => zoomAt(1 / 1.5, ...center());
@@ -302,7 +269,7 @@
         world.style.width = MAPS[k].w + 'px'; world.style.height = MAPS[k].h + 'px';
         document.getElementById('hmCont').textContent = MAPS[k].name;
         document.getElementById('hmSwapName').textContent = MAPS[other(k)].name;
-        fitMap(); fillSpots(); requestAnimationFrame(() => world.classList.remove('fade'));
+        fitMap(); requestAnimationFrame(() => world.classList.remove('fade'));
         setTimeout(res, 300);
       }, 280);
     });
@@ -313,13 +280,21 @@
   let LOGS = [];
   // 추천에 쓰는 기록: 관리자 승인, 또는 자동 점검 통과(flag 없음)이면서 보류가 아닌 것
   const usable = l => l.ok === true || (l.ok !== false && !l.flag);
+  // 사냥터 대표 위치: 사례·위치 있는 기록의 중간값 (기록하기 화면은 위치를 안 받으므로 x=0,y=0)
+  const hasXY = l => +l.x > 0 || +l.y > 0;
+  function spotXY(name){
+    const ps = [...SEED, ...LOGS].filter(l => l.spot === name && hasXY(l));
+    return ps.length ? { x: med(ps.map(p => +p.x)), y: med(ps.map(p => +p.y)) } : null;
+  }
+  const where = l => hasXY(l) ? { x: +l.x, y: +l.y } : spotXY(l.spot);
   let dotEls = [];
   function drawDots(){
     dotEls.forEach(el => el.remove()); dotEls = [];
     for (const l of LOGS){
       const el = document.createElement('div');
       el.className = 'hm-log f' + ({ '쾌적': 1, '할 만함': 2, '힘듦': 3 }[l.feel] || 2) + (usable(l) ? '' : ' sus');
-      el.dataset.map = l.map; el.style.left = l.x + 'px'; el.style.top = l.y + 'px';
+      const p = where(l); if (!p) continue;
+      el.dataset.map = l.map; el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
       world.appendChild(el); dotEls.push(el);
     }
   }
@@ -348,8 +323,8 @@
       if (!g.good.length) continue;
       const need = { dmg: med(g.good.map(l => +l.dmg)), stun: med(g.good.map(l => +l.stun)) };
       for (const k of ['lvl', 'hit', 'amp', 'def']){ const v = g.good.map(l => l[k]).filter(x => x != null).map(Number); need[k] = v.length ? med(v) : null; }
-      const map = g.good[0].map, mp = g.pts.filter(p => p.map === map);
-      out.push({ ...g, map, need, n: g.pts.filter(p => !p.seed).length, x: med(mp.map(p => +p.x)), y: med(mp.map(p => +p.y)), rank: RANK[g.name] ?? null });
+      const map = g.good[0].map, xy = spotXY(g.name);
+      out.push({ ...g, map, need, n: g.pts.filter(p => !p.seed).length, x: xy ? xy.x : null, y: xy ? xy.y : null, rank: RANK[g.name] ?? null });
     }
     return out;
   }
@@ -375,6 +350,7 @@
   function drawRecs(list){
     recEls.forEach(el => el.remove()); recEls = [];
     list.forEach((r, i) => {
+      if (r.x == null) return;   // 지도 위치를 아직 모르는 사냥터는 목록에만
       const el = document.createElement('div'); el.className = 'hm-rec' + (i === 0 ? ' best' : ''); el.dataset.map = r.map;
       Object.assign(el.style, { left: (r.x - RW / 2) + 'px', top: (r.y - RH / 2) + 'px', width: RW + 'px', height: RH + 'px', animationDelay: (i * 0.12) + 's' });
       el.title = r.name; el.innerHTML = '<span></span>'; el.firstChild.textContent = i === 0 ? '최적' : '적정';
@@ -383,7 +359,7 @@
     });
   }
   const box = (r, z) => [r.x - z / 2, r.y - z * 0.3, z, z * 0.6];
-  async function goTo(r){ if (r.map !== cur) await setMap(r.map); await flyTo(...box(r, 900), 1100); }
+  async function goTo(r){ if (r.x == null) return; if (r.map !== cur) await setMap(r.map); await flyTo(...box(r, 900), 1100); }
 
   const form = document.getElementById('hmForm'), res = document.getElementById('hmRes'), go = document.getElementById('hmGo');
   const num = v => { v = String(v || '').replace(/[%,\s]/g, ''); return v === '' || isNaN(+v) ? null : +v; };
@@ -399,10 +375,11 @@
     go.disabled = true; go.textContent = '사냥터 찾는 중…'; res.hidden = true; drawRecs([]);
     view.classList.add('scan');
     if (getComputedStyle(panel).position !== 'absolute') view.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    if (best.map !== cur) await setMap(best.map); else { await flyTo(0, 0, MAPS[cur].w, MAPS[cur].h, 600); }
+    if (best.map !== cur) await setMap(best.map); else if (best.x != null) { await flyTo(0, 0, MAPS[cur].w, MAPS[cur].h, 600); }
     await sleep(150);
     drawRecs(m.list);
-    await flyTo(...box(best, 1100), 1500);
+    const firstXY = m.list.find(r => r.x != null);
+    if (firstXY){ if (firstXY.map !== cur) await setMap(firstXY.map); await flyTo(...box(firstXY, 1100), 1500); }
     view.classList.remove('scan');
     go.disabled = false; go.textContent = '다시 찾기';
     const head = m.below ? '아직 스펙이 모인 기록보다 낮습니다. 가장 가까운 곳부터 보여 드립니다.'
@@ -421,89 +398,7 @@
     res.hidden = false;
   });
 
-  // ---------- 탭 ----------
-  const recForm = document.getElementById('hmRec');
-  function setTab(t){
-    tab = t;
-    panel.querySelectorAll('.hm-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-    form.hidden = t !== 'find'; recForm.hidden = t !== 'rec';
-    view.classList.toggle('rec', t === 'rec');
-    if (t === 'rec'){ drawRecs([]); fillSpots(); prefill(); }
-  }
-  panel.querySelectorAll('.hm-tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
-  document.getElementById('hmToRec').onclick = () => { setTab('rec'); panel.classList.remove('min'); panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   document.getElementById('hmFold').onclick = () => { panel.classList.toggle('min'); document.getElementById('hmFold').textContent = panel.classList.contains('min') ? '펼치기' : '접기'; };
-
-  // ---------- 기록하기 ----------
-  const spotSel = document.getElementById('hmSpot'), etc = document.getElementById('hmSpotEtc'), pickEl = document.getElementById('hmPick');
-  const recErr = document.getElementById('hmRecErr'), recOk = document.getElementById('hmRecOk'), send = document.getElementById('hmSend');
-  let pin = null, pinEl = null;
-  function fillSpots(){
-    if (spotSel.options.length > 1) return;   // 두 대륙 전체 목록이라 한 번만 채움
-    // 높은 지역부터: 고다드(엘모어) → 인나드릴 → 아덴 → 오렌 → 기란 → 디온 → 글루디오. 지역 안은 게임 목록 순서.
-    const regions = [...new Set([...SPOTS].sort((a, b) => b.rank - a.rank).map(x => x.region))];
-    spotSel.innerHTML = '<option value="">— 사냥터 고르기 —</option>' +
-      regions.map(rg => { const xs = SPOTS.filter(x => x.region === rg).sort((a, b) => a.rank - b.rank);
-        return '<optgroup label="' + esc(rg) + ' (' + MAPS[xs[0].map].name.replace(' 대륙', '') + ')">' + xs.map(x => '<option>' + esc(x.name) + '</option>').join('') + '</optgroup>'; }).join('') +
-      '<option value="__etc">목록에 없음 (직접 입력)</option>';
-    etc.hidden = spotSel.value !== '__etc';
-  }
-  const spotMap = n => (SPOTS.find(x => x.name === n) || {}).map;
-  // 다른 대륙 사냥터를 고르면 그 대륙 지도로 바꾸고 핀을 다시 찍게 함
-  spotSel.onchange = async () => {
-    etc.hidden = spotSel.value !== '__etc';
-    const m = spotMap(spotSel.value);
-    if (m && m !== cur){
-      await setMap(m);
-      if (pin && pin.map !== m){ pin = null; if (pinEl) pinEl.dataset.map = '';
-        pickEl.classList.remove('set'); pickEl.textContent = spotSel.value + '은(는) ' + MAPS[m].name + '에 있어요. 지도를 바꿨으니 사냥하는 곳을 다시 클릭해 주세요.'; }
-    }
-  };
-  function prefill(){
-    try {
-      const sv = JSON.parse(localStorage.getItem('hm-rec') || 'null') || JSON.parse(localStorage.getItem('hm-spec') || '{}');
-      for (const [k, v] of Object.entries(sv)) if (recForm[k] && !recForm[k].value && k !== 'feel') recForm[k].value = v;
-    } catch (e) {}
-  }
-  function placePin(x, y){
-    const m = MAPS[cur]; if (x < 0 || y < 0 || x > m.w || y > m.h) return;
-    pin = { map: cur, x: Math.round(x), y: Math.round(y) };
-    if (!pinEl){ pinEl = document.createElement('div'); pinEl.className = 'hm-pin';
-      pinEl.innerHTML = '<svg viewBox="0 0 30 42"><path d="M15 41C15 41 2 24 2 15a13 13 0 0 1 26 0c0 9-13 26-13 26z" fill="#ff6a3d" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg>'; world.appendChild(pinEl); }
-    pinEl.dataset.map = cur; pinEl.style.left = pin.x + 'px'; pinEl.style.top = pin.y + 'px';
-    // 가까운 기존 기록(같은 대륙, 지도 픽셀 70 이내)의 사냥터 이름을 미리 골라 줌
-    let near = null, nd = 70;
-    for (const l of [...LOGS, ...SEED]) if (l.map === cur){ const d = Math.hypot(l.x - pin.x, l.y - pin.y); if (d < nd){ nd = d; near = l.spot; } }
-    if (near && [...spotSel.options].some(o => o.value === near)) spotSel.value = near;
-    etc.hidden = spotSel.value !== '__etc';
-    pickEl.classList.add('set');
-    pickEl.innerHTML = '📍 ' + MAPS[cur].name + '에 핀을 꽂았어요.' + (near ? ' 근처 기록: <b>' + esc(near) + '</b>' : '') + ' 다른 곳이면 다시 클릭하세요.';
-  }
-  recForm.addEventListener('submit', async e => {
-    e.preventDefault(); recErr.hidden = true; recOk.hidden = true;
-    const f = recForm, v = k => f[k].value.trim();
-    const spot = spotSel.value === '__etc' ? v('spotEtc') : spotSel.value;
-    const fail = msg => { recErr.textContent = msg; recErr.hidden = false; };
-    if (!pin) return fail('① 지도에서 사냥하는 곳을 먼저 클릭해 주세요.');
-    if (pin.map !== cur) return fail('핀을 꽂은 대륙과 지금 보는 대륙이 달라요. 지금 지도에서 다시 클릭해 주세요.');
-    if (!spot) return fail('② 사냥터 이름을 골라 주세요.');
-    if (spotMap(spot) && spotMap(spot) !== pin.map) return fail(spot + '은(는) ' + MAPS[spotMap(spot)].name + '에 있어요. 그 대륙 지도에서 핀을 다시 찍어 주세요.');
-    if (!v('cls')) return fail('클래스를 넣어 주세요.');
-    const lvl = num(v('lvl')), dmg = num(v('dmg')), stun = num(v('stun'));
-    if (!(lvl > 0) || !(dmg > 0) || stun == null) return fail('레벨·대미지·스턴 내성은 꼭 넣어 주세요.');
-    const feel = (f.querySelector('input[name=feel]:checked') || {}).value;
-    if (!feel) return fail('④ 사냥 체감을 골라 주세요.');
-    send.disabled = true; send.textContent = '올리는 중…';
-    try {
-      await dbCall('add_hunt_log', { p_cls: v('cls'), p_lvl: lvl, p_dmg: dmg, p_stun: stun, p_hit: num(v('hit')), p_amp: num(v('amp')), p_def: num(v('def')),
-        p_map: pin.map, p_x: pin.x, p_y: pin.y, p_spot: spot, p_zone: v('zone'), p_feel: feel, p_nick: v('nick') });
-      try { localStorage.setItem('hm-rec', JSON.stringify(Object.fromEntries(['cls', 'lvl', 'dmg', 'stun', 'hit', 'amp', 'def', 'nick'].map(k => [k, v(k)])))); } catch (e) {}
-      recOk.innerHTML = '고맙습니다! <b>' + esc(spot) + '</b> 기록이 올라갔고 추천에 바로 반영됩니다.'; recOk.hidden = false;
-      f.querySelectorAll('input[name=feel]').forEach(x => x.checked = false); f.zone.value = '';
-      await loadLogs();
-    } catch (err){ fail(err.message); }
-    send.disabled = false; send.textContent = '기록 올리기';
-  });
 
   // ---------- 관리자 (게시판과 같은 관리자 비밀번호) ----------
   const AKEY = 'l2mwiki-admin';
@@ -528,7 +423,7 @@
       if (easier.length >= 2) out.push('더 센 사람들이 더 쉬운 사냥터에서 힘들다고 함');
     }
     if (r == null) out.push('목록에 없는 사냥터 이름(직접 입력)');
-    const near = SPOTS.length && LOGS.filter(o => o.spot === l.spot && o.map === l.map && o.id !== l.id);
+    const near = hasXY(l) && LOGS.filter(o => o.spot === l.spot && o.map === l.map && o.id !== l.id && hasXY(o));
     if (near && near.length >= 3){
       const mx = med(near.map(o => +o.x)), my = med(near.map(o => +o.y));
       if (Math.hypot(l.x - mx, l.y - my) > 250) out.push('핀 위치가 같은 사냥터의 다른 기록과 멀리 떨어짐');
@@ -556,8 +451,9 @@
     adm.querySelectorAll('[data-pk]').forEach(cb => { cb.onclick = ev => ev.stopPropagation(); cb.onchange = () => { cb.checked ? picked.add(+cb.dataset.pk) : picked.delete(+cb.dataset.pk); adm.querySelector('#hmPk').textContent = picked.size; }; });
     adm.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => {
       const l = LOGS.find(o => o.id === +tr.dataset.id); if (!l) return;
+      const p = where(l); if (!p) return;
       view.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      (l.map !== cur ? setMap(l.map) : Promise.resolve()).then(() => flyTo(l.x - 300, l.y - 180, 600, 360, 900));
+      (l.map !== cur ? setMap(l.map) : Promise.resolve()).then(() => flyTo(p.x - 300, p.y - 180, 600, 360, 900));
     });
     adm.querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act));
   }
@@ -583,7 +479,7 @@
   };
 
   world.style.width = MAPS.aden.w + 'px'; world.style.height = MAPS.aden.h + 'px';
-  fitMap(); fillSpots(); loadLogs();
+  fitMap(); loadLogs();
   let rw = view.clientWidth; addEventListener('resize', () => { if (Math.abs(view.clientWidth - rw) > 40){ rw = view.clientWidth; fitMap(); } });
 })();
 </script>
