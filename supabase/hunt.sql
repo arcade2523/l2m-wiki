@@ -60,20 +60,20 @@ begin
   if p_feel not in ('쾌적', '할 만함', '힘듦') then raise exception '사냥 체감을 골라 주세요'; end if;
 
   -- 자동 점검 (막지는 않고 '의심' 표시 → 관리자 승인 전까지 추천에서 제외)
-  if p_amp is not null and p_amp > p_dmg * 3 then f := f || '스증폭이 대미지에 비해 너무 큼'; end if;
-  if p_lvl < 60 and p_dmg > 400 then f := f || '레벨에 비해 대미지가 너무 높음'; end if;
-  if p_lvl >= 80 and p_dmg < 150 then f := f || '레벨에 비해 대미지가 너무 낮음'; end if;
+  if p_amp is not null and p_amp > p_dmg * 3 then f := array_append(f, '스증폭이 대미지에 비해 너무 큼'::text); end if;
+  if p_lvl < 60 and p_dmg > 400 then f := array_append(f, '레벨에 비해 대미지가 너무 높음'::text); end if;
+  -- (12/19 삭제) 레벨은 높고 대미지는 낮은 경우: 신서버 레벨 부스팅 캐릭터라 정상. 사이트도 이 표시는 무시함.
   select count(*), percentile_cont(0.5) within group (order by dmg), percentile_cont(0.5) within group (order by stun)
     into n, med_dmg, med_stun
     from hunt_logs where spot = p_spot and flag = '' and coalesce(ok, true);
   if n >= 3 then
-    if p_dmg > med_dmg * 1.8 or p_dmg < med_dmg * 0.5 then f := f || format('이 사냥터 대미지 중간값(%s)과 차이 큼', round(med_dmg)); end if;
-    if p_stun > med_stun * 1.8 or p_stun < med_stun * 0.5 then f := f || format('이 사냥터 스턴 내성 중간값(%s)과 차이 큼', round(med_stun)); end if;
-    if p_feel = '쾌적' and p_dmg < med_dmg * 0.7 then f := f || '중간값보다 많이 낮은데 쾌적'; end if;
+    if p_dmg > med_dmg * 1.8 or p_dmg < med_dmg * 0.5 then f := array_append(f, format('이 사냥터 대미지 중간값(%s)과 차이 큼', round(med_dmg))); end if;
+    if p_stun > med_stun * 1.8 or p_stun < med_stun * 0.5 then f := array_append(f, format('이 사냥터 스턴 내성 중간값(%s)과 차이 큼', round(med_stun))); end if;
+    if p_feel = '쾌적' and p_dmg < med_dmg * 0.7 then f := array_append(f, '중간값보다 많이 낮은데 쾌적'::text); end if;
   end if;
   select count(*) into same from hunt_logs
     where spot = p_spot and dmg = p_dmg and stun = p_stun and lvl = p_lvl and created_at > now() - interval '1 day';
-  if same > 0 then f := f || '하루 안에 같은 스펙·같은 사냥터 기록이 또 올라옴'; end if;
+  if same > 0 then f := array_append(f, '하루 안에 같은 스펙·같은 사냥터 기록이 또 올라옴'::text); end if;
 
   insert into hunt_logs (cls, lvl, dmg, stun, hit, amp, def, map, x, y, spot, zone, feel, nick, flag)
   values (_check_text(p_cls, '클래스', 16, true), p_lvl, p_dmg, p_stun, p_hit, p_amp, p_def, p_map, p_x, p_y,

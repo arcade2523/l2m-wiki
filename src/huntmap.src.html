@@ -280,7 +280,10 @@
   // ---------- 기록 데이터 ----------
   let LOGS = [];
   // 추천에 쓰는 기록: 관리자 승인, 또는 자동 점검 통과(flag 없음)이면서 보류가 아닌 것
-  const usable = l => l.ok === true || (l.ok !== false && !l.flag);
+  // '레벨에 비해 대미지가 너무 낮음'은 신서버(라울·데스나이트) 레벨 부스팅 캐릭터가 흔해서 의심으로 치지 않는다(12/19)
+  const SOFT = ['레벨에 비해 대미지가 너무 낮음'];
+  const hardFlag = f => String(f || '').split(' · ').some(x => x && !SOFT.includes(x));
+  const usable = l => l.ok === true || (l.ok !== false && !hardFlag(l.flag));
   // 사냥터 대표 위치: 사례·위치 있는 기록의 중간값 (기록하기 화면은 위치를 안 받으므로 x=0,y=0)
   const hasXY = l => +l.x > 0 || +l.y > 0;
   // 위치표(data/huntspots.json의 이름 글자 상자) 우선, 없으면(직접 입력한 이름) 기록 중간값
