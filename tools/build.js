@@ -561,6 +561,7 @@ function alchemyPage(){
   <a class="mx-btn primary" href="sim.html">${svg('alchemy')}일반 연금 시뮬레이터</a>
   <span class="mx-btn soon" aria-disabled="true">상급 연금 시뮬레이터<small>준비 중</small></span>
   <a class="mx-btn" href="#m1-play">마스터 연금 돌려보기</a>
+  <a class="mx-btn" href="#legend-route">전설 노리는 순서</a>
   <a class="mx-btn" href="#equiv">재료 동등표<small style="margin-left:6px;font-size:12px;font-weight:500;color:var(--muted)">이 재료 대신 뭘 넣지?</small></a>
   <a class="mx-btn" href="odds.html">기대값 계산기<small style="margin-left:6px;font-size:12px;font-weight:500;color:var(--muted)">평균 몇 번 만에 뜰까?</small></a>
 </div></div>
@@ -604,7 +605,27 @@ function alchemyPage(){
 .eq-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--sunken);font-weight:600;font-size:13.5px;white-space:nowrap}
 .eq-chip i{width:9px;height:9px;border-radius:50%;background:var(--gc)}
 .eq-chip b{font-family:var(--font-num);color:var(--muted)}
-.eq-eq{margin:0 8px;font-weight:800;color:var(--accent)}`;
+.eq-eq{margin:0 8px;font-weight:800;color:var(--accent)}
+#hero-tier,#legend-route{scroll-margin-top:140px}
+.ht-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ht-kind{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ht-kind h4{margin:0 0 10px;font-size:15px}.ht-kind h4 small{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:6px}.ht-gap{height:10px}
+.ht-row{border-left:var(--tw) solid var(--g4);padding:4px 0 4px 12px}
+.ht-row b{display:block;font-size:14px;color:var(--g4);margin-bottom:5px}
+.ht-row div{display:flex;flex-wrap:wrap;gap:5px}
+.ht-row span{padding:2px 9px;border-radius:999px;background:var(--sunken);font-size:13px;font-weight:600;white-space:nowrap}
+.ht-lt{margin:3px 0 3px 4px;color:var(--muted);font-weight:700;font-size:12.5px}
+.ht-route{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
+.ht-step{padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ht-sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ht-n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:13px}
+.ht-k{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunken);color:var(--muted)}
+.ht-mats{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0 6px}
+.ht-mats span{padding:3px 10px;border-radius:999px;background:var(--sunken);font-weight:600;font-size:13.5px}
+.ht-mats i{font-style:normal;color:var(--muted);font-weight:800}
+.ht-step ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.7}
+.ht-step ul li span{display:inline-block;min-width:66px;color:var(--muted);font-size:13px}
+.ht-step ul li.main{font-weight:800;color:var(--g5)}`;
   page({ file: 'alchemy/index.html', nav: 'alchemy', title: '연금술 확률표',
     desc: '리니지2M 일반·상급·마스터 연금의 단계별 슬롯 확률, 전설 아이템별 최고 레시피, 아이템 역검색.',
     ld: { '@context': 'https://schema.org', '@type': 'Dataset', name: '리니지2M 연금술 확률표', inLanguage: 'ko',
