@@ -218,7 +218,8 @@
     const t1 = target(x, y, w, h), vw = view.clientWidth, vh = view.clientHeight;
     const c0 = [(vw / 2 - tx) / s, (vh / 2 - ty) / s], s0 = s;
     const c1 = [(vw / 2 - t1.tx) / t1.s, (vh / 2 - t1.ty) / t1.s];
-    const dip = Math.min(0.55, Math.abs(Math.log(t1.s / s0)) * 0.15 + 0.25), t0 = performance.now();
+    // 12/19 사용자 요청: 중간에 멀어졌다 다가가는 출렁임 없이, 아주 살짝만 빠지며 곧장 이동
+    const dip = Math.min(0.12, Math.hypot(c1[0] - c0[0], c1[1] - c0[1]) / 20000), t0 = performance.now();
     return new Promise(res => {
       const step = now => {
         const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
@@ -409,11 +410,10 @@
     go.disabled = true; go.textContent = '사냥터 찾는 중…'; res.hidden = true; drawRecs([]);
     view.classList.add('scan');
     if (getComputedStyle(panel).position !== 'absolute') view.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    if (best.map !== cur) await setMap(best.map); else if (best.x != null) { await flyTo(0, 0, MAPS[cur].w, MAPS[cur].h, 600); }
-    await sleep(150);
     drawRecs(m.list);
     const firstXY = m.list.find(r => r.x != null);
-    if (firstXY){ if (firstXY.map !== cur) await setMap(firstXY.map); await flyTo(...box(firstXY, 1100), 1500); }
+    if (firstXY){ if (firstXY.map !== cur) await setMap(firstXY.map); await flyTo(...box(firstXY, 1100), 1000); }
+    else if (best.map !== cur) await setMap(best.map);
     view.classList.remove('scan');
     go.disabled = false; go.textContent = '다시 찾기';
     const lo = m.est && m.est.lowest;
