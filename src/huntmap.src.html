@@ -337,15 +337,42 @@
     const ratio = sp => Math.min(u.dmg / sp.need.dmg, u.stun / sp.need.stun);
     const hardness = sp => sp.rank ?? (sp.need.dmg / 10);
     const ok = all.filter(sp => ratio(sp) >= 0.93 && !sp.hard.some(h => +h.dmg >= u.dmg && +h.stun >= u.stun));
-    let list, below = false;
+    let list, below = false, est = null;
     if (ok.length) list = ok.sort((a, b) => hardness(b) - hardness(a)).slice(0, 2);
-    else { below = true; list = all.sort((a, b) => ratio(b) - ratio(a)).slice(0, 2); }
+    else {
+      below = true; est = estimate(u, all);
+      list = est ? est.list : all.sort((a, b) => ratio(b) - ratio(a)).slice(0, 2);
+    }
     const best = list[0], diffs = [];
-    for (const k of ['lvl', 'hit', 'amp', 'def']) if (u[k] != null && best.need[k]){
+    if (!best.est) for (const k of ['lvl', 'hit', 'amp', 'def']) if (u[k] != null && best.need[k]){
       const d = u[k] - best.need[k];
       if (d < -(k === 'lvl' ? 1 : best.need[k] * 0.08)) diffs.push(LABEL[k] + ' ' + (k === 'lvl' ? Math.round(d) + '렙' : Math.round(d) + (PCT[k] ? '%p' : '')));
     }
-    return { list, best, below, diffs, total: all.length };
+    return { list, best, below, est, diffs, total: all.length };
+  }
+  // 모든 기록보다 스펙이 낮을 때: 기록 있는 사냥터의 (난이도 순위, 필요 스펙)으로
+  // log(스펙) = a + b·순위 를 맞춰 내 스펙에 맞는 순위를 거꾸로 구한다. 대미지·스턴 중 낮게 나온 순위를 쓴다.
+  function estimate(u, all){
+    const pts = all.filter(sp => sp.rank != null);
+    if (!pts.length) return null;
+    const lowest = pts.reduce((a, b) => a.rank <= b.rank ? a : b);
+    const fit = k => {
+      const xs = pts.map(p => p.rank), ys = pts.map(p => Math.log(p.need[k]));
+      const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+      const sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0);
+      const b = sxx ? xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / sxx : 0;
+      return b > 0.005 ? { a: my - b * mx, b } : null;
+    };
+    const f = { dmg: fit('dmg'), stun: fit('stun') };
+    if (!f.dmg) return null;
+    const rankOf = k => f[k] ? (Math.log(u[k]) - f[k].a) / f[k].b : Infinity;
+    const r = Math.max(1, Math.min(lowest.rank - 1, Math.floor(Math.min(rankOf('dmg'), rankOf('stun')))));
+    const pred = (k, rk) => f[k] ? Math.exp(f[k].a + f[k].b * rk) : null;
+    const mk = s => { const xy = SPOTXY[s.name];
+      return { name: s.name, map: s.map, rank: s.rank, est: true, n: 0, notes: [], x: xy ? xy.x : null, y: xy ? xy.y : null,
+        need: { dmg: pred('dmg', s.rank), stun: pred('stun', s.rank) } }; };
+    const pick = SPOTS.filter(s => s.rank <= r).sort((a, b) => b.rank - a.rank).slice(0, 2).map(mk);
+    return pick.length ? { list: pick, lowest } : null;
   }
 
   let recEls = [];
@@ -357,7 +384,7 @@
       if (r.x == null) return;   // 지도 위치를 아직 모르는 사냥터는 목록에만
       const el = document.createElement('div'); el.className = 'hm-rec' + (i === 0 ? ' best' : ''); el.dataset.map = r.map;
       Object.assign(el.style, { left: (r.x - RW / 2) + 'px', top: (r.y - RH / 2) + 'px', width: RW + 'px', height: RH + 'px', animationDelay: (i * 0.12) + 's' });
-      el.title = r.name; el.innerHTML = '<span></span>'; el.firstChild.textContent = i === 0 ? '최적' : '적정';
+      el.title = r.name; el.innerHTML = '<span></span>'; el.firstChild.textContent = (r.est ? '추정 ' : '') + (i === 0 ? '최적' : '적정');
       el.onclick = () => { if (moved < 6) goTo(r); };
       world.appendChild(el); recEls.push(el);
     });
@@ -386,17 +413,21 @@
     if (firstXY){ if (firstXY.map !== cur) await setMap(firstXY.map); await flyTo(...box(firstXY, 1100), 1500); }
     view.classList.remove('scan');
     go.disabled = false; go.textContent = '다시 찾기';
-    const head = m.below ? '아직 스펙이 모인 기록보다 낮습니다. 가장 가까운 곳부터 보여 드립니다.'
+    const lo = m.est && m.est.lowest;
+    const head = m.est ? '기록이 있는 곳 중 가장 쉬운 <b>' + esc(lo.name) + '</b>도 대미지 ' + Math.round(lo.need.dmg) + ' · 스턴 내성 ' + Math.round(lo.need.stun) + '% 기록입니다. 그보다 쉬운 사냥터는 아직 기록이 없어, 게임 목록 난이도 순서로 <b>추정</b>한 곳을 보여 드립니다.'
+      : m.below ? '아직 스펙이 모인 기록보다 낮습니다. 가장 가까운 곳부터 보여 드립니다.'
       : '비슷하거나 낮은 스펙으로 쾌적·할 만하다고 한 곳 중 가장 어려운 곳(최적)과 한 단계 아래 1곳을 보여 드립니다.';
-    res.innerHTML = '<h3>적정 사냥터</h3><p class="m">' + head + '</p><ol></ol>' +
-      '<p class="m">최적 사냥터 기록 중간값: 대미지 <b>' + Math.round(best.need.dmg) + '</b> · 스턴 내성 <b>' + Math.round(best.need.stun) + '%</b>' + (best.need.lvl ? ' · <b>' + Math.round(best.need.lvl) + '렙</b>' : '') + '</p>' +
+    const needLine = best.est
+      ? '<p class="m">추정 필요 스펙(난이도 순서로 계산): 대미지 약 <b>' + Math.round(best.need.dmg) + '</b>' + (best.need.stun ? ' · 스턴 내성 약 <b>' + Math.round(best.need.stun) + '%</b>' : '') + '. 실제 기록이 아니라 정확하지 않을 수 있습니다.</p>'
+      : '<p class="m">최적 사냥터 기록 중간값: 대미지 <b>' + Math.round(best.need.dmg) + '</b> · 스턴 내성 <b>' + Math.round(best.need.stun) + '%</b>' + (best.need.lvl ? ' · <b>' + Math.round(best.need.lvl) + '렙</b>' : '') + '</p>';
+    res.innerHTML = '<h3>적정 사냥터</h3><p class="m">' + head + '</p><ol></ol>' + needLine +
       (m.diffs.length ? '<p class="m">기록보다 낮은 항목: ' + m.diffs.join(', ') + ' — 표시된 곳 중 쉬운 쪽부터 권합니다.</p>' : '') +
       best.notes.map(n => '<p class="m">' + n + '</p>').join('') +
       '<p class="m">추천에 쓰인 사냥터 ' + m.total + '곳. 내 사냥터를 기록해 주시면 더 정확해집니다.</p>';
     const ol = res.querySelector('ol');
     m.list.forEach((r, i) => {
       const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = '<span></span><span class="t' + (i === 0 ? ' best' : '') + '">' + (i === 0 ? '최적' : '적정') + ' · ' + MAPS[r.map].name.replace(' 대륙', '') + (r.n ? ' · 기록 ' + r.n : '') + '</span>';
+      b.innerHTML = '<span></span><span class="t' + (i === 0 ? ' best' : '') + '">' + (r.est ? '추정 ' : '') + (i === 0 ? '최적' : '적정') + ' · ' + MAPS[r.map].name.replace(' 대륙', '') + (r.n ? ' · 기록 ' + r.n : '') + '</span>';
       b.firstChild.textContent = r.name; b.onclick = () => goTo(r); li.appendChild(b); ol.appendChild(li);
     });
     res.hidden = false;
