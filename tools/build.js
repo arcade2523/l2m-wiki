@@ -84,6 +84,7 @@ const I = {
   archive: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v4H4zM6 9v10h12V9M10 13h4"/>',
   videos: '<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9l5 3-5 3z"/>',
   trade: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  huntmap: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/>',
   clan: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
   suggest: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9h8M8 12h5"/>',
   qna: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.5 9.5a2.5 2.5 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.500V14"/><circle cx="12" cy="17" r="1.200" fill="currentColor"/>',
@@ -108,11 +109,12 @@ const NAV = [
   { id: 'huntmap', label: '사냥터 지도', href: 'huntmap/index.html' },
   ...(collections.collections.length ? [{ id: 'collection', label: '컬렉션', href: 'collection/index.html' }] : []),
   { id: 'games', label: '시크릿박스', href: 'games/index.html' },
-  { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
   { id: 'qna', label: '궁금한것', href: 'qna/index.html' },
-  { id: 'trade', label: '거래소', href: 'trade/index.html' },
+  // 거래소 게시판: 2026-12-20 메뉴·홈에서 숨김(페이지와 글은 그대로, 주소로만 열림). 다시 열 때 이 줄과 홈 카드를 되살린다.
+  // { id: 'trade', label: '거래소', href: 'trade/index.html' },
   { id: 'clan', label: '혈맹 모집', href: 'clan/index.html' },
   { id: 'suggest', label: '건의사항', href: 'suggest/index.html' },
+  { id: 'archive', label: '블로그 게시글', href: 'blog/index.html' },
 ];
 
 // ---------- layout ----------
@@ -245,7 +247,7 @@ function recentUpdates(n = 4){
 
 // ---------- pages ----------
 function home(){
-  const tradeRows = '<div class="mx-mini-empty">불러오는 중…</div>', clanRows = tradeRows;
+  const clanRows = '<div class="mx-mini-empty">불러오는 중…</div>';
   page({ file: 'index.html', nav: 'home', ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: ['L2M.KR', SITE.short],
     url: SITE.url, description: SITE.desc, inLanguage: 'ko', publisher: { '@type': 'Person', name: '오락실', sameAs: [SITE.youtube, SITE.blog] },
     potentialAction: { '@type': 'SearchAction', target: SITE.url + 'search/?q={q}', 'query-input': 'required name=q' } }, body: `
@@ -290,10 +292,7 @@ function home(){
     <p>일반·상급 연금의 단계별, 슬롯별 결과 확률을 등급순으로 보고, 원하는 아이템이 어느 레시피에서 가장 잘 나오는지 찾아볼 수 있습니다.</p>
     <a class="mx-btn primary" href="{{ROOT}}alchemy/index.html">${svg('alchemy')}확률표 열기</a>
   </div>
-  <div class="mx-two">
-    <div class="mx-feature"><h3>거래소</h3><p>장비를 사고파는 글을 서버별로 모아 봅니다.</p><div class="mx-mini" data-live="trade">${tradeRows}</div><a class="mx-btn" href="{{ROOT}}trade/index.html">${svg('trade')}거래 글 보기</a></div>
-    <div class="mx-feature"><h3>혈맹 모집</h3><p>혈맹원을 모집하거나 들어갈 혈맹을 찾습니다.</p><div class="mx-mini" data-live="clan">${clanRows}</div><a class="mx-btn" href="{{ROOT}}clan/index.html">${svg('clan')}모집 글 보기</a></div>
-  </div>
+  <div class="mx-feature"><h3>혈맹 모집</h3><p>혈맹원을 모집하거나 들어갈 혈맹을 찾습니다.</p><div class="mx-mini" data-live="clan">${clanRows}</div><a class="mx-btn" href="{{ROOT}}clan/index.html">${svg('clan')}모집 글 보기</a></div>
 </section>` });
 }
 
