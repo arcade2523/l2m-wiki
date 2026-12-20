@@ -340,7 +340,12 @@
     const all = buildSpots();
     const ratio = sp => Math.min(u.dmg / sp.need.dmg, u.stun / sp.need.stun);
     const hardness = sp => sp.rank ?? (sp.need.dmg / 10);
-    const ok = all.filter(sp => ratio(sp) >= 0.93 && !sp.hard.some(h => +h.dmg >= u.dmg && +h.stun >= u.stun));
+    // 상한선(12/20): 나보다 같거나 센 사람이 더 쉬운 곳에서 '할 만함'이었다면, 그보다 어려운 곳은 권하지 않는다
+    const caps = LOGS.filter(l => usable(l) && l.feel === '할 만함' && RANK[l.spot] != null && +l.dmg >= u.dmg && +l.stun >= u.stun).map(l => RANK[l.spot]);
+    const cap = caps.length ? Math.min(...caps) : Infinity;
+    // 단, 나보다 같거나 약한 사람이 그곳에서 쾌적·할 만함이었다면 상한선을 넘어도 남긴다
+    const weakerOk = sp => sp.good.some(l => +l.dmg <= u.dmg && +l.stun <= u.stun);
+    const ok = all.filter(sp => ratio(sp) >= 0.93 && !(sp.rank != null && sp.rank > cap && !weakerOk(sp)) && !sp.hard.some(h => +h.dmg >= u.dmg && +h.stun >= u.stun));
     let list, below = false, est = null;
     if (ok.length) list = ok.sort((a, b) => hardness(b) - hardness(a)).slice(0, 2);
     else {
