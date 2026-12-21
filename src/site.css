@@ -543,3 +543,9 @@ body.nt-lock{overflow:hidden}
 @media (max-width:640px){.ap:has(.ap-one:checked) .wt-tier b{font-size:13px;white-space:nowrap}.ap:has(.ap-one:checked) .wt-tier{padding:8px}}
 .mx-prose .ap:has(.ap-one:checked) .wt-item img{width:56px;height:56px}
 @media (max-width:640px){.ap-chips{grid-template-columns:repeat(3,1fr);gap:8px}.ap-chips label{min-height:46px;font-size:14px;padding:6px 4px;word-break:keep-all}.ap-pick{padding:12px}}
+/* Wide data tables in guides (raw <table class="wide">): one line per cell, scroll sideways, first column stays put */
+.mx-prose table.wide th,.mx-prose table.wide td{white-space:nowrap;text-align:right}
+.mx-prose table.wide thead th{text-align:center;font-size:12.5px;line-height:1.35;background:var(--sunken)}
+.mx-prose table.wide tbody th{position:sticky;left:0;background:var(--surface);text-align:left;z-index:1}
+.mx-prose table.wide thead th:first-child{position:sticky;left:0;z-index:2}
+.mx-prose table.wide tr.grp>*{border-top:2px solid var(--muted)}
