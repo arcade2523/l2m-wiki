@@ -110,7 +110,9 @@ const INSIDE = {
   '방어구 신성 부여 주문서 선택 상자 (전설)': '상의 신성 부여 주문서 (그랑카인의 돌풍)', '방어구 신성 부여 주문서 상자 (전설·랜덤)': '상의 신성 부여 주문서 (그랑카인의 돌풍)',
   '방어구 신성 부여 주문서 선택 상자 (영웅)': '상의 신성 부여 주문서 (그랑카인의 위세)',
 };
-const rewardIco = name => ICON.has(name) ? ico(name) : INSIDE[name] ? ico(INSIDE[name]) : '<span class="ico blank"></span>';
+// API에 없는 각인 아이템: 사용자가 준 게임 캡처에서 잘라 배경을 지운 아이콘 (public/uploads/catacomb/)
+const CAPTURE = { '상급 각성의 물약': 'awaken-potion-high.png', '퓨어 엘릭서': 'pure-elixir.png' };
+const rewardIco = name => CAPTURE[name] ? `<img src="/uploads/catacomb/${CAPTURE[name]}" class="ico g-common" alt="" width="32" height="32" loading="lazy">` : ICON.has(name) ? ico(name) : INSIDE[name] ? ico(INSIDE[name]) : '<span class="ico blank"></span>';
 const book = b => `계승자의 서 (${b})`;
 const Y = '✓', NO = '';
 const oBookAll = [...legendBooks, ...gloryExtra];
@@ -160,7 +162,7 @@ summary: 12월 23일(수) 오전 10시에 끝나는 이교도의 카타콤 개�
 
 ### 등급별 시즌 보상
 
-등급 버튼을 누르면 그 등급의 Ⅰ~Ⅳ 단계 보상이 나옵니다. Ⅰ이 가장 높고, 숫자는 개수입니다. 아이콘은 PLAYNC 공식 API 이미지입니다. 선택 상자는 안에 든 아이템 그림으로 보여 주고, 획득권·집혼석처럼 거래소에 없는 각인 전용 아이템은 API에 그림이 없어 비워 두었습니다.
+등급 버튼을 누르면 그 등급의 Ⅰ~Ⅳ 단계 보상이 나옵니다. Ⅰ이 가장 높고, 숫자는 개수입니다. 아이콘은 PLAYNC 공식 API 이미지입니다. 선택 상자는 안에 든 아이템 그림으로 보여 주고, 획득권·집혼석처럼 거래소에 없는 각인 전용 아이템은 API에 그림이 없어 비워 두었습니다(일부는 게임 화면에서 가져온 아이콘).
 
 ${table(oSoloCols, oSolo)}
 
