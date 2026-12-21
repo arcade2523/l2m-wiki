@@ -4,19 +4,37 @@ const out = process.argv[2];
 const R = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'];
 const d = v => (v === null || v === undefined || v === 0) ? '—' : (typeof v === 'number' ? v.toLocaleString('en-US') : v);
 
-// HTML tables (one block, no blank lines) so they can scroll sideways with a fixed first column
-const th = c => `<th>${c.replace(/ \(/, '<br>(')}</th>`;
+// 등급표: 등급 버튼(CSS만 쓰는 탭)으로 한 등급씩 보여 주고, 표는 「아이템 | Ⅰ | Ⅱ | Ⅲ | Ⅳ」 5칸이라 좌우 스크롤이 없다.
+// 값이 '상급 초월 15'처럼 글자+숫자면 글자를 아이템 이름에 넣는다(예: 상급 초월 각성의 물약 15).
+const NAME = {
+  pot: p => `${p} 각성의 물약`,
+  book: p => `${p} 계승자의 서 선택 상자`,
+  soul: p => `${p} 영혼석 획득권 (1회)`,
+  holy: p => ({ '전설 선택': '방어구 신성 부여 주문서 선택 상자 (전설)', '전설 랜덤': '방어구 신성 부여 주문서 상자 (전설·랜덤)', '영웅 선택': '방어구 신성 부여 주문서 선택 상자 (영웅)' })[p],
+};
+const split = v => { const m = String(v).match(/^(.*?)\s*([\d,]+)$/); return m && m[1] ? [m[1], +m[2].replace(/,/g, '')] : [null, v]; };
+const small = name => name.replace(/ \(([^)]*)\)$/, ' <small>($1)</small>');
+let tabNo = 0;
 function table(cols, grades){
-  const rows = [];
-  for (const g of grades) for (let i = 0; i < 4; i++){
-    const cells = cols.map(([k]) => { const v = g[k]; return `<td>${d(Array.isArray(v) ? v[i] : v)}</td>`; });
-    rows.push(`<tr${i === 0 ? ' class="grp"' : ''}><th>${g.name}${R[i]}</th>${cells.join('')}</tr>`);
-  }
-  return `<table class="wide"><thead><tr><th>등급</th>${cols.map(c => th(c[1])).join('')}</tr></thead><tbody>\n${rows.join('\n')}\n</tbody></table>`;
+  const id = `tb${++tabNo}`;
+  const inputs = grades.map((g, i) => `<input type="radio" name="${id}" id="${id}-${i}"${i === 0 ? ' checked' : ''}><label for="${id}-${i}">${g.name}</label>`).join('');
+  const panels = grades.map(g => {
+    const rows = [];
+    for (const [k, label] of cols){
+      const v = g[k]; if (v === undefined) continue;
+      const vals = (Array.isArray(v) ? v : [v, v, v, v]).map(split);
+      const prefix = vals[0][0];
+      const name = prefix ? NAME[k](prefix) : label;
+      rows.push(`<tr><th>${small(name)}</th>${vals.map(x => `<td>${d(x[1])}</td>`).join('')}</tr>`);
+    }
+    return `<div class="panel"><table class="tall"><thead><tr><th>${g.name} 보상</th>${R.map(r => `<th><span class="gn">${g.name}</span>${r}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  }).join('\n');
+  return `<div class="gtabs">${inputs}\n${panels}</div>`;
 }
+// 순위표도 같은 모양: 아이템이 줄, 순위가 칸
 function rankTable(cols, ranks){
-  return `<table class="wide"><thead><tr><th>순위</th>${cols.map(c => th(c[1])).join('')}</tr></thead><tbody>\n` +
-    ranks.map(r => `<tr><th>${r.name}</th>${cols.map(([k]) => `<td>${d(r[k])}</td>`).join('')}</tr>`).join('\n') + '\n</tbody></table>';
+  const rows = cols.filter(([k]) => ranks.some(r => r[k])).map(([k, label]) => `<tr><th>${small(label)}</th>${ranks.map(r => `<td>${d(r[k])}</td>`).join('')}</tr>`);
+  return `<table class="tall"><thead><tr><th>순위 보상</th>${ranks.map(r => `<th>${r.name}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
 // ── 오리진(기존·라울/데스나이트) 개인전
@@ -86,26 +104,20 @@ const ico = (full, fallbackGrade) => {
 const book = b => `계승자의 서 (${b})`;
 const Y = '✓', NO = '';
 const oBookAll = [...legendBooks, ...gloryExtra];
-const oBookTable = `<table class="wide icons"><thead><tr><th></th><th>계승자의 서</th><th>전설 상자<br>(위너)</th><th>영광의 전설 상자<br>(챔피언)</th></tr></thead><tbody>\n` +
+const oBookTable = `<table class="icons"><thead><tr><th></th><th>계승자의 서</th><th>전설 상자<br>(위너)</th><th>영광의 전설 상자<br>(챔피언)</th></tr></thead><tbody>\n` +
   oBookAll.map(b => `<tr><td>${ico(book(b))}</td><th>${b}</th><td class="c">${legendBooks.includes(b) ? Y : NO}</td><td class="c">${Y}</td></tr>`).join('\n') + '\n</tbody></table>';
 const holyL = [['무기','그랑카인의 심판'],['무기','실렌의 분노'],['무기','파아그리오의 업화'],['무기','사이하의 섬광'],['무기','마프르의 선고'],['무기','아인하사드의 권능'],['상의','그랑카인의 돌풍'],['상의','실렌의 정복'],['상의','에바의 수호'],['상의','사이하의 은총'],['하의','마프르의 제왕'],['하의','사이하의 강림'],['하의','아인하사드의 각성'],['망토','아인하사드의 격노']];
 const holyH = [['상의','그랑카인의 위세'],['상의','실렌의 날개'],['상의','에바의 가호'],['상의','사이하의 정화'],['하의','마프르의 초월'],['하의','사이하의 여명'],['하의','마프르의 신성'],['하의','아인하사드의 숙명'],['망토','파아그리오의 복수'],['망토','사이하의 작열'],['망토','아인하사드의 결투']];
 const holyName = ([part, n]) => `${part} 신성 부여 주문서 (${n})`;
-const holyLegendTable = `<table class="wide icons"><thead><tr><th></th><th>주문서</th><th>부위</th><th>개인전 순위<br>(선택)</th><th>혈맹 챔피언 선택<br>혈맹 위너 랜덤</th></tr></thead><tbody>\n` +
+const holyLegendTable = `<table class="icons"><thead><tr><th></th><th>주문서</th><th>부위</th><th>개인전 순위<br>(선택)</th><th>혈맹 챔피언 선택<br>혈맹 위너 랜덤</th></tr></thead><tbody>\n` +
   holyL.map(h => `<tr><td>${ico(holyName(h))}</td><th>${h[1]}</th><td class="c">${h[0]}</td><td class="c">${Y}</td><td class="c">${h[0] === '무기' ? NO : Y}</td></tr>`).join('\n') + '\n</tbody></table>';
-const holyHeroTable = `<table class="wide icons"><thead><tr><th></th><th>주문서</th><th>부위</th></tr></thead><tbody>\n` +
+const holyHeroTable = `<table class="icons"><thead><tr><th></th><th>주문서</th><th>부위</th></tr></thead><tbody>\n` +
   holyH.map(h => `<tr><td>${ico(holyName(h))}</td><th>${h[1]}</th><td class="c">${h[0]}</td></tr>`).join('\n') + '\n</tbody></table>';
-// 긴 목록은 한 줄에 3종씩
-function grid(list, per = 3){
-  const rows = [];
-  for (let i = 0; i < list.length; i += per){
-    const cells = list.slice(i, i + per).map(b => `<td>${ico(book(b), 3)}</td><td class="nm">${b}</td>`);
-    while (cells.length < per) cells.push('<td></td><td class="nm"></td>');
-    rows.push(`<tr>${cells.join('')}</tr>`);
-  }
-  return `<table class="wide icons grid"><tbody>\n${rows.join('\n')}\n</tbody></table>`;
+// 긴 목록: 화면 폭에 맞춰 칸 수가 바뀌는 격자(넓으면 3칸, 휴대폰은 2칸)
+function grid(list){
+  return `<div class="icon-grid">${list.map(b => `<div>${ico(book(b), 3)}<span>${b}</span></div>`).join('')}</div>`;
 }
-const plainTable = `<table class="wide icons"><thead><tr><th>상자</th><th>고를 수 있는 아이템</th><th>나오는 곳</th></tr></thead><tbody>\n` +
+const plainTable = `<table class="icons"><thead><tr><th>상자</th><th>고를 수 있는 아이템</th><th>나오는 곳</th></tr></thead><tbody>\n` +
   `<tr><th>영웅 레시피 조각 선택 상자</th><td class="l">영웅 무기 제작 레시피 조각<br>영웅 방어구 제작 레시피 조각<br>영웅 장신구 제작 레시피 조각</td><td class="l">개인전 1~3등<br>혈맹전 1~3등</td></tr>\n` +
   `<tr><th>강화된 만능의 열쇠 선택 상자 (영웅)</th><td class="l">만능의 장신구 열쇠<br>+4 만능의 방어구 열쇠<br>+6 만능의 특수 방어구 열쇠<br>만능의 시길 열쇠<br>+6 만능의 무기 열쇠</td><td class="l">혈맹전 1등</td></tr>\n</tbody></table>`;
 
@@ -138,7 +150,7 @@ summary: 12월 23일(수) 오전 10시에 끝나는 이교도의 카타콤 개�
 
 ### 등급별 시즌 보상
 
-각 등급은 Ⅰ~Ⅳ 단계로 나뉘고, Ⅰ이 가장 높습니다. 표의 숫자는 개수입니다.
+등급 버튼을 누르면 그 등급의 Ⅰ~Ⅳ 단계 보상이 나옵니다. Ⅰ이 가장 높고, 숫자는 개수입니다.
 
 ${table(oSoloCols, oSolo)}
 
