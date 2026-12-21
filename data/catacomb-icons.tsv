@@ -98,3 +98,7 @@
 망토 신성 부여 주문서 (파아그리오의 복수)	503030018	4	https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Paagrio_Blessing_Scroll_04_ArmorType.png
 망토 신성 부여 주문서 (사이하의 작열)	503030019	4	https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Sayha_Blessing_Scroll_04_type2.png
 망토 신성 부여 주문서 (아인하사드의 결투)	503030020	4	https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Einhasad_Blessing_Scroll_04_ArmorType.png
+장인의 무기 강화 주문서	500200025	-1	https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_WP_Enchant_Master_Scroll_01.png
+저주받은 무기 강화 주문서	500200005	1	https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Enchant_Scroll_Curse_WP_01.png
+저주받은 방어구 강화 주문서	500200006	1	https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_Enchant_Scroll_Curse_AR_01.png
+축복받은 무기 강화 주문서	500200002	1	https://assets.playnccdn.com/gamedata/powerbook/l2m/icon/Icon_128/Item/Icon_Item_Usable_WP_BL_Enchant_Scroll_01.png

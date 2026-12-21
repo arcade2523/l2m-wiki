@@ -4,6 +4,16 @@ const out = process.argv[2];
 const R = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'];
 const d = v => (v === null || v === undefined || v === 0) ? '—' : (typeof v === 'number' ? v.toLocaleString('en-US') : v);
 
+// ── 5번 선택 상자 표 (아이콘: data/catacomb-icons.tsv = PLAYNC API 검색 결과)
+const path = require('path');
+const ICON = new Map(fs.readFileSync(path.join(__dirname, '../data/catacomb-icons.tsv'), 'utf8').trim().split('\n')
+  .map(l => l.split('\t')).map(([name, id, grade, img]) => [name, { grade: +grade, img }]));
+const GRADE = { 3: ['희귀', 'g-rare'], 4: ['영웅', 'g-hero'], 5: ['전설', 'g-legend'], 6: ['신화', 'g-myth'] };
+const ico = (full, fallbackGrade) => {
+  const x = ICON.get(full) || (fallbackGrade ? { grade: fallbackGrade, img: [...ICON.values()].find(v => v.grade === fallbackGrade && /SkillBook/.test(v.img)).img } : null);
+  return x ? `<img class="ico ${(GRADE[x.grade] || ['', 'g-common'])[1]}" src="${x.img}" alt="" width="32" height="32" loading="lazy">` : '<span class="ico none">—</span>';
+};
+
 // 등급표: 등급 버튼(CSS만 쓰는 탭)으로 한 등급씩 보여 주고, 표는 「아이템 | Ⅰ | Ⅱ | Ⅲ | Ⅳ」 5칸이라 좌우 스크롤이 없다.
 // 값이 '상급 초월 15'처럼 글자+숫자면 글자를 아이템 이름에 넣는다(예: 상급 초월 각성의 물약 15).
 const NAME = {
@@ -25,16 +35,16 @@ function table(cols, grades){
       const vals = (Array.isArray(v) ? v : [v, v, v, v]).map(split);
       const prefix = vals[0][0];
       const name = prefix ? NAME[k](prefix) : label;
-      rows.push(`<tr><th>${small(name)}</th>${vals.map(x => `<td>${d(x[1])}</td>`).join('')}</tr>`);
+      rows.push(`<tr><th><span class="it">${rewardIco(name)}<span>${small(name)}</span></span></th>${vals.map(x => `<td>${d(x[1])}</td>`).join('')}</tr>`);
     }
-    return `<div class="panel"><table class="tall"><thead><tr><th>${g.name} 보상</th>${R.map(r => `<th><span class="gn">${g.name}</span>${r}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    return `<div class="panel"><table class="tall icons"><thead><tr><th>${g.name} 보상</th>${R.map(r => `<th><span class="gn">${g.name}</span>${r}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   }).join('\n');
   return `<div class="gtabs">${inputs}\n${panels}</div>`;
 }
 // 순위표도 같은 모양: 아이템이 줄, 순위가 칸
 function rankTable(cols, ranks){
-  const rows = cols.filter(([k]) => ranks.some(r => r[k])).map(([k, label]) => `<tr><th>${small(label)}</th>${ranks.map(r => `<td>${d(r[k])}</td>`).join('')}</tr>`);
-  return `<table class="tall"><thead><tr><th>순위 보상</th>${ranks.map(r => `<th>${r.name}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const rows = cols.filter(([k]) => ranks.some(r => r[k])).map(([k, label]) => `<tr><th><span class="it">${rewardIco(label)}<span>${small(label)}</span></span></th>${ranks.map(r => `<td>${d(r[k])}</td>`).join('')}</tr>`);
+  return `<table class="tall icons"><thead><tr><th>순위 보상</th>${ranks.map(r => `<th>${r.name}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
 // ── 오리진(기존·라울/데스나이트) 개인전
@@ -92,15 +102,15 @@ const holyLegend = ['무기: 그랑카인의 심판 · 실렌의 분노 · 파�
 const holyHero = ['상의: 그랑카인의 위세 · 실렌의 날개 · 에바의 가호 · 사이하의 정화','하의: 마프르의 초월 · 사이하의 여명 · 마프르의 신성 · 아인하사드의 숙명','망토: 파아그리오의 복수 · 사이하의 작열 · 아인하사드의 결투'];
 
 
-// ── 5번 선택 상자 표 (아이콘: data/catacomb-icons.tsv = PLAYNC API 검색 결과)
-const path = require('path');
-const ICON = new Map(fs.readFileSync(path.join(__dirname, '../data/catacomb-icons.tsv'), 'utf8').trim().split('\n')
-  .map(l => l.split('\t')).map(([name, id, grade, img]) => [name, { grade: +grade, img }]));
-const GRADE = { 3: ['희귀', 'g-rare'], 4: ['영웅', 'g-hero'], 5: ['전설', 'g-legend'], 6: ['신화', 'g-myth'] };
-const ico = (full, fallbackGrade) => {
-  const x = ICON.get(full) || (fallbackGrade ? { grade: fallbackGrade, img: [...ICON.values()].find(v => v.grade === fallbackGrade && /SkillBook/.test(v.img)).img } : null);
-  return x ? `<img class="ico ${GRADE[x.grade][1]}" src="${x.img}" alt="" width="32" height="32" loading="lazy">` : '<span class="ico none">—</span>';
+// 보상표 아이콘: 공식 API에 그 아이템 그림이 있으면 그것, 선택 상자는 안에 든 아이템 그림(API)으로 대신 보여 준다
+const INSIDE = {
+  '영광의 전설 계승자의 서 선택 상자': '계승자의 서 (이뮤니티)', '전설 계승자의 서 선택 상자': '계승자의 서 (이뮤니티)',
+  '영웅 계승자의 서 선택 상자': '계승자의 서 (샐베이션)', '희귀 계승자의 서 선택 상자': '계승자의 서 (어큐러시)',
+  '전설 신성 부여 주문서 선택 상자': '무기 신성 부여 주문서 (그랑카인의 심판)',
+  '방어구 신성 부여 주문서 선택 상자 (전설)': '상의 신성 부여 주문서 (그랑카인의 돌풍)', '방어구 신성 부여 주문서 상자 (전설·랜덤)': '상의 신성 부여 주문서 (그랑카인의 돌풍)',
+  '방어구 신성 부여 주문서 선택 상자 (영웅)': '상의 신성 부여 주문서 (그랑카인의 위세)',
 };
+const rewardIco = name => ICON.has(name) ? ico(name) : INSIDE[name] ? ico(INSIDE[name]) : '<span class="ico blank"></span>';
 const book = b => `계승자의 서 (${b})`;
 const Y = '✓', NO = '';
 const oBookAll = [...legendBooks, ...gloryExtra];
@@ -150,7 +160,7 @@ summary: 12월 23일(수) 오전 10시에 끝나는 이교도의 카타콤 개�
 
 ### 등급별 시즌 보상
 
-등급 버튼을 누르면 그 등급의 Ⅰ~Ⅳ 단계 보상이 나옵니다. Ⅰ이 가장 높고, 숫자는 개수입니다.
+등급 버튼을 누르면 그 등급의 Ⅰ~Ⅳ 단계 보상이 나옵니다. Ⅰ이 가장 높고, 숫자는 개수입니다. 아이콘은 PLAYNC 공식 API 이미지입니다. 선택 상자는 안에 든 아이템 그림으로 보여 주고, 획득권·집혼석처럼 거래소에 없는 각인 전용 아이템은 API에 그림이 없어 비워 두었습니다.
 
 ${table(oSoloCols, oSolo)}
 

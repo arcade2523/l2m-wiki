@@ -584,3 +584,8 @@ body.nt-lock{overflow:hidden}
 .mx-prose .icon-grid img{width:32px;height:32px;flex:none;border-radius:6px;border:2px solid var(--line);background:var(--sunken);box-sizing:border-box}
 .mx-prose .icon-grid img.g-rare{border-color:#3b82f6}.mx-prose .icon-grid img.g-hero{border-color:#ef4444}.mx-prose .icon-grid img.g-legend{border-color:#a855f7}
 @media (max-width:520px){.mx-prose table.tall .gn{display:none}.mx-prose .icon-grid{grid-template-columns:1fr 1fr;font-size:13px}.mx-prose table.tall{font-size:13px}.mx-prose table.tall th,.mx-prose table.tall td{padding:5px 5px}}
+/* Icons inside narrow reward tables */
+.mx-prose table.tall .it{display:flex;align-items:center;gap:8px}
+.mx-prose table.tall .ico{width:26px;height:26px;flex:none}
+.mx-prose table.icons img.g-common{border-color:var(--line)}
+.mx-prose table.tall span.blank{border:1px dashed var(--line);border-radius:6px;background:transparent}
