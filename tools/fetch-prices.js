@@ -87,6 +87,20 @@ async function probe(keyword) {
     console.log("PRICE", JSON.stringify(st).slice(0, 3000));
     return;
   }
+  if (keyword.startsWith("__icons ")) {
+    // 아이콘 주소 찾기: "__icons 이름|이름|..." → 검색 1쪽만 읽어 이름이 같은 줄의 item_id·등급·이미지를 출력
+    for (const name of keyword.slice(8).split("|").map((s) => s.trim()).filter(Boolean)) {
+      try {
+        const r = await call("/market/items/search", { search_keyword: name, page: 1, size: 30 });
+        const rows = r.contents || [];
+        const hit = rows.find((x) => x.item_name === name) || rows.find((x) => x.item_name.startsWith(name));
+        console.log(hit ? `ICON\t${name}\t${hit.item_name}\t${hit.item_id}\t${hit.grade}\t${hit.image}`
+          : `NONE\t${name}\t${[...new Set(rows.map((x) => x.item_name))].slice(0, 4).join(" / ")}`);
+      } catch (e) { console.log(`ERR\t${name}\t${e.message.slice(0, 120)}`); }
+      await sleep(250);
+    }
+    return;
+  }
   const rows = await searchAll(keyword);
   // 이름·강화별로 묶어 매물 있는 서버 수만 요약
   const g = new Map();
