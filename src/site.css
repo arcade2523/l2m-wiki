@@ -549,3 +549,17 @@ body.nt-lock{overflow:hidden}
 .mx-prose table.wide tbody th{position:sticky;left:0;background:var(--surface);text-align:left;z-index:1}
 .mx-prose table.wide thead th:first-child{position:sticky;left:0;z-index:2}
 .mx-prose table.wide tr.grp>*{border-top:2px solid var(--muted)}
+/* Icon tables (item lists with PLAYNC icons). Grade colours: 희귀 파랑 · 영웅 빨강 · 전설 보라 */
+.mx-prose table.icons td{vertical-align:middle}
+.mx-prose table.icons td.c{text-align:center}
+.mx-prose table.icons td.l,.mx-prose table.icons td.nm{text-align:left}
+.mx-prose table.icons tbody th{font-weight:600}
+.mx-prose table.icons .ico{display:inline-block;width:32px;height:32px;border-radius:6px;vertical-align:middle;box-sizing:border-box}
+.mx-prose table.icons img.ico{border:2px solid var(--line);background:var(--sunken)}
+.mx-prose table.icons img.g-rare{border-color:#3b82f6}
+.mx-prose table.icons img.g-hero{border-color:#ef4444}
+.mx-prose table.icons img.g-legend{border-color:#a855f7}
+.mx-prose table.icons img.g-myth{border-color:#f59e0b}
+.mx-prose table.icons span.none{line-height:32px;text-align:center;color:var(--muted)}
+.mx-prose table.icons.grid td{border-right:0}
+.mx-prose table.icons.grid td.nm{border-left:0;border-right:1px solid var(--line);padding-left:4px}
