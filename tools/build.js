@@ -84,6 +84,7 @@ const I = {
   archive: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v4H4zM6 9v10h12V9M10 13h4"/>',
   videos: '<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9l5 3-5 3z"/>',
   trade: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  prices: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4v16h16M7 15l4-5 3 3 6-7"/>',
   huntmap: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/>',
   clan: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
   suggest: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9h8M8 12h5"/>',
@@ -107,6 +108,7 @@ const NAV = [
   { id: 'videos', label: '영상', href: 'videos/index.html' },
   { id: 'alchemy', label: '연금술', href: 'alchemy/index.html' },
   { id: 'huntmap', label: '사냥터 지도', href: 'huntmap/index.html' },
+  { id: 'prices', label: '거래소 시세', href: 'prices/index.html' },
   ...(collections.collections.length ? [{ id: 'collection', label: '컬렉션', href: 'collection/index.html' }] : []),
   { id: 'games', label: '시크릿박스', href: 'games/index.html' },
   { id: 'qna', label: '궁금한것', href: 'qna/index.html' },
@@ -755,16 +757,15 @@ function huntrecPage(){
     head: css + '\n', body: markup, scripts: script + '\n' });
 }
 
-// 거래소 시세 추이 — 초안: PRICES_DRAFT=1 로 빌드할 때만 만든다(메뉴·검색엔진 제외). 공개할 때 조건을 없애고 NAV에 넣는다.
+// 거래소 시세 추이 — 2026-12-24 공개. 데이터는 prices.yml이 날마다 data/prices/history.json에 쌓는다.
 function pricesPage(){
-  if (!process.env.PRICES_DRAFT) return;
   const hist = JSON.parse(read('data/prices/history.json'));
   const feat = JSON.parse(read('data/prices/watchlist.json')).items.filter(i => i.featured).map(i => ({ keyword: i.keyword, group: i.group }));
   const src = read('src/prices.src.html').replace('{{HISTORY}}', JSON.stringify(hist)).replace('{{FEATURED}}', JSON.stringify(feat));
   const css = src.slice(src.indexOf('<style>'), src.indexOf('</style>') + 8);
   const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
   const script = src.slice(src.indexOf('<script>'));
-  page({ file: 'prices/index.html', nav: 'trade', title: '거래소 시세 추이 (초안)', head: css + '\n<meta name="robots" content="noindex, nofollow">\n', desc: '리니지2M 거래소 주요 아이템 최저가 추이.', body: markup, scripts: script + '\n' });
+  page({ file: 'prices/index.html', nav: 'prices', title: '거래소 시세 추이', head: css + '\n', desc: '리니지2M 거래소 주요 아이템의 최저가와 거래가를 날마다 기록해 본서버·리저브·신섭·월드별로 비교하는 시세 추이 페이지.', body: markup, scripts: script + '\n' });
 }
 
 // Privacy policy (needed for Google AdSense review: ads cookies, board data, visitor counter).

@@ -1,7 +1,6 @@
 <style>
 .pr-lead{color:var(--muted);font-size:14px;margin:-4px 0 14px}
-.pr-draft{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:#e8590c;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
-.pr-srv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pr-srv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
 .pr-srv button,.pr-srv select{font:inherit;font-size:13.5px;font-weight:800;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer}
 .pr-srv button.on{background:#ff6a3d;border-color:#ff6a3d;color:#fff}
 .pr-srv select.on{border-color:#ff6a3d;color:#ff6a3d}
@@ -66,7 +65,8 @@
 .pr-adm .star{font-size:17px;padding:2px 8px;line-height:1}
 .pr-adm .star.on{color:#f59f00;border-color:#f59f00}
 </style>
-<div class="mx-pagehead"><h1>거래소 시세 추이 <span class="pr-draft">초안 · 비공개</span></h1>
+<div class="pr-page">
+<div class="mx-pagehead"><h1>거래소 시세 추이</h1>
 <p class="pr-lead">리니지2M 거래소 매물 최저가를 날마다 모아 보여 줍니다. 단위는 다이아입니다.</p></div>
 <div class="pr-srv" id="prSrv"></div>
 <div class="pr-srvnote" id="prSrvNote"></div>
@@ -77,9 +77,11 @@
 <div id="prAll"></div>
 <p class="pr-note">· 최저가 = 기록 시점에 고른 서버 묶음의 매물 중 가장 싼 값. 거래가 = 월드별 평균 거래가의 평균입니다.<br>
 · 등락은 바로 전 기록과 비교합니다. 매물이 없으면 '–'로 둡니다.<br>
-· 장비는 무기 +7, 방어구 +5, 장신구 +0 이상만 모읍니다. 매일 밤 0시 30분쯤 새로 기록합니다.</p>
+· 장비는 무기 +7, 방어구 +5, 장신구 +0 이상만 모읍니다. 매일 새벽~아침 사이에 한 번 새로 기록합니다.<br>
+· 다이너스티 장비처럼 매물이 드문 아이템은 기록이 없는 날이 많습니다.</p>
 <p class="pr-credit">Powered by PLAYNC Developers</p>
 <div class="pr-admin"><button type="button" class="pr-admin-open" id="prAdmOpen">관리자</button><div id="prAdm"></div></div>
+</div>
 <script>
 (() => {
   const H = {{HISTORY}};
@@ -125,8 +127,10 @@
   }
 
   // 아이템 이름별로 강화 키 묶기
+  // 수집을 끝낸 아이템(지금 수집 목록에 없음)은 빼고 보여 준다
+  const CUR = new Set((H.watch || []).map(w => w.keyword));
   let byName = {};
-  function index(){ byName = {}; Object.entries(H.items).forEach(([k, it]) => { if (!HIDE.has(it.name)) (byName[it.name] ||= { it, keys: [] }).keys.push(k); });
+  function index(){ byName = {}; Object.entries(H.items).forEach(([k, it]) => { if (!HIDE.has(it.name) && (!CUR.size || CUR.has(it.name))) (byName[it.name] ||= { it, keys: [] }).keys.push(k); });
     Object.values(byName).forEach(b => b.keys.sort((a, c) => H.items[a].enchant - H.items[c].enchant)); }
   index();
   const isEquip = b => b.keys.length > 1 || H.items[b.keys[0]].enchant > 0 || /무기|방어구|장신구|장비/.test(b.it.group);
