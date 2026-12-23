@@ -636,3 +636,8 @@ body.nt-lock{overflow:hidden}
   .ag-steps li{animation:ag-rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
   @keyframes ag-rise{from{opacity:.15;transform:translateY(28px)}to{opacity:1;transform:none}}
 }}
+/* written guide under a tool page (content/tools/*.md) */
+.mx-toolnote{margin-top:28px;padding:clamp(18px,4vw,32px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.mx-toolnote .mx-prose>h2:first-child{margin-top:0}
+.mx-toolnote .mx-prose th,.mx-toolnote .mx-prose td{word-break:keep-all;overflow-wrap:normal}
+@media (max-width:480px){.mx-toolnote .mx-prose table{font-size:13px;line-height:1.5}.mx-toolnote .mx-prose th,.mx-toolnote .mx-prose td{padding:6px 5px}}

@@ -634,6 +634,9 @@ function alchemyPage(){
     head: `<style>${css}\n${txtCss}</style>\n`, body: markup + require('./alchemy-equiv')(esc) + ytBox('연금 연금술 마스터연금') + alchemySummary(), scripts: script + '\n' });
 }
 
+// Written guide under a tool page (content/tools/<name>.md): how to use it and how to read the result.
+const toolNote = name => `<section class="mx-toolnote"><div class="mx-prose">\n${md.render(read(`content/tools/${name}.md`))}\n</div></section>\n`;
+
 // Alchemy simulator: src/alchemy-sim.src.html = <style> + markup + <script>, data injected like the table page.
 function simPage(){
   const src = read('src/alchemy-sim.src.html');
@@ -642,7 +645,7 @@ function simPage(){
   const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', alchemyData);
   if (!script.includes('"kinds"')) throw new Error('alchemy-sim.src.html: data placeholder missing');
   page({ file: 'alchemy/sim.html', nav: 'alchemy', title: '일반 연금 시뮬레이터', desc: '리니지2M 일반 연금에 재료를 넣으면 단계와 결과 슬롯별 아이템 확률을 보여 주는 시뮬레이터.',
-    head: css + '\n', body: markup + ytBox('연금 연금술 시뮬레이터'), scripts: script + '\n' });
+    head: css + '\n', body: markup + toolNote('alchemy-sim') + ytBox('연금 연금술 시뮬레이터'), scripts: script + '\n' });
 }
 
 // 기대값 계산기: src/odds.src.html, alchemy data + the 시크릿 박스 item list read out of src/secretbox.src.html.
@@ -656,7 +659,7 @@ function oddsPage(){
   const script = src.slice(src.indexOf('<script>')).replace('/*__DATA__*/null', alchemyData).replace('/*__BOX__*/null', JSON.stringify(boxItems));
   if (!script.includes('"kinds"') || script.includes('/*__BOX__*/')) throw new Error('odds.src.html: data placeholder missing');
   page({ file: 'alchemy/odds.html', nav: 'alchemy', title: '기대값 계산기', desc: '리니지2M 연금 슬롯·시크릿 박스에서 원하는 아이템이 평균 몇 번 만에 나오는지, 운이 좋을 때와 나쁠 때의 횟수와 비용을 계산합니다.',
-    head: css + '\n', body: markup + ytBox('연금 시크릿박스 확률 기대값'), scripts: script + '\n' });
+    head: css + '\n', body: markup + toolNote('odds') + ytBox('연금 시크릿박스 확률 기대값'), scripts: script + '\n' });
 }
 
 // 컬렉션 체크리스트: src/collection.src.html + data/collections.json, built only when there is at least one collection.
@@ -727,7 +730,7 @@ function gamesPage(){
   const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
   const script = src.slice(src.indexOf('<script>'));
   page({ file: 'games/index.html', nav: 'games', title: '시크릿 박스 뽑기 미니게임', desc: '리니지2M 시크릿 박스를 실제 확률표대로 뽑아 보는 미니게임. 룰렛과 60개 한 번에 열기.',
-    head: css + '\n', body: markup + ytBox('시크릿박스 뽑기 확률'), scripts: script + '\n' });
+    head: css + '\n', body: markup + toolNote('secretbox') + ytBox('시크릿박스 뽑기 확률'), scripts: script + '\n' });
 }
 
 // 사냥터 지도 판: src/huntmap.src.html (style + markup + script), maps in public/images/huntmap/.
@@ -738,7 +741,7 @@ function huntmapPage(){
   const markup = src.slice(src.indexOf('</style>') + 8, src.indexOf('<script>'));
   const script = src.slice(src.indexOf('<script>'));
   page({ file: 'huntmap/index.html', nav: 'huntmap', title: '사냥터 지도', desc: '리니지2M 아덴 대륙과 엘모어 대륙의 사냥터를 한 판에 모아 확대·축소해 보는 지도.',
-    head: css + '\n', body: markup, scripts: script + '\n' });
+    head: css + '\n', body: markup + toolNote('huntmap'), scripts: script + '\n' });
 }
 
 // 사냥터 기록하기: 단계별 입력 전용 화면 (src/huntrec.src.html → huntmap/record.html). 검색 노출 안 함.
