@@ -274,7 +274,7 @@ function home(){
       <img src="{{ROOT}}images/promo/unclefish-giftset.webp" alt="제주 옥돔·은갈치·고등어살 선물세트 실제 상품 사진" width="720" height="691">
       <span><small>오락실이 운영하는 가게</small><b>제주 수산물 설 선물세트</b><em>큰아빠네생선가게</em></span></a>
     <a class="mx-promo-yt" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">${svg('yt')}<span><b>유튜브 오락실 구독</b><em>리니지2M 공략·실험 영상</em></span></a>
-    <a class="mx-promo-ask" href="{{ROOT}}suggest/index.html">광고 문의</a>
+    <a class="mx-promo-ask" href="mailto:tobebetter32@gmail.com?subject=%5Bl2m.kr%5D%20%EA%B4%91%EA%B3%A0%20%EB%AC%B8%EC%9D%98">광고 문의 tobebetter32@gmail.com</a>
   </aside>
 </section>
 
