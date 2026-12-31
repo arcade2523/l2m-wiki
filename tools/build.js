@@ -269,6 +269,13 @@ function home(){
     </div>
     <div class="mx-stat mx-visit" id="mxVisit"><span>오늘 방문자</span><b id="mxToday">·</b><span><em id="mxTotal"></em></span></div>
   </div>
+  <aside class="mx-promo" aria-label="운영자 소식과 광고">
+    <a class="mx-promo-shop" href="https://unclefish.co.kr/product/list.html?cate_no=56" target="_blank" rel="noopener">
+      <img src="{{ROOT}}images/promo/unclefish-giftset.webp" alt="제주 옥돔·은갈치·고등어살 선물세트 실제 상품 사진" width="720" height="691">
+      <span><small>오락실이 운영하는 가게</small><b>제주 수산물 설 선물세트</b><em>큰아빠네생선가게</em></span></a>
+    <a class="mx-promo-yt" href="${SITE.youtube}?sub_confirmation=1" target="_blank" rel="noopener">${svg('yt')}<span><b>유튜브 오락실 구독</b><em>리니지2M 공략·실험 영상</em></span></a>
+    <a class="mx-promo-ask" href="{{ROOT}}suggest/index.html">광고 문의</a>
+  </aside>
 </section>
 
 <section class="mx-sec">

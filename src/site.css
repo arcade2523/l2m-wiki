@@ -116,6 +116,29 @@ button.mx-pill{background:transparent;cursor:pointer;flex:none}
 .mx-visit{display:flex;align-items:baseline;gap:10px;padding:10px 16px}
 .mx-visit b{display:inline;font-size:20px}
 
+/* ---------- hero promo: own shop + YouTube, small ad inquiry link ---------- */
+.mx-promo{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.mx-promo b,.mx-promo em,.mx-promo small{display:block;line-height:1.35}
+.mx-promo b{font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+.mx-promo em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.mx-promo-shop,.mx-promo-yt{display:flex;align-items:center;gap:12px;min-width:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.mx-promo-shop:hover,.mx-promo-yt:hover{border-color:var(--accent)}
+.mx-promo-shop img{display:block;width:92px;height:76px;object-fit:cover;flex:none}
+.mx-promo-shop small{font-size:11.5px;color:var(--muted)}
+.mx-promo-yt{padding:10px 16px}
+.mx-promo-yt svg{width:26px;height:26px;flex:none;color:#f03}
+.mx-promo-ask{grid-column:1/-1;justify-self:end;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+.mx-promo-ask:hover{color:var(--ink)}
+@media (min-width:1320px){
+  .mx-hero:has(.mx-promo){grid-template-columns:minmax(0,1fr) 340px 256px;gap:20px;padding:28px}
+  .mx-promo{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+  .mx-promo-shop{flex-direction:column;align-items:stretch;gap:0}
+  .mx-promo-shop img{width:100%;height:132px}
+  .mx-promo-shop>span{padding:9px 14px 11px}
+  .mx-promo-yt{padding:9px 14px}
+}
+@media (max-width:620px){.mx-promo{grid-template-columns:minmax(0,1fr)}.mx-promo-shop img{width:84px;height:68px}}
+
 /* ---------- chips ---------- */
 .mx-chips{display:flex;flex-wrap:wrap;gap:8px}
 .mx-chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--muted);cursor:pointer;text-transform:uppercase}
